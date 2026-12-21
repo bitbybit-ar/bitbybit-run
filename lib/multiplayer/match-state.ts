@@ -149,6 +149,8 @@ function sameRoster(a: MatchSnapshot["players"], b: MatchSnapshot["players"]) {
       p.pubkey === q.pubkey &&
       p.lane === q.lane &&
       p.name === q.name &&
+      p.sessionKey === q.sessionKey &&
+      p.claimedAt === q.claimedAt &&
       !!p.left === !!q.left
     );
   });
@@ -163,6 +165,11 @@ export function applyEvent(
       // Ignore discovery for a different match sharing our channel.
       if (event.data.matchId !== state.matchId) return state;
       const { pubkey, lane, name, createdAt } = event.data;
+
+      // A slower relay may replay the previous session after a reconnect.
+      const current = state.players.find((p) => p.pubkey === pubkey);
+      if (current?.claimedAt !== undefined && createdAt < current.claimedAt)
+        return state;
 
       // Drop this author's previous seat first (re-announce / lane change).
       let players = state.players.filter((p) => p.pubkey !== pubkey);

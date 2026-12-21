@@ -125,7 +125,10 @@ export function parseEvent(event: NostrEvent): ParsedEvent | null {
   switch (event.kind) {
     case KIND.DISCOVERY: {
       const r = MatchDiscoverySchema.safeParse(content);
-      return r.success ? { type: "discovery", data: r.data } : null;
+      // Only the identity signing the presence can bind its session key.
+      return r.success && r.data.pubkey === event.pubkey
+        ? { type: "discovery", data: r.data }
+        : null;
     }
     case KIND.CONTROL: {
       const r = MatchControlSchema.safeParse(content);

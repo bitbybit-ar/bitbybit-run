@@ -1,4 +1,6 @@
 import {
+  date,
+  primaryKey,
   pgTable,
   uuid,
   varchar,
@@ -110,5 +112,21 @@ export const results = pgTable(
     index("results_match_idx").on(table.match_id),
     index("results_pubkey_idx").on(table.pubkey),
     uniqueIndex("results_match_pubkey_idx").on(table.match_id, table.pubkey),
+  ]
+);
+
+// One counter per UTC day and closed set of dimensions. No raw event log.
+export const counters = pgTable(
+  "game_counters",
+  {
+    day: date().notNull(),
+    source: text().notNull(),
+    locale: text().notNull(),
+    device: text().notNull(),
+    event: text().notNull(),
+    total: integer().notNull().default(1),
+  },
+  (t) => [
+    primaryKey({ columns: [t.day, t.source, t.locale, t.device, t.event] }),
   ]
 );

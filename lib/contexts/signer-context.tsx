@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 
 /**
  * SignerProvider — combined session + in-memory Nostr signer state.
@@ -292,6 +293,7 @@ export function SignerProvider({
 
   const completeLoginWithSigner = useCallback(
     async (next: SignerHandle, locale: Locale): Promise<LoginResult> => {
+      track("login_attempt");
       // NIP-98 HTTP Auth: build a kind:27235 event whose `u` tag
       // pins the absolute request URL, `method` tag pins the verb,
       // and the custom `bbr_signer` + `bbr_locale` tags travel
@@ -351,6 +353,7 @@ export function SignerProvider({
 
       setSigner(next);
       await refresh();
+      track("login_success");
       return { ok: true, locale: effectiveLocale };
     },
     [setSigner, refresh]

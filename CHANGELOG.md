@@ -10,7 +10,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] — 2026-12-21
+
 ### Added
+
+- Browser language detection with Spanish fallback and a persistent language choice.
+- Daily aggregate counters for referrals, demo play and multiplayer activity.
+  Deployment requires migration `0005_game_counters.sql`.
+- Two local Nostr identities now race in CI through a WebSocket relay. Tests cover
+  login, synchronized starts, movement, results, reconnection and leaving a race.
 
 - **Studio credit in the footer:** "Un proyecto de BitByBit" / "A BitByBit
   project", linking to the BitByBit studio site in the visitor's language.
@@ -19,7 +27,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   self-referencing canonical, es/en/x-default hreflang and their own title and
   description in both locales.
 
+### Changed
+
+- Migrated the race to Phaser 4.3 and updated Next.js, React, Nostr, database
+  dependencies and the Node 24 CI environment.
+
 ### Fixed
+
+- Reconnecting during a race restores the character and announces a fresh session
+  key so rivals can receive movement again. Presence authors must match the
+  claimed identity. Older seat claims cannot replace a newer session.
+- Switching languages preserves invitations, login destinations and campaign tags.
+- Corrected remote name placement and race timer rounding.
 
 - `og:image`/`twitter:image` pointed at the per-deployment `*.vercel.app` host
   (`metadataBase` came from `VERCEL_URL`); they now use
@@ -183,4 +202,5 @@ ships in 1.0.0.
   below the overhead crowd signs and wraps long lines onto a second line, so both
   stay fully readable (desktop is unchanged).
 
+[1.1.0]: https://github.com/bitbybit-ar/bitbybit-run/releases/tag/v1.1.0
 [1.0.0]: https://github.com/bitbybit-ar/bitbybit-run/releases/tag/v1.0.0

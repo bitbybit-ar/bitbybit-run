@@ -26,16 +26,15 @@ a click. Learning through play, one bit at a time.
 
 → Read the full [`docs/MISSION.md`](docs/MISSION.md).
 
-> 🚀 **Now live: [v1.0.0](https://github.com/bitbybit-ar/bitbybit-run/releases/tag/v1.0.0)**
-> — our first public release ships the full game, serverless multiplayer, the
-> global leaderboard, Nostr identity with Lightning zaps, the installable PWA,
-> and the fake-ads scam museum. See the [changelog](CHANGELOG.md) for everything
-> in the box.
+> 🚀 **[v1.1.0](https://github.com/bitbybit-ar/bitbybit-run/releases/tag/v1.1.0)**
+> brings automatic language selection, aggregate gameplay analytics, Phaser 4
+> and multiplayer reconnection fixes. See the [changelog](CHANGELOG.md) and
+> [release checklist](docs/RELEASE-1.1.0.md).
 
 ## 🧱 Stack
 
 - **App:** Next.js 16 (App Router, Turbopack) — deployed free on Vercel
-- **Game engine:** [Phaser](https://phaser.io) — fake-2.5D via sprite scaling
+- **Game engine:** [Phaser 4](https://phaser.io) — fake-2.5D via sprite scaling
 - **Styling:** SCSS modules + a CSS-variable token system
 - **i18n:** `next-intl` (Spanish default, English) with `[locale]` routing
 - **Theme:** `next-themes` light/dark via `data-theme`
@@ -52,7 +51,7 @@ a click. Learning through play, one bit at a time.
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000  (ES default; /en for English)
+npm run dev      # http://localhost:3000  (browser language, ES fallback, /en for English)
 ```
 
 Open **`/play`** to jump straight into a race.
@@ -68,6 +67,7 @@ npm run lint             # ESLint
 npm run typecheck        # tsc --noEmit
 npm test                 # full vitest suite
 npm run test:unit        # unit tests only
+npm run test:multiplayer # two Nostr identities, local relay and in-memory Postgres
 npm run test:integration # integration tests (needs a test database)
 npm run format:check     # Prettier (CI-enforced); `npm run format` to fix
 npm run db:migrate       # apply Drizzle migrations

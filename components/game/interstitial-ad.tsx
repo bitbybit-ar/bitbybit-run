@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
@@ -35,6 +36,7 @@ export function InterstitialAd({ onDone }: { onDone: () => void }) {
   const [secondsLeft, setSecondsLeft] = useState(SKIP_SECONDS);
 
   useEffect(() => {
+    track("ad_shown");
     const id = setInterval(() => {
       setSecondsLeft((n) => (n <= 1 ? 0 : n - 1));
     }, 1000);
@@ -65,7 +67,10 @@ export function InterstitialAd({ onDone }: { onDone: () => void }) {
           <button
             type="button"
             className={styles.skip}
-            onClick={onDone}
+            onClick={() => {
+              track("ad_closed");
+              onDone();
+            }}
             aria-label={t("skip")}
           >
             <CloseIcon size={20} />
@@ -77,6 +82,7 @@ export function InterstitialAd({ onDone }: { onDone: () => void }) {
         )}
 
         <Link
+          onClick={() => track("ad_clicked")}
           href={`/gotcha/${ad.id}`}
           className={styles.creative}
           aria-label={t(`ads.${ad.id}.title`)}
@@ -87,7 +93,13 @@ export function InterstitialAd({ onDone }: { onDone: () => void }) {
           <span className={styles.title}>{t(`ads.${ad.id}.title`)}</span>
         </Link>
 
-        <Button href={`/gotcha/${ad.id}`} variant="primary" size="lg" fullWidth>
+        <Button
+          onClick={() => track("ad_clicked")}
+          href={`/gotcha/${ad.id}`}
+          variant="primary"
+          size="lg"
+          fullWidth
+        >
           {t(`ads.${ad.id}.cta`)}
         </Button>
       </div>

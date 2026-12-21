@@ -26,6 +26,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Keep the original origin for locale rewrites when serving on a loopback IP.
+  skipProxyUrlNormalize: true,
   // Let SCSS partials resolve `@use "@/styles/..."` from the project root.
   sassOptions: {
     includePaths: [process.cwd()],
