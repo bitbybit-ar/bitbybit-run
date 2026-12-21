@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 
 import { useEffect, useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -99,9 +100,18 @@ export function GameCanvas({
           containerRef.current,
           strings,
           sprite,
-          (result) => onFinishRef.current?.(result),
+          (result) => {
+            if (raceNetRef.current) track("race_finish");
+            else if (onFinishRef.current) track("demo_finish");
+            onFinishRef.current?.(result);
+          },
           raceNetRef.current,
-          matchIdRef.current
+          matchIdRef.current,
+          () => {
+            if (raceNetRef.current) track("race_start");
+            else if (onFinishRef.current) track("demo_start");
+            else track("practice_start");
+          }
         )
       );
     })();

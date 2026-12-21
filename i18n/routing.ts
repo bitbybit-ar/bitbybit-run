@@ -7,9 +7,8 @@ export const routing = defineRouting({
   // Default locale (es) is served prefix-free: run.bitbybit.com.ar shows es,
   // /en/* is the English variant.
   localePrefix: "as-needed",
-  // Don't auto-redirect by the browser's Accept-Language — always land on es;
-  // users switch to English with the locale toggle.
-  localeDetection: false,
+  localeDetection: true,
+  localeCookie: { maxAge: 365 * 24 * 60 * 60 },
 });
 
 export const { Link, redirect, usePathname, useRouter, getPathname } =

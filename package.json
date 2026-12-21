@@ -1,6 +1,6 @@
 {
   "name": "bitbybit-run",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "A free, lightweight, web-based multiplayer runner race for the La Crypta Gaming hackathon.",
   "license": "MIT",
@@ -18,46 +18,58 @@
     "db:migrate": "tsx scripts/migrate.ts",
     "test:db:migrate": "MIGRATE_ENV_FILE=.env.test tsx scripts/migrate.ts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:multiplayer": "vitest run tests/multiplayer"
   },
   "dependencies": {
-    "@neondatabase/serverless": "^1.1.0",
-    "@noble/hashes": "^2.2.0",
-    "@noble/secp256k1": "^3.1.0",
-    "@scure/base": "^2.2.0",
-    "drizzle-orm": "^0.45.2",
-    "framer-motion": "^12.40.0",
-    "jose": "^6.2.3",
-    "next": "^16.2.4",
-    "next-intl": "^4.9.1",
+    "@neondatabase/serverless": "^1.2.2",
+    "@noble/hashes": "^2.5.1",
+    "@noble/secp256k1": "^3.3.0",
+    "@scure/base": "^2.5.1",
+    "drizzle-orm": "^0.45.4",
+    "framer-motion": "^12.43.0",
+    "jose": "^6.3.1",
+    "next": "^16.5.3",
+    "next-intl": "^4.17.4",
     "next-themes": "^0.4.6",
-    "nostr-tools": "^2.23.5",
-    "phaser": "^3.88.2",
+    "nostr-tools": "^2.26.1",
+    "phaser": "^4.3.0",
     "qrcode.react": "^4.2.0",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "sass": "^1.98.0",
-    "zod": "^3.25.76"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sass": "^1.109.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@next/eslint-plugin-next": "^16.2.4",
-    "@serwist/turbopack": "^9.5.11",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "@typescript-eslint/eslint-plugin": "^8.0.0",
-    "@typescript-eslint/parser": "^8.0.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "@next/eslint-plugin-next": "^16.5.3",
+    "@serwist/turbopack": "^9.6.0",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@typescript-eslint/eslint-plugin": "^8.77.0",
+    "@typescript-eslint/parser": "^8.77.0",
     "dotenv": "^17.4.2",
-    "drizzle-kit": "^0.31.10",
-    "esbuild": "^0.28.1",
-    "eslint": "^9",
-    "eslint-config-prettier": "^10.1.8",
+    "drizzle-kit": "^0.31.11",
+    "esbuild": "^0.28.2",
+    "eslint": "^9.39.5",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react": "^7.37.5",
     "prettier": "^3.8.3",
     "server-only": "^0.0.1",
-    "serwist": "^9.5.11",
-    "tsx": "^4.22.4",
+    "serwist": "^9.6.0",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.12",
+    "ws": "^8.23.3"
+  },
+  "overrides": {
+    "@serwist/turbopack": {
+      "semver": "7.8.6"
+    },
+    "@esbuild-kit/core-utils@3.3.2": {
+      "esbuild": "0.25.12"
+    }
   }
 }

@@ -11,6 +11,7 @@ import {
 import {
   KIND,
   T_TAG,
+  buildDiscoveryEvent,
   buildRunnerEvent,
   lobbyFilter,
   matchFilter,
@@ -104,6 +105,14 @@ describe("schemas/match MatchDiscoverySchema (self-presence)", () => {
 
   it("accepts a well-formed presence", () => {
     expect(MatchDiscoverySchema.safeParse(base).success).toBe(true);
+  });
+
+  it("binds a presence to its author", () => {
+    const event = asNostrEvent(
+      buildDiscoveryEvent(MatchDiscoverySchema.parse(base))
+    );
+    expect(parseEvent(event)?.type).toBe("discovery");
+    expect(parseEvent({ ...event, pubkey: "b".repeat(64) })).toBeNull();
   });
 
   it("accepts a presence without a name", () => {

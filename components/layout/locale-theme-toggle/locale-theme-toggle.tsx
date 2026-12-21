@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
@@ -28,7 +29,10 @@ export function LocaleThemeToggle({ className }: LocaleThemeToggleProps) {
 
   const toggleLocale = () => {
     const next = locale === "es" ? "en" : "es";
-    router.replace(pathname, { locale: next });
+    track("language_change");
+    router.replace(pathname + window.location.search + window.location.hash, {
+      locale: next,
+    });
   };
 
   return (

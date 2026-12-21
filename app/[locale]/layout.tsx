@@ -1,3 +1,4 @@
+import { Analytics } from "@/components/layout/analytics";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider } from "next-intl";
@@ -168,6 +169,7 @@ export default async function LocaleLayout({
                   <a href="#main" className="skip-link">
                     {t("skipToContent")}
                   </a>
+                  <Analytics />
                   <Navbar />
                   <OfflineBanner />
                   <main id="main">{children}</main>

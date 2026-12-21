@@ -114,6 +114,12 @@ function claim(pubkey: string, lane: number, createdAt: number): ParsedEvent {
 }
 
 describe("match-state lane conflict (one runner per lane)", () => {
+  it("ignores an older seat replayed by another relay after reconnect", () => {
+    const initial = createMatchState({ matchId: "m1", trackId: "classic-v1" });
+    const current = applyEvent(initial, claim(A, 2, 200));
+    expect(applyEvent(current, claim(A, 1, 100))).toBe(current);
+  });
+
   it("keeps the earlier claim when two peers grab the same lane", () => {
     let s = createMatchState({ matchId: "m1", trackId: "classic-v1" });
     s = applyEvent(s, claim(A, 2, 100)); // A claims lane 2 first

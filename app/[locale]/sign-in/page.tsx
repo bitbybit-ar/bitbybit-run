@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { redirect } from "@/i18n/routing";
 import { getSession } from "@/lib/auth";
-import { getUserByPubkey } from "@/lib/creator/users";
 import { SignInClient } from "./signin-client";
 
 export const dynamic = "force-dynamic";
@@ -34,18 +33,8 @@ export default async function SignInPage({
 
   const session = await getSession();
   if (session) {
-    // Already signed in — bounce to the next path (validated
-    // client-side too, but the server-side call honors the same
-    // whitelist) or to the home default. Honor the stored language
-    // preference over the URL locale: the row is the source of truth
-    // and may be newer than the session JWT.
     const { next } = await searchParams;
-    const user = await getUserByPubkey(session.pubkey);
-    const preferred =
-      user?.locale === "en" || user?.locale === "es"
-        ? user.locale
-        : session.locale;
-    redirect({ href: safeNext(next), locale: preferred });
+    redirect({ href: safeNext(next), locale });
   }
 
   return <SignInClient locale={locale === "en" ? "en" : "es"} />;

@@ -1,4 +1,5 @@
 "use client";
+import { track, trackRoom } from "@/lib/analytics";
 
 import {
   createContext,
@@ -26,7 +27,11 @@ import { useSignerContext } from "@/lib/contexts/signer-context";
 import { useActiveMatch } from "@/lib/contexts/active-match-context";
 import { postMatchResult } from "@/lib/multiplayer/persist-result";
 import type { SignerHandle } from "@/lib/nostr/signers";
-import { getCharacter, type CharacterId } from "@/lib/game/characters";
+import {
+  CHARACTERS,
+  getCharacter,
+  type CharacterId,
+} from "@/lib/game/characters";
 import styles from "./play-stage.module.scss";
 
 type FinishResult = { time: number; points: number };
@@ -300,8 +305,11 @@ function LobbyAndRace({
   const selfPubkey = match.selfPubkey;
   // Have I taken a seat in this match? (Computed before the early returns so the
   // leave-guard effect below sees it in every branch.)
-  const amInRoster =
-    !!selfPubkey && !!snap?.players.some((p) => p.pubkey === selfPubkey);
+  const seat = snap?.players.find((p) => p.pubkey === selfPubkey);
+  const amInRoster = !!seat && !seat.left;
+  const character =
+    CHARACTERS.find((c) => c.startLane === seat?.lane) ??
+    getCharacter(selectedId);
 
   // Warn before navigating away once I'm in an abandonable match (seat taken
   // and not yet resolved) — leaving strands or DNFs the others. Lifted off once
@@ -318,6 +326,14 @@ function LobbyAndRace({
   const multiplayer = (snap?.players.length ?? 0) > 1;
   // I've crossed but others may still be racing.
   const selfFinished = !!selfPubkey && !!snap?.finishes[selfPubkey];
+
+  const roomId = match.matchId;
+  useEffect(() => {
+    if (!amInRoster || !roomId) return;
+    trackRoom(roomId, match.isHost, multiplayer, status !== "waiting");
+    if (match.isHost && multiplayer && status === "playing")
+      track("room_started", roomId);
+  }, [amInRoster, roomId, match.isHost, multiplayer, status]);
 
   // Reflect the match sub-stage in the URL (mirrors the render branches below).
   useStageUrl(
@@ -382,8 +398,8 @@ function LobbyAndRace({
         <RaceFinishBanner snapshot={snap} />
       )}
       <GameCanvas
-        key={selectedId}
-        character={getCharacter(selectedId)}
+        key={character.id}
+        character={character}
         raceNet={multiplayer ? (match.raceNet ?? undefined) : undefined}
         matchId={match.matchId ?? undefined}
       />

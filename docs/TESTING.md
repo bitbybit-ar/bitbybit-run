@@ -10,10 +10,19 @@ How the test suite is organized, how to run it, and what it covers. The runner i
 npm test               # run the whole suite once (vitest run)
 npm run test:watch     # watch mode while developing
 npm run test:unit      # only tests/unit  — pure logic, no DB, runs anywhere
+npm run test:multiplayer  # local relay and disposable PostgreSQL
 npm run test:integration  # only tests/integration — needs a test database
 ```
 
-There are **24 unit test files** (180+ cases) plus an **integration suite** that
+Run `npm run test:multiplayer` with Node 24 and permission to bind a loopback
+socket. It creates disposable signing keys, two cookie jars, a signature-checking
+WebSocket relay and an in-memory PostgreSQL instance using PGlite. It exercises
+the route handlers directly. The second scenario replaces a client mid-race,
+checks that its rival receives fresh positions, then verifies a voluntary exit.
+The relay only models the Nostr messages needed here. Public relay retention,
+external signers and network latency need separate checks.
+
+The project also has unit tests and an **integration suite** that
 runs against a Neon test branch. The suite covers the backend and the game's core
 logic — see [Coverage](#coverage) below.
 
@@ -25,6 +34,7 @@ tests/
 │   ├── lib/…         # auth, nostr, schemas, multiplayer, game, lightning…
 │   ├── app/api/…     # route handlers (matches)
 │   └── db/…          # Drizzle schema shape
+├── multiplayer/      # local Nostr and PostgreSQL tests
 ├── integration/      # hits a real Neon test branch
 │   ├── store.test.ts # persistence path: route → store → leaderboard
 │   └── setup.ts      # cleanDb() — TRUNCATEs match tables before each test

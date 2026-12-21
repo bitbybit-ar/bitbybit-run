@@ -671,6 +671,7 @@ export class RaceScene extends Phaser.Scene {
       this.startHold -= dt;
       if (this.startHold <= 0) {
         this.showToast(this.strings.go, 0.7);
+        if (this.elapsed === 0) this.registry.get("onStart")?.();
         Sound.go();
         // Warm the boost clip cache so the first 🚀 pickup plays instantly.
         preloadSounds();
@@ -682,8 +683,9 @@ export class RaceScene extends Phaser.Scene {
       this.updatePoison(dt);
       if (this.drunkTimer > 0) this.drunkTimer -= dt;
       if (this.boostTimer > 0) this.boostTimer -= dt;
-      this.checkFinish();
+      // Include the crossing frame in both the HUD and the finish callback.
       this.elapsed += dt;
+      this.checkFinish();
       this.persistResume(dt);
     }
 
@@ -1018,13 +1020,13 @@ export class RaceScene extends Phaser.Scene {
     const edgeX = (seg: Seg, lane: number) =>
       seg.cx + (lane - (LANES - 1) / 2) * this.laneSpacing * seg.s;
 
-    const leftEdge = segs.map((seg) => ({ x: edgeX(seg, -0.5), y: seg.y }));
-    const rightEdge = segs.map((seg) => ({
-      x: edgeX(seg, LANES - 0.5),
-      y: seg.y,
-    }));
+    const trackEdge = (lane: number) =>
+      segs.map((seg) => new Phaser.Math.Vector2(edgeX(seg, lane), seg.y));
     g.fillStyle(GAME_COLORS.track, 1);
-    g.fillPoints([...leftEdge, ...rightEdge.slice().reverse()], true);
+    g.fillPoints(
+      [...trackEdge(-0.5), ...trackEdge(LANES - 0.5).reverse()],
+      true
+    );
 
     // Lane lines — per-segment so width and opacity taper toward the horizon.
     for (let b = -0.5; b <= LANES - 0.5; b += 1) {
@@ -1472,7 +1474,7 @@ export class RaceScene extends Phaser.Scene {
     }
     label
       .setText(r.name)
-      .setPosition(p.x, p.y - 70 * p.s)
+      .setPosition(p.x, p.y - 124 * p.s)
       .setScale(Math.max(0.7, p.s))
       .setAlpha(r.status === "finished" ? 0.6 : 1)
       .setVisible(true);
@@ -1578,7 +1580,8 @@ export const createGameConfig = (
   raceNet?: RaceNet,
   /** Live match id — seeds this match's obstacle/food layout (so every player
    *  in the match shares it) and keys the local resume-on-reconnect store. */
-  matchId?: string
+  matchId?: string,
+  onStart?: () => void
 ): Phaser.Types.Core.GameConfig => ({
   type: Phaser.AUTO,
   parent,
@@ -1596,6 +1599,7 @@ export const createGameConfig = (
     preBoot: (game) => {
       game.registry.set("strings", strings ?? DEFAULT_STRINGS);
       if (character) game.registry.set("character", character);
+      if (onStart) game.registry.set("onStart", onStart);
       if (onFinish) game.registry.set("onFinish", onFinish);
       if (raceNet) game.registry.set("raceNet", raceNet);
       if (matchId) game.registry.set("matchId", matchId);

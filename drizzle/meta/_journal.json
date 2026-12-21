@@ -36,6 +36,13 @@
       "when": 1782333986254,
       "tag": "0004_furry_hex",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797879252234,
+      "tag": "0005_game_counters",
+      "breakpoints": true
     }
   ]
 }

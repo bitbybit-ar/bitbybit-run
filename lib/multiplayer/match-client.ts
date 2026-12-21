@@ -165,7 +165,7 @@ export class MatchClient {
       this.state = next;
       this.emit();
     }
-    this.startHeartbeat();
+    if (this.state.status === "waiting") this.startHeartbeat();
     await this.publishPresence();
   }
 
@@ -382,6 +382,22 @@ export class MatchClient {
 
     this.state = next;
     this.emit();
+
+    // A reload restores our signed seat but creates a new frame signer.
+    // Bind it once, before peers try to verify our next movement or finish.
+    if (
+      !this.lastSeat &&
+      next.status === "playing" &&
+      parsed.type === "discovery" &&
+      parsed.data.pubkey === this.pubkey &&
+      parsed.data.status === "playing" &&
+      !parsed.data.left &&
+      next.players.some((p) => p.pubkey === this.pubkey)
+    ) {
+      const { lane, name } = parsed.data;
+      void this.announceSelf({ lane, name }).catch(() => {});
+      return;
+    }
 
     // The first finish starts the grace clock that bounds how long finishers
     // wait for the rest (no-op once already armed or the match is over).
