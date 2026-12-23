@@ -1,19 +1,9 @@
-import { spawnSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { createSerwistRoute } from "@serwist/turbopack";
 
-// Serves the compiled service worker at `/serwist/sw.js` (built from app/sw.ts
-// via esbuild) together with the precache manifest.
-//
-// One revision per deploy is enough to bust these dynamic pages: we tag them
-// with the current commit so a new build invalidates the precached HTML.
-const revision =
-  spawnSync("git", ["rev-parse", "HEAD"], {
-    encoding: "utf-8",
-  }).stdout.trim() ||
-  // Fall back to a build-time constant when git isn't available (e.g. a shallow
-  // CI checkout) so the precache still has a stable revision.
-  process.env.VERCEL_GIT_COMMIT_SHA ||
-  "dev";
+// sw.js is generated once per production build. Even builds from the same
+// commit can reference different Next.js chunks and layouts.
+const revision = randomUUID();
 
 export const { dynamic, dynamicParams, revalidate, generateStaticParams, GET } =
   createSerwistRoute({

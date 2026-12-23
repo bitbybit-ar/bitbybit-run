@@ -285,7 +285,7 @@ native Vercel integration.
 - Identity = the user's **npub/pubkey**. Fetch their profile (kind 0) for name &
   avatar, and their `lud16` Lightning address for zaps.
 - No passwords, no email, no session DB needed for auth.
-- Login is a signed **NIP-98** event (kind 27235), valid in a ±10s window and
+- Login is a signed **NIP-98** event (kind 27235), accepted up to 45s old or 10s ahead and
   honored **once** — a durable `auth_nonces` record rejects a replayed header
   even across serverless instances (see [`AUTH.md`](AUTH.md)).
 
