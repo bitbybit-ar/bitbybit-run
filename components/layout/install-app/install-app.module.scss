@@ -117,3 +117,10 @@
     animation: none;
   }
 }
+
+// The home banner scrolls with the track. Keep the install prompt in flow
+// below it so the two never compete for the same space on short phones.
+:global(#page-frame:has([data-game-scene])) ~ .wrapper {
+  position: static;
+  margin: $spacing-12;
+}

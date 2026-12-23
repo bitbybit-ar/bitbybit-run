@@ -172,8 +172,10 @@ export default async function LocaleLayout({
                   <Analytics />
                   <Navbar />
                   <OfflineBanner />
-                  <main id="main">{children}</main>
-                  <FakeAds />
+                  <div id="page-frame">
+                    <main id="main">{children}</main>
+                    <FakeAds />
+                  </div>
                   <InstallApp />
                   <SiteFooter />
                 </ActiveMatchProvider>

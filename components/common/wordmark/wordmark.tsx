@@ -5,9 +5,6 @@ export interface WordmarkProps {
   className?: string;
 }
 
-// "BitByBit" in the active text color, "RUN" filled with the brand
-// orange→green→gold gradient (same hues as <LogoBlocks />). Font-size is
-// inherited so each call-site controls its own display scale.
 export function Wordmark({ className }: WordmarkProps) {
   return (
     <span className={cn(styles.wordmark, className)}>

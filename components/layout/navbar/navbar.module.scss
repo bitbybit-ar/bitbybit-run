@@ -1,49 +1,92 @@
 @use "@/styles/colors" as *;
 @use "@/styles/spacing" as *;
 @use "@/styles/z-index" as *;
-@use "@/styles/media-mixins" as *;
 
 .navbar {
   position: sticky;
   top: 0;
-  inset-inline: 0;
   z-index: $z-index-navbar;
-  background: alpha($color-bg, 72%);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: $color-surface;
   border-bottom: 1px solid $color-border;
 }
 
+.inner,
+.links,
+.links a,
+.login {
+  display: flex;
+  align-items: center;
+}
 .inner {
-  max-width: $container-max-width;
-  margin: 0 auto;
-  padding: $spacing-12 $container-padding;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $spacing-16;
-
-  @include mobile {
-    padding: $spacing-12 $container-padding-mobile;
+  margin-inline: auto;
+  padding: 8px clamp(12px, 4vw, 56px);
+  max-width: 1440px;
+  gap: 20px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+.links {
+  margin-inline-start: auto;
+  gap: 24px;
+  a {
+    color: $color-text-primary;
+    min-height: 44px;
+    justify-content: center;
+    white-space: nowrap;
+    &:hover,
+    &[aria-current] {
+      text-decoration: underline 3px $color-primary;
+      text-underline-offset: 6px;
+    }
   }
 }
-
-.right {
-  display: flex;
-  align-items: center;
-  gap: $spacing-12;
-
-  @include mobile {
-    gap: $spacing-8;
+.inner .login {
+  min-height: $spacing-40;
+  padding: 0 $spacing-16;
+  gap: $spacing-8;
+  font-size: inherit;
+  --button-depth: 3px;
+}
+.compactIcon {
+  display: none;
+}
+@media (max-width: 760px) {
+  .inner {
+    gap: 10px;
+    padding-inline: 16px;
+  }
+  .links {
+    gap: 14px;
+  }
+  .inner .login {
+    padding-inline: 10px;
   }
 }
-
-// On phones the leaderboard button collapses to its 🏆 icon to free up room
-// (the button keeps an aria-label, so its name is still announced).
-.navLabel {
-  margin-inline-start: $spacing-4;
-
-  @include mobile {
+@media (max-width: 620px) {
+  .label {
     display: none;
+  }
+  .compactIcon {
+    display: block;
+  }
+  .inner {
+    gap: 6px;
+    padding-inline: 10px;
+    font-size: 0.875rem;
+  }
+  .links {
+    gap: 2px;
+  }
+  .links a,
+  .inner .login {
+    min-width: 38px;
+  }
+  .inner .login {
+    padding: 0;
+    justify-content: center;
+    min-height: 36px;
+  }
+  .links a[aria-current] {
+    color: $color-primary;
   }
 }

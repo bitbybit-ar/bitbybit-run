@@ -1,85 +1,32 @@
 @use "@/styles/colors" as *;
-@use "@/styles/spacing" as *;
 @use "@/styles/typography" as *;
-@use "@/styles/media-mixins" as *;
 
-// Arcade pixel block (same hard border + offset shadow as <Button>), but always
-// white so it reads as a neutral control next to the pink CTA.
 .group {
-  display: inline-flex;
-  align-items: stretch;
-  background: $static-white;
-  // White box in both themes → keep a dark border + divider so they stay
-  // visible; only the offset shadow flips to the contrasting arcade edge.
-  border: 3px solid $pixel-shadow;
-  border-radius: 4px;
-  overflow: hidden;
-  box-shadow: 4px 4px 0 0 $arcade-edge;
-  transition:
-    transform 0.1s ease,
-    box-shadow 0.1s ease;
-
-  // Lighter shadow on phones so the navbar cluster fits without overflowing.
-  @include mobile {
-    box-shadow: 2px 2px 0 0 $arcade-edge;
-  }
-
-  &:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 0 $arcade-edge;
-  }
-
-  &:active {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 0 $arcade-edge;
-  }
-}
-
-.toggle {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 40px;
-  padding: $spacing-8 $spacing-12;
+  border-inline-start: 1px solid $color-border;
+  padding-inline-start: 12px;
+}
+.toggle {
+  display: grid;
+  place-items: center;
+  height: 40px;
+  width: 40px;
+  color: $color-text-primary;
   background: transparent;
-
-  @include mobile {
-    min-width: 36px;
-    padding: $spacing-8;
-  }
   border: none;
-  color: $static-navy;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: $font-size-base;
-  font-weight: $font-weight-bold;
-  font-family: $font-display;
-  line-height: 1;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease;
-
+  font: 700 1rem $font-display;
   &:hover {
-    color: $color-primary;
-    background: alpha($color-primary, 10%);
-  }
-
-  &:focus-visible {
-    outline: 3px solid $focus-ring;
-    outline-offset: -3px;
-  }
-
-  & + & {
-    border-left: 3px solid $pixel-shadow;
+    background: $color-bg-2;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
+@media (max-width: 620px) {
   .group {
-    transition: none;
-
-    &:hover,
-    &:active {
-      transform: none;
-    }
+    padding: 0;
+    border: 0;
+  }
+  .toggle {
+    width: 36px;
   }
 }

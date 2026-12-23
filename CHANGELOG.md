@@ -10,6 +10,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Nostr login accepts signer-enabled NIP-05 addresses, shows pending approval
+  links and clears the local client key on logout. Login signatures must match
+  the exact request and account, with more time for mobile approval.
+
+- Sign-in always requests a fresh response. The PWA refreshes its fallback
+  and practice pages on each build and lets players retry the original page
+  when the server is unreachable.
+
+### Changed
+
+- The global leaderboard features a first-page stadium podium with Nostr
+  avatars and keeps all three sortable stats visible on mobile in the table.
+
+- Sign-in uses a pixel-art locker room in both themes. Private key import stays
+  visible with its warning. Newly generated keys require backup confirmation.
+
+- How to play now sits beside the leaderboard in the navigation bar.
+  The compact footer keeps the BitByBit projects and GitHub together.
+- The home page now puts the four runners on a full-width starting line.
+  The landscape follows the light and dark themes and continues behind the
+  original parody ads.
+- The home page offers a direct solo demo and a separate Nostr multiplayer
+  entry in English and Spanish. Signed-in players see the race browser first.
+
 ## [1.1.0] — 2026-12-21
 
 ### Added

@@ -3,6 +3,7 @@
 import { useEffect, useCallback, useRef, useId } from "react";
 import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CloseIcon, ArrowLeftIcon } from "@/components/icons";
 import { useClickOutside } from "@/lib/hooks/useClickOutside";
@@ -13,6 +14,7 @@ type ModalSize = "sm" | "md" | "lg";
 interface ModalProps {
   children: React.ReactNode;
   onClose: () => void;
+  closeDisabled?: boolean;
   title?: React.ReactNode;
   /**
    * Fallback accessible label when the modal has no visible `title`.
@@ -41,7 +43,8 @@ const FOCUSABLE_SELECTOR = [
 
 export function Modal({
   children,
-  onClose,
+  onClose: requestClose,
+  closeDisabled = false,
   title,
   ariaLabel,
   onBack,
@@ -52,6 +55,9 @@ export function Modal({
   const modalRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
 
+  const onClose = useCallback(() => {
+    if (!closeDisabled) requestClose();
+  }, [closeDisabled, requestClose]);
   useClickOutside(modalRef, onClose);
 
   // Store the element that was focused when the modal mounted so we
@@ -124,30 +130,34 @@ export function Modal({
       aria-label={title ? undefined : ariaLabel}
     >
       <div ref={modalRef} className={cn(styles.modal, styles[size], className)}>
-        {title && (
-          <div className={styles.titleRow}>
-            {onBack && (
-              <button
-                type="button"
-                className={styles.backButton}
-                onClick={onBack}
-                aria-label={t("back")}
-              >
-                <ArrowLeftIcon size={18} />
-              </button>
-            )}
-            <h3 id={titleId} className={styles.title}>
+        <div className={styles.titleRow}>
+          {onBack && (
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              onClick={onBack}
+              aria-label={t("back")}
+            >
+              <ArrowLeftIcon size={18} />
+            </Button>
+          )}
+          {title && (
+            <h2 id={titleId} className={styles.title}>
               {title}
-            </h3>
-          </div>
-        )}
-        <button
-          className={styles.closeButton}
-          onClick={onClose}
-          aria-label={t("closeDialog")}
-        >
-          <CloseIcon size={20} />
-        </button>
+            </h2>
+          )}
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            disabled={closeDisabled}
+            onClick={onClose}
+            aria-label={t("closeDialog")}
+          >
+            <CloseIcon size={18} />
+          </Button>
+        </div>
         {children}
       </div>
     </div>

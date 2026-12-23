@@ -19,8 +19,12 @@
   "landing": {
     "title": "BitByBit RUN",
     "subtitle": "Corré por la pista. Agarrá la comida buena para acelerar, esquivá la chatarra o te manda al baño y perdés terreno. El primero en llegar gana.",
-    "tagline": "Corré, Comé, Ganá 🏃💨\nEl cardio nunca pagó tan bien.",
-    "play": "Jugar",
+    "tagline": "Corré, comé, ganá. El cardio nunca pagó tan bien.",
+    "demo": "Probar demo",
+    "demoHint": "Sin cuenta · Sprinter",
+    "multiplayer": "Multijugador",
+    "nostrHint": "Requiere Nostr",
+    "rooms": "Ver salas",
     "howToPlay": "Cómo jugar"
   },
   "leaderboard": {
@@ -310,7 +314,7 @@
   "login": {
     "metadataTitle": "Iniciar sesión",
     "title": "Iniciá sesión con Nostr",
-    "subtitle": "Iniciá sesión para guardar tus carreras y correr con tu identidad.",
+    "subtitle": "Conectá tu identidad para competir y guardar tus carreras.",
     "extensionTitle": "Extensión del navegador",
     "extensionDescription": "Nostr WoT, Alby, nos2x u otra extensión",
     "extensionDetected": "Detectada",
@@ -364,8 +368,8 @@
     "connectCopiedURI": "¡Copiada!",
     "connectBunkerModalTitle": "Conectá tu bunker",
     "connectBunkerModalIntro": "Pegá la URL bunker:// que te da tu firmante remoto (o un NIP-05 tipo usuario@dominio).",
-    "connectBunkerLabel": "URL del bunker",
-    "connectBunkerPlaceholder": "bunker://abc123…@relay.example.com",
+    "connectBunkerLabel": "URL del bunker o NIP-05",
+    "connectBunkerPlaceholder": "bunker://…?relay=wss://relay.example",
     "connectBunkerSubmit": "Conectar",
     "connectConnecting": "Conectando con tu signer…",
     "connectExpired": "La conexión venció. Probá de nuevo.",
@@ -373,7 +377,9 @@
     "connectApproveInSigner": "Aprobá la conexión en tu signer",
     "connectCompatible": "Compatible con Amber, nsec.app, Keychat, nsecBunker y más.",
     "connectError": "No pudimos conectar con tu signer. Probá de nuevo.",
-    "connectInvalidBunker": "La URL bunker:// no parece válida."
+    "connectInvalidBunker": "Revisá la URL o el identificador NIP-05. El firmante debe indicar al menos un relay seguro.",
+    "expiredSignature": "La firma venció. Volvé a intentarlo y revisá la hora de tu dispositivo.",
+    "identityChanged": "Cambió la cuenta del firmante. Volvé a elegir tu identidad."
   },
   "reSignIn": {
     "extensionRejected": "La extensión rechazó la firma.",
@@ -579,9 +585,10 @@
   "offline": {
     "title": "Estás sin conexión.",
     "body": "El modo práctica sigue funcionando; el multijugador necesita conexión.",
-    "pageTitle": "Estás sin conexión",
-    "pageBody": "No hay conexión ahora. El lobby multijugador necesita red, pero podés jugar una práctica en solitario igual.",
-    "pagePractice": "🏃 Jugar práctica",
+    "pageTitle": "No pudimos cargar la página",
+    "pageBody": "Para entrar con Nostr y competir necesitás conexión con el servidor. Mientras tanto, podés practicar a solas.",
+    "pagePractice": "Jugar práctica",
+    "retry": "Reintentar",
     "pageHome": "Inicio"
   }
 }

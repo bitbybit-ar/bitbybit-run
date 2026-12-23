@@ -30,8 +30,10 @@ zapping the winner.
 
 ## 1. The landing page — `/`
 
-**Do:** open the home page. **Notice:** the one-screen pitch and the **Play**
-button. Try the **theme toggle** and the **language switch** (`/` vs `/en`).
+Open the home page and switch themes to see the four runners at sunset and
+in daylight. Try the language switch (`/` and `/en`). **Try the demo** starts a
+solo race with Sprinter. **Multiplayer** takes you through Nostr sign-in.
+Signed-in players see **Browse races** first.
 
 ## 2. Learn the rules — `/how-to-play`
 
@@ -55,8 +57,9 @@ accelerate — you can steer and accelerate at once).
 
 ## 4. The fake ads — everywhere 🎣
 
-**Do:** spot the spammy banners in the desktop margins (a sticky bottom banner on
-mobile). Click any of them — "You won 1 BTC!", "double your sats", "Elon
+Look for the spammy banners in the desktop margins. On smaller screens a
+single ad sits below the starting line and scrolls with the home page. On
+other pages it stays at the bottom of the screen. Click any of them — "You won 1 BTC!", "double your sats", "Elon
 giveaway".
 
 **Notice:** every click lands on a **"Gotcha"** page with a punchline and a
@@ -131,7 +134,9 @@ returns you to the races browser.
 ## 10. The leaderboard — `/leaderboard`
 
 **Do:** open the global ranking. **Notice:** it's **sortable** (toggle
-**Wins / Best / Races**), **paginated** (10 per page), with podium styling.
+**Wins / Best / Races**), **paginated** (10 per page), with Nostr avatars. On page one,
+the stadium podium shows the top three for the selected stat. The table
+continues at fourth place and page two starts at eleventh.
 Standings are saved to a serverless Postgres database the moment a match ends.
 
 ## 11. Install it & play offline 📲

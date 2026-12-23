@@ -4,24 +4,23 @@
 @use "@/styles/media-mixins" as *;
 
 .page {
-  flex: 1;
-  width: 100%;
-  max-width: 560px;
-  margin: 0 auto;
-  padding: $spacing-32 $container-padding;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  position: relative;
+  width: min(100%, 32rem);
+  margin-inline: auto;
+  padding: $spacing-32 $spacing-20 $spacing-80;
   text-align: center;
-  gap: $spacing-12;
-
   @include mobile {
-    justify-content: flex-start;
-    padding-top: $spacing-40;
+    padding-block: $spacing-16 $spacing-48;
   }
 }
-
+.page .card {
+  display: grid;
+  justify-items: center;
+  gap: $spacing-12;
+  @include mobile {
+    padding: $spacing-16;
+  }
+}
 .icon {
   font-size: clamp(2.5rem, 9vw, 4rem);
   line-height: 1;
@@ -38,15 +37,26 @@
 .body {
   margin: 0;
   font-family: $font-family-base;
-  font-size: $font-size-subtitle;
+  font-size: $font-size-base;
   color: $color-text-secondary;
   line-height: $line-height-base;
 }
 
 .actions {
-  margin-top: $spacing-12;
+  margin-block: $spacing-4;
   display: flex;
   flex-wrap: wrap;
   gap: $spacing-12;
   justify-content: center;
+}
+
+.actions button,
+.actions a {
+  padding-inline: $spacing-16;
+}
+@include mobile {
+  .actions {
+    display: grid;
+    width: 100%;
+  }
 }

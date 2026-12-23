@@ -15,7 +15,7 @@ import styles from "./extension-signer-button.module.scss";
 
 interface ExtensionSignerButtonProps {
   /** Called with a ready-to-use signer once the user grants access. */
-  onSigner: (signer: SignerHandle) => void | Promise<void>;
+  onSigner: (signer: SignerHandle) => Promise<boolean>;
   /** Called with a structured error on failure. */
   onError?: (error: AuthError) => void;
   /**
@@ -53,7 +53,13 @@ export function ExtensionSignerButton({
       check();
       setIsChecking(false);
     }, 500);
-    return () => clearTimeout(timer);
+    window.addEventListener("focus", check);
+    const lateCheck = setTimeout(check, 2500);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(lateCheck);
+      window.removeEventListener("focus", check);
+    };
   }, []);
 
   if (!hasExtension && hideIfUnavailable) return null;

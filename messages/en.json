@@ -19,8 +19,12 @@
   "landing": {
     "title": "BitByBit RUN",
     "subtitle": "Race down the track. Grab the good food to sprint, dodge the junk or it'll send you to the bathroom and cost you ground. First to the finish wins.",
-    "tagline": "Run, Eat, Win 🏃💨\nCardio never paid this well.",
-    "play": "Play",
+    "tagline": "Run, eat, win. Cardio never paid this well.",
+    "demo": "Try the demo",
+    "demoHint": "No login · Sprinter",
+    "multiplayer": "Multiplayer",
+    "nostrHint": "Nostr login required",
+    "rooms": "Browse races",
     "howToPlay": "How to play"
   },
   "leaderboard": {
@@ -310,7 +314,7 @@
   "login": {
     "metadataTitle": "Sign in",
     "title": "Sign in with Nostr",
-    "subtitle": "Sign in to save your runs and race under your own identity.",
+    "subtitle": "Connect your identity to race and save your results.",
     "extensionTitle": "Browser Extension",
     "extensionDescription": "Nostr WoT, Alby, nos2x or another extension",
     "extensionDetected": "Detected",
@@ -364,8 +368,8 @@
     "connectCopiedURI": "Copied!",
     "connectBunkerModalTitle": "Connect your bunker",
     "connectBunkerModalIntro": "Paste the bunker:// URL from your remote signer (or a NIP-05 like user@domain).",
-    "connectBunkerLabel": "Bunker URL",
-    "connectBunkerPlaceholder": "bunker://abc123…@relay.example.com",
+    "connectBunkerLabel": "Bunker URL or NIP-05",
+    "connectBunkerPlaceholder": "bunker://…?relay=wss://relay.example",
     "connectBunkerSubmit": "Connect",
     "connectConnecting": "Connecting to your signer…",
     "connectExpired": "The connection expired. Try again.",
@@ -373,7 +377,9 @@
     "connectApproveInSigner": "Approve the connection in your signer",
     "connectCompatible": "Compatible with Amber, nsec.app, Keychat, nsecBunker and more.",
     "connectError": "We couldn't connect to your signer. Try again.",
-    "connectInvalidBunker": "That bunker:// URL doesn't look valid."
+    "connectInvalidBunker": "Check the URL or NIP-05 address. The signer must provide a secure relay.",
+    "expiredSignature": "Signature expired. Please try again and check your device clock.",
+    "identityChanged": "Your signer switched accounts. Select your identity again."
   },
   "reSignIn": {
     "extensionRejected": "The extension declined to sign.",
@@ -579,9 +585,10 @@
   "offline": {
     "title": "You're offline.",
     "body": "Practice still works — multiplayer needs a connection.",
-    "pageTitle": "You're offline",
-    "pageBody": "No connection right now. The multiplayer lobby needs the network, but you can still play a solo practice run.",
-    "pagePractice": "🏃 Play practice",
+    "pageTitle": "We couldn’t load this page",
+    "pageBody": "Signing in with Nostr and racing others requires a connection to the server. You can still practice solo.",
+    "pagePractice": "Play practice",
+    "retry": "Retry",
     "pageHome": "Home"
   }
 }

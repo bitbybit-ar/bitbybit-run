@@ -26,25 +26,13 @@ import {
 import { createNewIdentity } from "@/lib/nostr/create-account";
 import { makeNsecSigner, type SignerHandle } from "@/lib/nostr/signers";
 import type { Locale } from "@/lib/schemas/auth";
+import { LockerRoom } from "./locker-room";
 import styles from "./signin.module.scss";
 
 type Panel = "picker" | "nsec" | "nip46-qr" | "nip46-bunker";
 
-// Discriminated state machine for the create-identity flow:
-//
-//  - `idle`        — no identity generation in flight; modal closed.
-//  - `auth_failed` — nsec is on screen but the auth round-trip
-//                    failed; carries the signer for retry + the
-//                    localised error to render. Continue stays
-//                    disabled until we leave this state.
-//  - `ready`       — auth succeeded; modal stays open so the user
-//                    can copy the nsec and click Continue.
-//
-// Encoding it as a tagged union makes it impossible to forget the
-// signer-clearing step on success — the success transition is
-// `auth_failed` → `ready` which simply swaps to a variant without
-// a `signer` field, so any code that tried to reuse it post-
-// success would fail to type-check.
+// Keep the same in-memory key through failures and retries. Only the
+// confirmation dialog can reveal it, and it starts masked.
 type CreateState =
   | { kind: "idle" }
   | {
@@ -86,6 +74,8 @@ export function SignInClient({ locale }: SignInClientProps) {
 
   const [isCreating, setIsCreating] = useState(false);
   const [isCopied, setIsCopied] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const [hasSeenKey, setHasSeenKey] = useState(false);
   const [isAcknowledged, setIsAcknowledged] = useState(false);
   const [createState, setCreateState] = useState<CreateState>({
     kind: "idle",
@@ -96,7 +86,14 @@ export function SignInClient({ locale }: SignInClientProps) {
   const messageFor = (
     result: Extract<LoginResult, { ok: false }>
   ): string | null => {
+    if (result.reason === "api" && result.code === "auth_clock_skew")
+      return t("expiredSignature");
     if (result.reason === "signer") {
+      if (
+        result.cause instanceof Error &&
+        result.cause.message === "signer_mismatch"
+      )
+        return t("identityChanged");
       if (isSignerCancellation(result.cause)) return null;
       return lookupAuthError(loginError("nostr_signing_rejected"));
     }
@@ -115,10 +112,11 @@ export function SignInClient({ locale }: SignInClientProps) {
     if (!result.ok) {
       const msg = messageFor(result);
       if (msg) setErrorMessage(msg);
-      return;
+      return false;
     }
     // Keep the active language, including a manual switch on this screen.
     router.push(nextPath);
+    return true;
   };
 
   const handleError = (err: AuthError) => {
@@ -130,72 +128,44 @@ export function SignInClient({ locale }: SignInClientProps) {
     setErrorMessage(null);
   };
 
-  const handleCreateIdentity = async () => {
-    setErrorMessage(null);
+  const authenticateNewIdentity = async (
+    nsec: string,
+    signer: SignerHandle
+  ) => {
     setIsCreating(true);
+    setCreateState({ kind: "auth_failed", nsec, signer, error: null });
     try {
-      const { secretKey, pubkey, nsec } = createNewIdentity();
-      const signer = makeNsecSigner(secretKey, pubkey);
-      // Enter `auth_failed` BEFORE awaiting the round-trip — this
-      // pins the freshly-generated nsec on screen immediately so a
-      // network blip mid-call never strips the user of the only
-      // copy of their key. Same posture as the arena reference.
-      setCreateState({ kind: "auth_failed", nsec, signer, error: null });
       const result = await completeLoginWithSigner(signer, locale);
-      if (!result.ok) {
-        const msg = messageFor(result);
-        setCreateState({
-          kind: "auth_failed",
-          nsec,
-          signer,
-          error: msg ?? null,
-        });
-        return;
-      }
-      // Success — swap to `ready`. The signer field drops off the
-      // variant so any code that tried to reuse it would not
-      // type-check.
-      setCreateState({ kind: "ready", nsec });
+      setCreateState(
+        result.ok
+          ? { kind: "ready", nsec }
+          : {
+              kind: "auth_failed",
+              nsec,
+              signer,
+              error: messageFor(result) ?? t("error"),
+            }
+      );
     } catch {
-      setErrorMessage(t("error"));
-      setCreateState({ kind: "idle" });
+      setCreateState({ kind: "auth_failed", nsec, signer, error: t("error") });
     } finally {
       setIsCreating(false);
     }
   };
 
-  // Retry the auth round-trip with the SAME signer we already
-  // generated. Crucial: do NOT call createNewIdentity again — that
-  // would burn the user's first nsec and hand them a fresh one
-  // they have not memorised.
-  const handleRetryCreateAuth = async () => {
-    if (createState.kind !== "auth_failed") return;
-    const { nsec, signer } = createState;
-    setCreateState({ kind: "auth_failed", nsec, signer, error: null });
-    setIsCreating(true);
+  const handleCreateIdentity = () => {
+    setErrorMessage(null);
     try {
-      const result = await completeLoginWithSigner(signer, locale);
-      if (!result.ok) {
-        const msg = messageFor(result);
-        setCreateState({
-          kind: "auth_failed",
-          nsec,
-          signer,
-          error: msg ?? null,
-        });
-        return;
-      }
-      setCreateState({ kind: "ready", nsec });
+      const { secretKey, pubkey, nsec } = createNewIdentity();
+      void authenticateNewIdentity(nsec, makeNsecSigner(secretKey, pubkey));
     } catch {
-      setCreateState({
-        kind: "auth_failed",
-        nsec,
-        signer,
-        error: t("error"),
-      });
-    } finally {
-      setIsCreating(false);
+      setErrorMessage(t("error"));
     }
+  };
+
+  const handleRetryCreateAuth = () => {
+    if (createState.kind === "auth_failed")
+      void authenticateNewIdentity(createState.nsec, createState.signer);
   };
 
   const handleCopyNsec = async () => {
@@ -211,216 +181,246 @@ export function SignInClient({ locale }: SignInClientProps) {
   };
 
   const handleContinueAfterCreate = () => {
+    if (!isAcknowledged || isCreating) return;
     setCreateState({ kind: "idle" });
     setIsAcknowledged(false);
-    router.push(nextPath);
+    setHasSeenKey(false);
+    setRevealed(false);
+    setIsCopied(false);
+    if (!isAuthFailed) router.push(nextPath);
   };
 
   return (
-    <Container center>
-      <div className={styles.column}>
-        <Card variant="default" className={styles.card}>
-          <h1 className={styles.title}>{t("title")}</h1>
-          <p className={styles.subtitle}>{t("subtitle")}</p>
+    <div data-game-scene="" className={styles.lockerRoom}>
+      <LockerRoom />
+      <Container center>
+        <div className={styles.column}>
+          <Card variant="default" className={styles.card}>
+            <h1 className={styles.title}>{t("title")}</h1>
+            <p className={styles.subtitle}>{t("subtitle")}</p>
 
-          <SignerMethodButtons
-            onSigner={handleSigner}
-            onError={handleError}
-            onSelectNip46Qr={() => setPanel("nip46-qr")}
-            onSelectNip46Bunker={() => setPanel("nip46-bunker")}
-            onSelectNsec={() => setPanel("nsec")}
-            animate
-          />
+            <SignerMethodButtons
+              onSigner={handleSigner}
+              onError={handleError}
+              onSelectNip46Qr={() => setPanel("nip46-qr")}
+              onSelectNip46Bunker={() => setPanel("nip46-bunker")}
+              onSelectNsec={() => setPanel("nsec")}
+            />
 
-          <div className={styles.divider}>
-            <span>{t("orNew")}</span>
-          </div>
-
-          <Button
-            type="button"
-            variant="secondary"
-            fullWidth
-            onClick={handleCreateIdentity}
-            disabled={isCreating}
-            className={styles.createButton}
-          >
-            <BoltIcon size={20} />
-            <div className={styles.createInfo}>
-              <span className={styles.createName}>
-                {isCreating ? t("creatingIdentity") : t("createIdentity")}
-              </span>
-              <span className={styles.createDescription}>
-                {t("createIdentityDescription")}
-              </span>
+            <div className={styles.divider}>
+              <span>{t("orNew")}</span>
             </div>
-          </Button>
 
-          {errorMessage && panel === "picker" ? (
-            <p className={styles.error} role="alert">
-              {errorMessage}
-            </p>
-          ) : null}
-
-          {/* The WoT browser extension can't be installed on phones,
-              so the hint only makes sense on desktop. */}
-          {!isMobile ? (
-            <p className={styles.wotHint}>
-              {t("wotHint")}{" "}
-              <a
-                href="https://nostr-wot.com/download"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.wotLink}
-              >
-                {t("wotExtensionLabel")}
-              </a>
-              ?
-            </p>
-          ) : null}
-        </Card>
-      </div>
-
-      {panel === "nsec" ? (
-        <Modal onClose={closePanel} title={t("nsecTitle")} size="sm">
-          <NsecSignerForm
-            onSigner={handleSigner}
-            onError={handleError}
-            showWarning
-            requireAcceptRisk
-            submitLabel={t("nsecSignIn")}
-            submittingLabel={t("nsecSigningIn")}
-          />
-          {errorMessage ? (
-            <p className={styles.error} role="alert">
-              {errorMessage}
-            </p>
-          ) : null}
-        </Modal>
-      ) : null}
-
-      {panel === "nip46-qr" ? (
-        <Modal
-          onClose={closePanel}
-          onBack={closePanel}
-          title={
-            isMobile ? t("connectAppModalTitle") : t("connectScanModalTitle")
-          }
-          size="sm"
-        >
-          <NostrConnectPanel
-            mode="qr"
-            onSigner={handleSigner}
-            onError={handleError}
-          />
-          {errorMessage ? (
-            <p className={styles.error} role="alert">
-              {errorMessage}
-            </p>
-          ) : null}
-        </Modal>
-      ) : null}
-
-      {panel === "nip46-bunker" ? (
-        <Modal
-          onClose={closePanel}
-          onBack={closePanel}
-          title={t("connectBunkerModalTitle")}
-          size="sm"
-        >
-          <NostrConnectPanel
-            mode="bunker"
-            onSigner={handleSigner}
-            onError={handleError}
-          />
-          {errorMessage ? (
-            <p className={styles.error} role="alert">
-              {errorMessage}
-            </p>
-          ) : null}
-        </Modal>
-      ) : null}
-
-      {createdNsec ? (
-        <Modal
-          onClose={handleContinueAfterCreate}
-          title={t("createdTitle")}
-          size="sm"
-        >
-          <div className={styles.createdSuccess}>
-            <CheckIcon size={32} />
-          </div>
-          <p className={styles.createdIntro}>{t("createdIntro")}</p>
-
-          <label className={styles.createdLabel}>{t("createdNsecLabel")}</label>
-          <div className={styles.createdNsecBox}>
-            <code className={styles.createdNsec}>{createdNsec}</code>
-            <button
+            <Button
               type="button"
-              className={styles.createdCopyBtn}
-              onClick={handleCopyNsec}
-              aria-label={t("createdCopy")}
+              variant="secondary"
+              fullWidth
+              onClick={handleCreateIdentity}
+              disabled={isCreating}
+              className={styles.createButton}
             >
-              {isCopied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-              {isCopied ? t("createdCopied") : t("createdCopy")}
-            </button>
-          </div>
+              <BoltIcon size={20} />
+              <div className={styles.createInfo}>
+                <span className={styles.createName}>
+                  {isCreating ? t("creatingIdentity") : t("createIdentity")}
+                </span>
+                <span className={styles.createDescription}>
+                  {t("createIdentityDescription")}
+                </span>
+              </div>
+            </Button>
 
-          <div className={styles.createdWarning}>
-            <FlagIcon size={16} />
-            <span>{t("createdWarning")}</span>
-          </div>
+            {errorMessage && panel === "picker" ? (
+              <p className={styles.error} role="alert">
+                {errorMessage}
+              </p>
+            ) : null}
 
-          {/*
-              Auth-failed branch: the nsec is on screen so the user
+            {/* The WoT browser extension can't be installed on phones,
+              so the hint only makes sense on desktop. */}
+            {!isMobile ? (
+              <p className={styles.wotHint}>
+                {t("wotHint")}{" "}
+                <a
+                  href="https://nostr-wot.com/download"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.wotLink}
+                >
+                  {t("wotExtensionLabel")}
+                </a>
+                ?
+              </p>
+            ) : null}
+          </Card>
+        </div>
+
+        {panel === "nsec" ? (
+          <Modal onClose={closePanel} title={t("nsecTitle")} size="sm">
+            <NsecSignerForm
+              onSigner={handleSigner}
+              onError={handleError}
+              showWarning
+              requireAcceptRisk
+              submitLabel={t("nsecSignIn")}
+              submittingLabel={t("nsecSigningIn")}
+            />
+            {errorMessage ? (
+              <p className={styles.error} role="alert">
+                {errorMessage}
+              </p>
+            ) : null}
+          </Modal>
+        ) : null}
+
+        {panel === "nip46-qr" ? (
+          <Modal
+            onClose={closePanel}
+            onBack={closePanel}
+            title={
+              isMobile ? t("connectAppModalTitle") : t("connectScanModalTitle")
+            }
+            size="sm"
+          >
+            <NostrConnectPanel
+              mode="qr"
+              onSigner={handleSigner}
+              onError={handleError}
+            />
+            {errorMessage ? (
+              <p className={styles.error} role="alert">
+                {errorMessage}
+              </p>
+            ) : null}
+          </Modal>
+        ) : null}
+
+        {panel === "nip46-bunker" ? (
+          <Modal
+            onClose={closePanel}
+            onBack={closePanel}
+            title={t("connectBunkerModalTitle")}
+            size="sm"
+          >
+            <NostrConnectPanel
+              mode="bunker"
+              onSigner={handleSigner}
+              onError={handleError}
+            />
+            {errorMessage ? (
+              <p className={styles.error} role="alert">
+                {errorMessage}
+              </p>
+            ) : null}
+          </Modal>
+        ) : null}
+
+        {createdNsec ? (
+          <Modal
+            closeDisabled={!isAcknowledged || isCreating}
+            onClose={handleContinueAfterCreate}
+            title={t("createdTitle")}
+            size="sm"
+          >
+            <div className={styles.createdSuccess}>
+              <CheckIcon size={32} />
+            </div>
+            <p className={styles.createdIntro}>{t("createdIntro")}</p>
+
+            <p className={styles.createdLabel}>{t("createdNsecLabel")}</p>
+            <div className={styles.createdNsecBox}>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                aria-expanded={revealed}
+                onClick={() => {
+                  setRevealed(!revealed);
+                  setHasSeenKey(true);
+                }}
+              >
+                {revealed ? t("hideKey") : t("showKey")}
+              </Button>
+              {revealed && (
+                <>
+                  <code className={styles.createdNsec}>{createdNsec}</code>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    type="button"
+                    fullWidth
+                    onClick={handleCopyNsec}
+                    aria-label={t("createdCopy")}
+                  >
+                    {isCopied ? (
+                      <CheckIcon size={14} />
+                    ) : (
+                      <CopyIcon size={14} />
+                    )}
+                    {isCopied ? t("createdCopied") : t("createdCopy")}
+                  </Button>
+                </>
+              )}
+            </div>
+
+            <div className={styles.createdWarning}>
+              <FlagIcon size={16} />
+              <span>{t("createdWarning")}</span>
+            </div>
+
+            {/*
+              Auth-failed branch: the nsec remains available so the user
               can save it, but we couldn't establish a session.
               Render the localised failure + a Retry button that
               re-uses the already-generated signer (NEVER spawns a
               new identity — that would orphan the key the user is
               reading right now).
             */}
-          {createState.kind === "auth_failed" ? (
-            <div className={styles.createdAuthError}>
-              {createState.error ? (
-                <p className={styles.error} role="alert">
-                  {createState.error}
-                </p>
-              ) : null}
-              <Button
-                type="button"
-                variant="primary"
-                fullWidth
-                onClick={handleRetryCreateAuth}
-                disabled={isCreating}
-              >
-                {isCreating ? t("creatingIdentity") : t("createdRetryAuth")}
-              </Button>
-            </div>
-          ) : null}
+            {createState.kind === "auth_failed" ? (
+              <div className={styles.createdAuthError}>
+                {createState.error ? (
+                  <p className={styles.error} role="alert">
+                    {createState.error}
+                  </p>
+                ) : null}
+                <Button
+                  type="button"
+                  variant="primary"
+                  fullWidth
+                  onClick={handleRetryCreateAuth}
+                  disabled={isCreating}
+                >
+                  {isCreating ? t("creatingIdentity") : t("createdRetryAuth")}
+                </Button>
+              </div>
+            ) : null}
 
-          <label className={styles.createdAck}>
-            <input
-              type="checkbox"
-              checked={isAcknowledged}
-              onChange={(e) => setIsAcknowledged(e.target.checked)}
-            />
-            <span>{t("createdAckLabel")}</span>
-          </label>
+            <label className={styles.createdAck}>
+              <input
+                type="checkbox"
+                disabled={!hasSeenKey}
+                checked={isAcknowledged}
+                onChange={(e) => setIsAcknowledged(e.target.checked)}
+              />
+              <span>{t("createdAckLabel")}</span>
+            </label>
 
-          <Button
-            type="button"
-            variant="primary"
-            fullWidth
-            onClick={handleContinueAfterCreate}
-            // Continue is only meaningful in the `ready` variant.
-            // Disabling it whenever auth has not succeeded prevents
-            // a click from pushing the user into the app with an
-            // unauthenticated session.
-            disabled={!isAcknowledged || isAuthFailed}
-          >
-            {t("createdContinue")}
-          </Button>
-        </Modal>
-      ) : null}
-    </Container>
+            <Button
+              type="button"
+              variant="primary"
+              fullWidth
+              onClick={handleContinueAfterCreate}
+              // Continue is only meaningful in the `ready` variant.
+              // Disabling it whenever auth has not succeeded prevents
+              // a click from pushing the user into the app with an
+              // unauthenticated session.
+              disabled={!isAcknowledged || isAuthFailed}
+            >
+              {t("createdContinue")}
+            </Button>
+          </Modal>
+        ) : null}
+      </Container>
+    </div>
   );
 }

@@ -50,3 +50,8 @@
     animation: none;
   }
 }
+
+// The fallback already explains the connection status.
+:global(body:has([data-offline-page])) .banner {
+  display: none;
+}

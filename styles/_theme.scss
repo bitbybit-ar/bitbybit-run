@@ -11,6 +11,32 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
+  --stadium-sky: #82cefa;
+  --stadium-horizon: #fff2c8;
+  --stadium-track: #cf635b;
+  --stand: #4a5581;
+  --seats: #96b6da;
+  --lamps: #fffbca;
+  --ranking-accent: #b12254;
+  --track-green: #75dbb1;
+  --track-green-edge: #205746;
+  --track-green-shadow: #2a795f;
+  --locker-wall: #abbedb;
+  --locker-blue: #729ac5;
+  --locker-violet: #958acd;
+  --locker-teal: #58ada9;
+  --locker-wood: #da8459;
+  --locker-rim: #354268;
+  --locker-shade: #2f245640;
+  --locker-glint: #fffc;
+  --track-action-text: #24142b;
+  --track-action: #ff79a4;
+  --track-action-edge: #531d40;
+  --track-action-shadow: #9c2b5c;
+  --track-alt: #fffaff;
+  --track-alt-text: #26173a;
+  --track-alt-edge: #342447;
+  --track-alt-shadow: #49376a;
 
   --color-primary: #ff4d85; // pink
   --color-primary-hover: #e63b70;
@@ -63,6 +89,32 @@
 // — Dark ("Arcade Night") — the default —
 [data-theme="dark"] {
   color-scheme: dark;
+  --stadium-sky: #292457;
+  --stadium-horizon: #99528c;
+  --stadium-track: #983c56;
+  --stand: #211938;
+  --seats: #615286;
+  --lamps: #ffe597;
+  --ranking-accent: #ff91b2;
+  --track-green: #75dbb1;
+  --track-green-edge: #baf6da;
+  --track-green-shadow: #27705a;
+  --locker-wall: #3a3564;
+  --locker-blue: #3a5284;
+  --locker-violet: #584b8a;
+  --locker-teal: #28707a;
+  --locker-wood: #a05a55;
+  --locker-rim: #1e183c;
+  --locker-shade: #19103966;
+  --locker-glint: #a8cbff66;
+  --track-action-text: #24142b;
+  --track-action: #ff779e;
+  --track-action-edge: #ffadc7;
+  --track-action-shadow: #b33f70;
+  --track-alt: #2b2446;
+  --track-alt-text: #ffffff;
+  --track-alt-edge: #c5b9ee;
+  --track-alt-shadow: #776b97;
 
   --color-primary: #ff5d8f; // pink
   --color-primary-hover: #ff85ab;

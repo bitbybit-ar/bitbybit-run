@@ -3,179 +3,133 @@
 @use "@/styles/typography" as *;
 @use "@/styles/media-mixins" as *;
 
-// Blocky "arcade" button: pixel display font, hard border + hard offset shadow,
-// presses down on click.
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 3px solid $arcade-edge;
-  border-radius: 4px;
-  font-family: $font-family-display;
+  gap: $spacing-8;
+  min-width: 0;
+  font-family: $font-display;
   font-weight: $font-weight-bold;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  line-height: $line-height-tight;
   cursor: pointer;
-  text-decoration: none;
   text-align: center;
-  box-shadow: 4px 4px 0 0 $arcade-edge;
+  text-decoration: none;
+  background: var(--face, var(--track-alt));
+  border: $spacing-2 solid var(--edge, var(--track-alt-edge));
+  border-radius: $border-radius-sm;
+  box-shadow: 0 var(--button-depth, 5px)
+    var(--depth-color, var(--track-alt-shadow));
   transition:
     transform 0.1s ease,
-    box-shadow 0.1s ease;
-
+    filter 0.1s ease;
+  &,
   &:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 0 $arcade-edge;
+    color: var(--ink, var(--track-alt-text));
   }
-
-  &:active:not(:disabled) {
-    transform: translate(2px, 2px);
-    box-shadow: 0 0 0 0 $arcade-edge;
+  > svg {
+    flex-shrink: 0;
   }
-
+  &:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
   &:focus-visible {
-    outline: 3px solid $focus-ring;
-    outline-offset: 2px;
+    outline: 3px solid currentColor;
+    outline-offset: -6px;
   }
-
-  &:disabled {
-    opacity: 0.6;
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.58;
     cursor: not-allowed;
-
-    &:hover {
-      transform: none;
-      box-shadow: 4px 4px 0 0 $arcade-edge;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &:hover:not(:disabled) {
+      transform: translateY(-$spacing-2);
+    }
+    &:active:not(:disabled) {
+      transform: translateY($spacing-2);
     }
   }
 }
 
 .variant-primary {
-  background: $color-primary;
-  color: $static-white;
-
-  // On hover, flip to white bg + pink text for stronger contrast.
-  &:hover:not(:disabled) {
-    background: $static-white;
-    color: $color-primary;
-  }
+  --face: var(--track-action);
+  --ink: var(--track-action-text);
+  --edge: var(--track-action-edge);
+  --depth-color: var(--track-action-shadow);
 }
-
-.variant-secondary {
-  background: $color-secondary;
-  color: $static-navy;
-}
-
-.variant-accent {
-  background: $color-highlight;
-  color: $static-navy;
-}
-
-.variant-nostr {
-  background: $color-nostr;
-  color: $static-white;
-}
-
-.variant-success {
-  background: $color-accent-alt;
-  color: $static-navy;
-}
-
-.variant-danger {
-  background: $color-accent;
-  color: $static-white;
-}
-
-.variant-outline {
-  background: transparent;
-  color: $color-primary;
-  border-color: $color-primary;
-  box-shadow: 4px 4px 0 0 $color-primary;
-
-  &:hover {
-    box-shadow: 6px 6px 0 0 $color-primary;
-  }
-  &:active:not(:disabled) {
-    box-shadow: 0 0 0 0 $color-primary;
-  }
-}
-
 .variant-ghost {
-  background: $color-surface;
-  color: $color-text-primary;
+  --face: var(--track-alt);
+}
+.variant-secondary,
+.variant-success {
+  --face: var(--track-green);
+  --ink: #{$static-navy};
+  --edge: var(--track-green-edge);
+  --depth-color: var(--track-green-shadow);
+}
+.variant-accent {
+  --face: #{$color-highlight};
+  --ink: #{$static-navy};
+}
+.variant-nostr {
+  --face: #{$color-nostr};
+  --ink: #{$static-navy};
+}
+.variant-danger {
+  --face: #{$color-accent};
+  --ink: #{$static-navy};
+}
+.variant-outline {
+  --face: transparent;
+  --ink: #{$color-text-primary};
+  --edge: #{$color-primary};
+  --depth-color: var(--track-action-shadow);
 }
 
-.variant-link {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  color: $color-primary;
+.size-icon {
+  width: $spacing-40;
+  height: $spacing-40;
+  flex-shrink: 0;
   padding: 0;
-
-  &:hover {
-    transform: none;
-    box-shadow: none;
-    text-decoration: underline;
-  }
-  &:active:not(:disabled) {
-    transform: none;
-    box-shadow: none;
-  }
+  --button-depth: 3px;
 }
-
-// Compact arcade button — tighter padding and a lighter offset shadow. Used in
-// the navbar so the right-hand cluster fits on narrow phones.
 .size-xs {
   padding: $spacing-4 $spacing-8;
   font-size: $font-size-xs;
-  box-shadow: 2px 2px 0 0 $arcade-edge;
-
-  &:hover:not(:disabled) {
-    box-shadow: 3px 3px 0 0 $arcade-edge;
-  }
-
-  &:active:not(:disabled) {
-    box-shadow: 0 0 0 0 $arcade-edge;
-  }
-
+  --button-depth: 3px;
   @include mobile {
-    min-height: 40px;
+    min-height: $spacing-40;
   }
 }
-
 .size-sm {
   padding: $spacing-8 $spacing-16;
   font-size: $font-size-sm;
-
-  @include mobile {
-    min-height: 44px;
-  }
+  min-height: $spacing-40;
+  --button-depth: 3px;
 }
-
 .size-default {
   padding: $spacing-12 $spacing-24;
   font-size: $font-size-base;
 }
-
 .size-lg {
   padding: $spacing-16 $spacing-32;
   font-size: $font-size-lg;
 }
-
 .fullWidth {
   display: flex;
   width: 100%;
-  align-items: center;
-  justify-content: center;
-  gap: $spacing-8;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .button {
-    transition: none;
-
-    &:hover,
-    &:active:not(:disabled) {
-      transform: none;
-    }
+.variant-link {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  --ink: #{$color-text-primary};
+  text-decoration: underline;
+  text-decoration-color: $color-primary;
+  text-underline-offset: $spacing-4;
+  &:focus-visible {
+    outline-offset: $spacing-4;
   }
 }

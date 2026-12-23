@@ -1,4 +1,6 @@
 "use client";
+import { MoonIcon } from "@/components/icons/MoonIcon";
+import { SunIcon } from "@/components/icons/SunIcon";
 import { track } from "@/lib/analytics";
 
 import { useEffect, useState } from "react";
@@ -12,8 +14,6 @@ interface LocaleThemeToggleProps {
   className?: string;
 }
 
-/** Joined pill: theme button (emoji ☀️/🌙, matching the food emoji) + locale
- *  button (EN/ES). Same segmented-control shape as bitbybit-cursats. */
 export function LocaleThemeToggle({ className }: LocaleThemeToggleProps) {
   const tTheme = useTranslations("theme");
   const tNav = useTranslations("nav");
@@ -44,7 +44,7 @@ export function LocaleThemeToggle({ className }: LocaleThemeToggleProps) {
         aria-label={mounted && isDark ? tTheme("toLight") : tTheme("toDark")}
         suppressHydrationWarning
       >
-        {mounted ? (isDark ? "☀️" : "🌙") : "🌗"}
+        {mounted && (isDark ? <SunIcon size={19} /> : <MoonIcon size={19} />)}
       </button>
       <button
         type="button"

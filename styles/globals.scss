@@ -87,3 +87,17 @@ a {
     top: $spacing-8;
   }
 }
+
+// Full-width scenes need a common positioning context for the panorama
+// and the ad rails. Keep the usual viewport positioning on all other routes.
+#page-frame {
+  display: contents;
+  &:has([data-game-scene]) {
+    // Keep the ad entrance and exit animations within the panorama.
+    overflow-x: clip;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    position: relative;
+  }
+}
