@@ -35,6 +35,9 @@ vi.mock("nostr-tools/nip46", async (importOriginal) => {
 
 import {
   persistBunkerPointer,
+  createConnectSession,
+  safeAuthUrl,
+  connectWithBunkerURL,
   clearBunkerPointer,
   restoreNip46Signer,
 } from "@/lib/nostr/nip46-login";
@@ -69,6 +72,93 @@ describe("nip46-login auto-restore", () => {
     h.closeSpy.mockClear();
   });
 
+  it("keeps the paired client across reloads but rotates it after logout", () => {
+    const first = createConnectSession();
+    persistBunkerPointer({ ...POINTER, secret: "single-use" });
+    expect(JSON.parse(localStorage.getItem("bbr-nip46-bunker")!)).toEqual(
+      POINTER
+    );
+    expect(createConnectSession().clientSecretKey).toEqual(
+      first.clientSecretKey
+    );
+    clearBunkerPointer();
+    expect(localStorage.getItem("bbr-nip46-client-key")).toBeNull();
+    expect(createConnectSession().clientSecretKey).not.toEqual(
+      first.clientSecretKey
+    );
+  });
+
+  it("resolves a NIP-05 signer only with relay information", async () => {
+    const { useFetchImplementation } = await import("nostr-tools/nip46");
+    const names = { alice: PUBKEY };
+    try {
+      useFetchImplementation(async () =>
+        Response.json({ names, nip46: { [PUBKEY]: POINTER.relays } })
+      );
+      expect((await connectWithBunkerURL("alice@example.com")).bp).toEqual(
+        POINTER
+      );
+      useFetchImplementation(async () => Response.json({ names, nip46: {} }));
+      await expect(connectWithBunkerURL("alice@example.com")).rejects.toThrow(
+        "bunker_invalid_url"
+      );
+    } finally {
+      useFetchImplementation(fetch);
+    }
+  });
+
+  it("does not open a connection for an already cancelled request", async () => {
+    const controller = new AbortController();
+    controller.abort();
+    await expect(
+      connectWithBunkerURL(
+        "bunker://" + PUBKEY + "?relay=wss://relay.example",
+        { abortSignal: controller.signal }
+      )
+    ).rejects.toMatchObject({ name: "AbortError" });
+    expect(localStorage.getItem("bbr-nip46-client-key")).toBeNull();
+  });
+  it("removes secrets left by an older build on restore", async () => {
+    localStorage.setItem(
+      "bbr-nip46-bunker",
+      JSON.stringify({ ...POINTER, secret: "old" })
+    );
+    const signer = await restoreNip46Signer(PUBKEY);
+    expect(JSON.parse(localStorage.getItem("bbr-nip46-bunker")!)).toEqual(
+      POINTER
+    );
+    await signer?.close?.();
+  });
+  it("discards the pairing secret after connecting", async () => {
+    const signer = await connectWithBunkerURL(
+      "bunker://" + PUBKEY + "?relay=wss://relay.example&secret=test"
+    );
+    expect(signer.bp).toEqual(POINTER);
+  });
+
+  it.each([
+    "invalid",
+    "bunker://" + PUBKEY,
+    "bunker://" + PUBKEY + "?relay=http://relay.example",
+  ])("rejects invalid connection data %s", async (input) => {
+    await expect(connectWithBunkerURL(input)).rejects.toThrow(
+      "bunker_invalid_url"
+    );
+  });
+
+  it("only renders HTTPS approval links without credentials", () => {
+    expect(safeAuthUrl("https://signer.example/confirm")).toBe(
+      "https://signer.example/confirm"
+    );
+    for (const url of [
+      "http://signer.example",
+      "https://name@signer.example",
+      "javascript:void(0)",
+      "bad",
+    ])
+      expect(safeAuthUrl(url)).toBeNull();
+  });
+
   it("returns null when no pointer was persisted", async () => {
     expect(await restoreNip46Signer(PUBKEY)).toBeNull();
   });
@@ -79,6 +169,7 @@ describe("nip46-login auto-restore", () => {
     expect(signer).not.toBeNull();
     expect(signer?.type).toBe("nip46");
     expect(signer?.pubkey).toBe(PUBKEY);
+    await signer?.close?.();
   });
 
   it("rejects and clears the pointer when the restored identity mismatches", async () => {

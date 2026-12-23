@@ -101,13 +101,26 @@ describe("nostr/validateNip98AuthEvent", () => {
     expect(result).toEqual({ ok: false, reason: "method" });
   });
 
-  it("ignores trailing slashes when comparing URLs", () => {
+  it("rejects trailing slash differences when comparing URLs", () => {
     const event = signNip98({ url: URL_UNDER_TEST + "/" });
     const result = validateNip98AuthEvent(event, {
       url: URL_UNDER_TEST,
       method: METHOD,
     });
-    expect(result.ok).toBe(true);
+    expect(result).toEqual({ ok: false, reason: "url" });
+  });
+
+  it.each([
+    [-30, true],
+    [-46, false],
+    [15, false],
+  ] as const)("handles mobile approval at offset %i", (offset, ok) => {
+    const event = signNip98({
+      createdAt: Math.floor(Date.now() / 1000) + offset,
+    });
+    expect(
+      validateNip98AuthEvent(event, { url: URL_UNDER_TEST, method: METHOD }).ok
+    ).toBe(ok);
   });
 
   it("rejects a tampered signature with reason 'signature'", () => {

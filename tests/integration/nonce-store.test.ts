@@ -35,7 +35,7 @@ describe.skipIf(!HAS_DB)("nonce-store (integration)", () => {
     const id = "d".repeat(64);
     expect(await claimNonce(id, NOW)).toBe(true);
     // TTL is 60s; a claim well past it deletes the expired row first, so the
-    // same id can be inserted again. (In production the NIP-98 ±10s freshness
+    // same id can be inserted again. (In production the NIP-98 55s freshness
     // check rejects such a late replay upstream — this just proves the store
     // self-cleans rather than growing forever.)
     expect(await claimNonce(id, NOW + 120_000)).toBe(true);

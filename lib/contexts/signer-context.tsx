@@ -360,6 +360,8 @@ export function SignerProvider({
   );
 
   const signOut = useCallback(async () => {
+    // Clear both the pointer and local client key even if sign-out stalls.
+    clearBunkerPointer();
     try {
       await fetch("/api/auth/signout", { method: "POST" });
     } catch {
@@ -370,9 +372,6 @@ export function SignerProvider({
       prev?.close?.();
       return null;
     });
-    // Drop the persisted NIP-46 pointer so a signed-out browser can't silently
-    // rebuild the bunker connection on next load.
-    clearBunkerPointer();
     setSession(null);
   }, []);
 

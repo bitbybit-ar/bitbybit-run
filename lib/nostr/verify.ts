@@ -19,7 +19,7 @@ export function verifyNostrEvent(event: NostrEvent): boolean {
 
 /**
  * Reason for a NIP-98 HTTP auth event rejection. Kept narrow on
- * purpose — these strings are safe to surface in the 400 response
+ * purpose — these strings are safe to surface in the 401 response
  * because none leak any secret; they only tell the caller *which*
  * check a presumably-legitimate client tripped.
  */
@@ -37,23 +37,11 @@ export type AuthEventValidation =
   | { ok: true; event: NostrEvent }
   | { ok: false; reason: AuthEventRejection };
 
-/**
- * NIP-98 (HTTP Auth) constants.
- *
- * - kind 27235 is the spec-defined kind for HTTP-bound auth events.
- * - The ±10s clock window is the smallest band that doesn't reject
- *   real signers in the wild. NIP-07 browser extensions and NIP-46
- *   bunkers stamp the current time accurately within a second or
- *   two; 10s gives margin for cross-device drift while shrinking
- *   the replay surface (a captured payload becomes unusable an
- *   order of magnitude faster than the previous 30s window).
- *   A residual replay risk exists inside the 10s window — closing
- *   it fully would require a single-use-nonce store keyed on
- *   event.id, which we defer until the auth-mutations rate justify
- *   the persistence cost.
- */
+// Allow time to approve on another device. The total acceptance window
+// stays below the 60s single-use event retention in nonce-store.ts.
 const NIP98_KIND = 27235;
-const CLOCK_SKEW_SECONDS = 10;
+const MAX_AGE_SECONDS = 45;
+const MAX_FUTURE_SECONDS = 10;
 
 interface RequestContext {
   /** Absolute URL of the incoming request (origin + path + query). */
@@ -74,28 +62,6 @@ function findTag(event: NostrEvent, name: string): string | undefined {
 }
 
 /**
- * Compare two URLs as NIP-98 prescribes: the `u` tag MUST match the
- * absolute URL of the request including any query string. We ignore
- * trailing-slash differences and normalise the scheme/host case so a
- * proxy that lower-cases the host doesn't reject otherwise-valid
- * events.
- */
-function urlsMatch(a: string, b: string): boolean {
-  try {
-    const ua = new URL(a);
-    const ub = new URL(b);
-    return (
-      ua.protocol === ub.protocol &&
-      ua.host.toLowerCase() === ub.host.toLowerCase() &&
-      ua.pathname.replace(/\/+$/, "") === ub.pathname.replace(/\/+$/, "") &&
-      ua.search === ub.search
-    );
-  } catch {
-    return false;
-  }
-}
-
-/**
  * Validate a NIP-98 HTTP authentication event (kind 27235).
  *
  * Accepts `unknown` and shape-checks via NostrEventSchema first so
@@ -104,7 +70,7 @@ function urlsMatch(a: string, b: string): boolean {
  * than crashing inside verifyNostrEvent. Then, in order:
  *
  *   1. kind === 27235
- *   2. created_at within ±10s of now
+ *   2. created_at at most 45s old or 10s ahead
  *   3. content is the empty string (NIP-98 §"Validation")
  *   4. `["u", <abs URL>]` tag matches the request URL
  *   5. `["method", <verb>]` tag matches the request method
@@ -114,7 +80,7 @@ function urlsMatch(a: string, b: string): boolean {
  *   7. Schnorr signature verifies
  *
  * Returns a discriminated result so the route handler can surface
- * *which* check failed in both the server log and the 400 body —
+ * *which* check failed in both the server log and the 401 body —
  * critical for debugging a login issue we can't reproduce locally.
  */
 export function validateNip98AuthEvent(
@@ -128,19 +94,20 @@ export function validateNip98AuthEvent(
   if (event.kind !== NIP98_KIND) return { ok: false, reason: "kind" };
 
   const now = Math.floor(Date.now() / 1000);
-  if (Math.abs(now - event.created_at) > CLOCK_SKEW_SECONDS) {
+  const age = now - event.created_at;
+  if (age > MAX_AGE_SECONDS || age < -MAX_FUTURE_SECONDS) {
     return { ok: false, reason: "clock" };
   }
 
   if (event.content !== "") return { ok: false, reason: "content" };
 
   const uTag = findTag(event, "u");
-  if (!uTag || !urlsMatch(uTag, ctx.url)) {
+  if (!uTag || uTag !== ctx.url) {
     return { ok: false, reason: "url" };
   }
 
   const methodTag = findTag(event, "method");
-  if (!methodTag || methodTag.toUpperCase() !== ctx.method.toUpperCase()) {
+  if (!methodTag || methodTag !== ctx.method) {
     return { ok: false, reason: "method" };
   }
 

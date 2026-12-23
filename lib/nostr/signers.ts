@@ -34,7 +34,8 @@ export function makeExtensionSigner(pubkey: string): SignerHandle {
     sign: async (event) => {
       if (!window.nostr) throw new Error("no_extension");
       const signed = await window.nostr.signEvent(event);
-      return { ...signed, pubkey };
+      if (signed.pubkey !== pubkey) throw new Error("signer_mismatch");
+      return signed;
     },
   };
 }
@@ -115,7 +116,14 @@ export function makeNip46Signer(
       let signed;
       try {
         signed = await bunker.signEvent(event);
-      } catch {
+      } catch (error) {
+        // Only retry a known subscription failure, never a refusal or timeout.
+        if (
+          !(error instanceof Error) ||
+          error.message !==
+            "nostr-tools/nip46: subscription to the remote signer was closed"
+        )
+          throw error;
         // The relay tunnel can drop during a long wait. Reconnect once and
         // retry — the persisted client key makes the reconnect silent. If the
         // reconnect itself fails it propagates, and the caller (e.g. presence
@@ -123,6 +131,7 @@ export function makeNip46Signer(
         await bunker.connect();
         signed = await bunker.signEvent(event);
       }
+      if (signed.pubkey !== pubkey) throw new Error("signer_mismatch");
       return {
         id: signed.id,
         pubkey: signed.pubkey,

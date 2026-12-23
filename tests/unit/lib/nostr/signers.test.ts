@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect, vi, afterEach } from "vitest";
 import type { BunkerSigner } from "nostr-tools/nip46";
-import { makeNip46Signer } from "@/lib/nostr/signers";
+import { makeNip46Signer, makeExtensionSigner } from "@/lib/nostr/signers";
 
 const PUBKEY = "a".repeat(64);
 
@@ -59,7 +59,11 @@ describe("makeNip46Signer", () => {
   it("reconnects once and retries when the first sign fails", async () => {
     const signEvent = vi
       .fn()
-      .mockRejectedValueOnce(new Error("tunnel dropped"))
+      .mockRejectedValueOnce(
+        new Error(
+          "nostr-tools/nip46: subscription to the remote signer was closed"
+        )
+      )
       .mockResolvedValueOnce(signed());
     const bunker = fakeBunker({ signEvent });
     const signer = makeNip46Signer(bunker, PUBKEY);
@@ -73,12 +77,47 @@ describe("makeNip46Signer", () => {
 
   it("propagates when the reconnect also fails", async () => {
     const bunker = fakeBunker({
-      signEvent: vi.fn().mockRejectedValue(new Error("down")),
+      signEvent: vi
+        .fn()
+        .mockRejectedValue(
+          new Error(
+            "nostr-tools/nip46: subscription to the remote signer was closed"
+          )
+        ),
       connect: vi.fn().mockRejectedValue(new Error("relay unreachable")),
     });
     const signer = makeNip46Signer(bunker, PUBKEY);
     await expect(signer.sign(EVENT)).rejects.toThrow("relay unreachable");
     await signer.close?.();
+  });
+
+  it.each(["user denied", "request timed out"])(
+    "does not repeat a signing request after %s",
+    async (message) => {
+      const bunker = fakeBunker({
+        signEvent: vi.fn().mockRejectedValue(new Error(message)),
+      });
+      const signer = makeNip46Signer(bunker, PUBKEY);
+      await expect(signer.sign(EVENT)).rejects.toThrow(message);
+      expect(bunker.signEvent).toHaveBeenCalledTimes(1);
+      expect(bunker.connect).not.toHaveBeenCalled();
+      await signer.close?.();
+    }
+  );
+
+  it("rejects an account switch in the extension", async () => {
+    vi.stubGlobal("window", {
+      nostr: {
+        signEvent: async () => ({ ...signed(), pubkey: "b".repeat(64) }),
+      },
+    });
+    try {
+      await expect(makeExtensionSigner(PUBKEY).sign(EVENT)).rejects.toThrow(
+        "signer_mismatch"
+      );
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("pings to keep the tunnel warm and stops on close", async () => {
