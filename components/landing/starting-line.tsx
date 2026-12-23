@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { RunnerSprite } from "@/components/common/runner-sprite/runner-sprite";
+import { cn } from "@/lib/utils";
 import { CHARACTERS } from "@/lib/game/characters";
 import styles from "./starting-line.module.scss";
 
@@ -37,9 +38,29 @@ function Skyline() {
   );
 }
 
-export function StartingLine({ children }: { children: ReactNode }) {
+type StartingLineProps =
+  | { children: ReactNode; guideSigns?: never }
+  | { children?: never; guideSigns: [string, string] };
+
+function FinishLine({ signs }: { signs: [string, string] }) {
   return (
-    <div className={styles.scene} data-game-scene="">
+    <>
+      <div className={styles.finish} />
+      <div className={styles.signs}>
+        {signs.map((text, i) => (
+          <span key={i}>{text}</span>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export function StartingLine({ children, guideSigns }: StartingLineProps) {
+  return (
+    <div
+      className={cn(styles.scene, guideSigns && styles.guide)}
+      data-game-scene=""
+    >
       <div className={styles.sky}>
         <div className={styles.sun} aria-hidden="true" />
         <div className={styles.clouds} aria-hidden="true" />
@@ -48,16 +69,28 @@ export function StartingLine({ children }: { children: ReactNode }) {
       </div>
       <div className={styles.ground} aria-hidden="true">
         <div className={styles.track}>
-          {/* Continue the lane markings below the start line behind the mobile ad. */}
+          {/* Extend the home track behind the mobile ad. In the guide the lanes converge at the finish line. */}
           <svg viewBox="0 0 1000 150" preserveAspectRatio="none">
-            <path fill="var(--track)" d="M190 0H810L1190 300H-190Z" />
+            <path
+              fill="var(--track)"
+              d={
+                guideSigns
+                  ? "M400 0H600L980 150H20Z"
+                  : "M190 0H810L1190 300H-190Z"
+              }
+            />
             <path
               fill="none"
               stroke="var(--stripe)"
               strokeWidth="3"
-              d="M190 0L-190 300M345 0L155 300M500 0V300M655 0L845 300M810 0L1190 300"
+              d={
+                guideSigns
+                  ? "M400 0L20 150M450 0L260 150M500 0V150M550 0L740 150M600 0L980 150"
+                  : "M190 0L-190 300M345 0L155 300M500 0V300M655 0L845 300M810 0L1190 300"
+              }
             />
           </svg>
+          {guideSigns && <FinishLine signs={guideSigns} />}
           <div className={styles.runners}>
             {CHARACTERS.map((character) => (
               <div
@@ -65,7 +98,11 @@ export function StartingLine({ children }: { children: ReactNode }) {
                 className={styles.lane}
                 style={{ gridColumn: character.startLane + 1 }}
               >
-                <RunnerSprite character={character} className={styles.runner} />
+                <RunnerSprite
+                  facing={guideSigns ? "back" : "front"}
+                  character={character}
+                  className={styles.runner}
+                />
               </div>
             ))}
           </div>

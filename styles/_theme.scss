@@ -11,6 +11,10 @@
 :root,
 [data-theme="light"] {
   color-scheme: light;
+  --guide-post: #281936;
+  --zap-panel: #fff2c5;
+  --zap-ink: #834606;
+  --guide-energy: #156345;
   --stadium-sky: #82cefa;
   --stadium-horizon: #fff2c8;
   --stadium-track: #cf635b;
@@ -89,6 +93,10 @@
 // — Dark ("Arcade Night") — the default —
 [data-theme="dark"] {
   color-scheme: dark;
+  --guide-post: #281936;
+  --zap-panel: #382b4b;
+  --zap-ink: #ffdb75;
+  --guide-energy: #84e8b7;
   --stadium-sky: #292457;
   --stadium-horizon: #99528c;
   --stadium-track: #983c56;

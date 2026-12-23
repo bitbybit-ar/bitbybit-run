@@ -39,7 +39,9 @@ Signed-in players see **Browse races** first.
 
 **Do:** read the short rules and mechanics. **Notice:** the **energy (⚡)** and
 **poison (🍔)** loop, the **rocket booster (🚀)**, and a button that drops you
-straight into the playable demo.
+straight into the playable demo. Switch between keyboard and touch controls.
+The winner zap has its own section. Expand the FAQs to learn how ranking,
+Lightning tips and Nostr sign-in work.
 
 ## 3. Play the free demo — `/demo`
 

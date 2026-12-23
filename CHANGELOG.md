@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- How to play now opens with a four-lane city track, keyboard and touch
+  controls, winner zaps and localized FAQs about ranking, zaps and Nostr.
+
 - The global leaderboard features a first-page stadium podium with Nostr
   avatars and keeps all three sortable stats visible on mobile in the table.
 

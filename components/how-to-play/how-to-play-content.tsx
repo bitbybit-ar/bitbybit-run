@@ -1,27 +1,13 @@
-"use client";
-
-import { useTranslations } from "next-intl";
-import { motion, useReducedMotion } from "framer-motion";
-import { Button } from "@/components/ui/button/button";
-import { ArrowIcon } from "@/components/icons/arrow-icon";
+import { getTranslations } from "next-intl/server";
+import { StartingLine } from "@/components/landing/starting-line";
+import { RunnerSprite } from "@/components/common/runner-sprite/runner-sprite";
+import { getCharacter } from "@/lib/game/characters";
+import { Container } from "@/components/ui/container";
+import { Button } from "@/components/ui/button";
+import { faqJsonLd } from "@/lib/seo";
 import { FOODS, GOOD_IDS, BAD_IDS, BOOST_IDS } from "@/lib/game/foods";
+import { GuideControls } from "./guide-controls";
 import styles from "./how-to-play-content.module.scss";
-
-function Key({
-  children,
-  label,
-}: {
-  children: React.ReactNode;
-  label?: string;
-}) {
-  // `label` gives icon-only arrow keys an accessible name (the SVG is
-  // aria-hidden); text keys like "R" are announced from their content.
-  return (
-    <kbd className={styles.key} aria-label={label}>
-      {children}
-    </kbd>
-  );
-}
 
 function FoodChips({
   ids,
@@ -52,180 +38,75 @@ function FoodChips({
   );
 }
 
-function Controls() {
-  const t = useTranslations("howToPlay");
-  return (
-    <div className={styles.controlsGrid}>
-      {/* Keyboard (desktop) — left column. */}
-      <div className={styles.controlsCol}>
-        <p className={styles.controlsLabel}>{t("controlsKeyboard")}</p>
-        <ul className={styles.controls}>
-          <li>
-            <span className={styles.keys}>
-              <Key label="←">
-                <ArrowIcon dir="left" />
-              </Key>
-              <Key label="→">
-                <ArrowIcon dir="right" />
-              </Key>
-            </span>
-            {t("controlsLanes")}
-          </li>
-          <li>
-            <span className={styles.keys}>
-              <Key label="↑">
-                <ArrowIcon dir="up" />
-              </Key>
-            </span>
-            {t("controlsSprint")}
-          </li>
-          <li>
-            <span className={styles.keys}>
-              <Key label="↓">
-                <ArrowIcon dir="down" />
-              </Key>
-            </span>
-            {t("controlsBrake")}
-          </li>
-          <li>
-            <span className={styles.keys}>
-              <Key>R</Key>
-            </span>
-            {t("controlsRestart")}
-          </li>
-        </ul>
-      </div>
+const pickups = [
+  { name: "energy", kind: "good", ids: GOOD_IDS },
+  { name: "poison", kind: "bad", ids: BAD_IDS },
+  { name: "boost", kind: "boost", ids: BOOST_IDS },
+] as const;
 
-      {/* On-screen gamepad (touch devices): mirrors the buttons drawn in-game —
-          ◀ ▶ under the left thumb, a held ⚡ accelerate button under the right.
-          Right column. */}
-      <div className={styles.controlsCol}>
-        <p className={styles.controlsLabel}>{t("controlsTouch")}</p>
-        <ul className={styles.controls}>
-          <li>
-            <span className={styles.touchKeys}>
-              <span className={styles.touchKey} aria-label="left">
-                <ArrowIcon dir="left" />
-              </span>
-              <span className={styles.touchKey} aria-label="right">
-                <ArrowIcon dir="right" />
-              </span>
-            </span>
-            {t("controlsTouchLanes")}
-          </li>
-          <li>
-            <span className={styles.touchKeys}>
-              <span className={styles.touchKey} aria-hidden>
-                ⚡
-              </span>
-            </span>
-            {t("controlsTouchSprint")}
-          </li>
-          <li>
-            <span className={styles.touchKeys}>
-              <span className={styles.touchKey} aria-hidden>
-                👆
-              </span>
-            </span>
-            {t("controlsTouchRestart")}
-          </li>
-        </ul>
-      </div>
-    </div>
-  );
-}
-
-export function HowToPlayContent() {
-  const t = useTranslations("howToPlay");
-  const reduce = useReducedMotion();
-
-  const card = (i: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 20 },
-          animate: { opacity: 1, y: 0 },
-          transition: {
-            duration: 0.4,
-            delay: 0.1 + i * 0.07,
-            ease: "easeOut" as const,
-          },
-        };
-
-  const intro = (delay: number) =>
-    reduce
-      ? {}
-      : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.4, delay },
-        };
-
+export async function HowToPlayContent() {
+  const t = await getTranslations("howToPlay");
+  const game = await getTranslations("game");
+  const signs = game.raw("signs") as string[];
+  const questions = [
+    {
+      question: t("rankQuestion"),
+      answer: t("rankingText") + " " + t("rankMore"),
+    },
+    { question: t("zapQuestion"), answer: t("zapAnswer") },
+    { question: t("accountQuestion"), answer: t("accountAnswer") },
+  ];
   return (
     <div className={styles.page}>
-      <motion.h1 className={styles.title} {...intro(0)}>
-        {t("title")}
-      </motion.h1>
-      <motion.p className={styles.intro} {...intro(0.05)}>
-        {t("intro")}
-      </motion.p>
-
-      {/* Goal — highlighted full-width banner that opens the guide. */}
-      <motion.article className={styles.goal} {...card(0)}>
-        <h2 className={styles.cardTitle}>{t("goalTitle")}</h2>
-        <p className={styles.cardText}>{t("goalText")}</p>
-      </motion.article>
-
-      {/* Pickups — the three food types side by side. */}
-      <div className={styles.foodGrid}>
-        <motion.article className={styles.card} {...card(1)}>
-          <h2 className={styles.cardTitle}>{t("energyTitle")}</h2>
-          <p className={styles.cardText}>{t("energyText")}</p>
-          <FoodChips ids={GOOD_IDS} kind="good" />
-        </motion.article>
-
-        <motion.article className={styles.card} {...card(2)}>
-          <h2 className={styles.cardTitle}>{t("poisonTitle")}</h2>
-          <p className={styles.cardText}>{t("poisonText")}</p>
-          <FoodChips ids={BAD_IDS} kind="bad" />
-        </motion.article>
-
-        <motion.article className={styles.card} {...card(3)}>
-          <h2 className={styles.cardTitle}>{t("boostTitle")}</h2>
-          <p className={styles.cardText}>{t("boostText")}</p>
-          <FoodChips ids={BOOST_IDS} kind="boost" />
-        </motion.article>
-      </div>
-
-      {/* Controls — full-width card with keyboard and touch layouts. */}
-      <motion.article className={styles.card} {...card(4)}>
-        <h2 className={styles.cardTitle}>{t("controlsTitle")}</h2>
-        <Controls />
-      </motion.article>
-
-      {/* Outcome — what happens after the race. */}
-      <div className={styles.outcomeGrid}>
-        <motion.article className={styles.card} {...card(5)}>
-          <h2 className={styles.cardTitle}>{t("zapTitle")}</h2>
-          <p className={styles.cardText}>{t("zapText")}</p>
-        </motion.article>
-
-        <motion.article className={styles.card} {...card(6)}>
-          <h2 className={styles.cardTitle}>{t("rankingTitle")}</h2>
-          <p className={styles.cardText}>{t("rankingText")}</p>
-        </motion.article>
-      </div>
-
-      <motion.div className={styles.actions} {...intro(0.6)}>
-        <Button href="/demo" variant="outline" size="lg">
-          {t("demo")}
-        </Button>
-        <Button href="/play" size="lg">
-          {t("cta")}
-        </Button>
-      </motion.div>
+      <script type="application/ld+json">{faqJsonLd(questions)}</script>
+      <Container className={styles.intro}>
+        <h1>{t("title")}</h1>
+        <p>{t("intro")}</p>
+        <div className={styles.goal}>
+          <h2>{t("goalTitle")}</h2>
+          <p>{t("goalText")}</p>
+        </div>
+      </Container>
+      <StartingLine guideSigns={[signs[2], signs[6]]} />
+      <Container className={styles.content}>
+        <GuideControls />
+        <div className={styles.foodGrid}>
+          {pickups.map(({ name, kind, ids }) => (
+            <article key={name}>
+              <h2>{t(`${name}Title`)}</h2>
+              <p>{t(`${name}Text`)}</p>
+              <FoodChips kind={kind} ids={ids} />
+            </article>
+          ))}
+        </div>
+        <article className={styles.zap}>
+          <RunnerSprite
+            character={getCharacter("coin")}
+            className={styles.coin}
+          />
+          <div>
+            <h2>{t("zapTitle")}</h2>
+            <p>{t("zapText")}</p>
+          </div>
+        </article>
+        <section className={styles.faq} id="faq">
+          <h2>{t("faqTitle")}</h2>
+          {questions.map(({ question, answer }, index) => (
+            <details key={question} open={index === 0}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </section>
+        <div className={styles.actions}>
+          <Button href="/demo" variant="outline" size="lg">
+            {t("demo")}
+          </Button>
+          <Button href="/play" size="lg">
+            {t("cta")}
+          </Button>
+        </div>
+      </Container>
     </div>
   );
 }
-
-export default HowToPlayContent;

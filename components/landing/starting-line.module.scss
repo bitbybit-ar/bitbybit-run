@@ -1,4 +1,5 @@
 @use "@/styles/spacing" as *;
+@use "@/styles/typography" as *;
 
 .scene {
   --building: #6f94c2;
@@ -220,5 +221,118 @@
 @media (min-width: $ads-breakpoint) {
   .scene {
     min-height: 520px;
+  }
+}
+
+// The guide looks down the track. Keep the scenery full bleed but place
+// the signs and the runners inside the same lane grid, clear of the ads.
+.scene.guide {
+  min-height: 0;
+  flex: none;
+  .sky {
+    flex: none;
+    height: clamp(84px, 10vw, 116px);
+  }
+  .sun {
+    width: clamp(62px, 9vw, 98px);
+    bottom: 4%;
+    right: 18%;
+  }
+  .city {
+    transform: scaleY(0.64);
+  }
+  .ground {
+    --track-height: clamp(110px, 15vw, 154px);
+    padding: 0;
+  }
+  .ground::after {
+    display: none;
+  }
+  .track {
+    max-width: 900px;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 90% 5.8% auto;
+      height: $spacing-4;
+      background: var(--stripe);
+    }
+  }
+  .runners {
+    inset: auto 7% 11%;
+  }
+  .lane {
+    min-width: 0;
+    grid-template-columns: 100%;
+  }
+  .lane .runner {
+    --runner-size: min(29vw, var(--track-height));
+  }
+  @media (max-width: 540px) {
+    .city {
+      transform: scaleY(0.46);
+    }
+    .sun {
+      right: 11%;
+    }
+  }
+}
+.finish {
+  position: absolute;
+  width: 21%;
+  bottom: 99%;
+  left: 39.5%;
+  height: clamp(34px, 5vw, 56px);
+  border-inline: clamp(4px, 1vw, 8px) solid var(--guide-post);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 -4px auto;
+    height: clamp(12px, 2vw, 20px);
+    background: repeating-conic-gradient(
+        var(--guide-post) 0 25%,
+        var(--stripe) 25% 50%
+      )
+      0 0 / clamp(12px, 2vw, 20px) 100%;
+    outline: 2px solid var(--guide-post);
+  }
+}
+.signs {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  inset: auto 3% 88%;
+  span {
+    --board: var(--track-action);
+    position: relative;
+    display: grid;
+    place-content: center;
+    width: min(27%, 160px);
+    padding: $spacing-4 $spacing-8;
+    min-height: clamp(42px, 7vw, 62px);
+    border: 3px solid var(--guide-post);
+    border-radius: $border-radius-sm;
+    box-shadow:
+      inset 0 0 0 2px var(--stripe),
+      0 4px var(--guide-post);
+    font: 700 clamp(12px, 2.5vw, 20px)/1 $font-display;
+    color: var(--guide-post);
+    background: var(--board);
+    text-align: center;
+    text-wrap: balance;
+    transform: rotate(-5deg);
+    &:last-child {
+      --board: var(--track-green);
+      transform: rotate(5deg);
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      width: 55%;
+      height: clamp(16px, 3vw, 26px);
+      top: 100%;
+      left: 22.5%;
+      border-inline: 6px solid var(--guide-post);
+    }
   }
 }
