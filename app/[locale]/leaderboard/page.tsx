@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { Container } from "@/components/ui/container";
+
 import { LeaderboardTable } from "@/components/leaderboard/leaderboard-table";
 import {
   getLeaderboard,
@@ -47,7 +47,7 @@ export default async function LeaderboardPage({ params, searchParams }: Props) {
   setRequestLocale(locale);
 
   const { page: pageParam, sort: sortParam } = await searchParams;
-  const requestedPage = Math.max(1, Number(pageParam) || 1);
+  const requestedPage = Math.max(1, Math.floor(Number(pageParam)) || 1);
   const sort = parseSort(sortParam);
 
   // The DB may be absent in dev, so degrade to the empty state rather than
@@ -72,14 +72,12 @@ export default async function LeaderboardPage({ params, searchParams }: Props) {
   const page = Math.min(requestedPage, totalPages);
 
   return (
-    <Container>
-      <LeaderboardTable
-        rows={rows}
-        page={page}
-        totalPages={totalPages}
-        pageSize={PAGE_SIZE}
-        sort={sort}
-      />
-    </Container>
+    <LeaderboardTable
+      rows={rows}
+      page={page}
+      totalPages={totalPages}
+      pageSize={PAGE_SIZE}
+      sort={sort}
+    />
   );
 }

@@ -25,7 +25,6 @@
   },
   "leaderboard": {
     "title": "Ranking",
-    "subtitle": "Más victorias para subir; tu mejor carrera multijugador es tu puntaje.",
     "rank": "#",
     "player": "Jugador",
     "wins": "Victorias",
@@ -36,7 +35,19 @@
     "prev": "Anterior",
     "next": "Siguiente",
     "pageOf": "Página {page} de {total}",
-    "metaDescription": "El ranking global de BitByBit RUN: los corredores con más victorias y su mejor carrera multijugador."
+    "metaDescription": "El ranking global de BitByBit RUN: los corredores con más victorias y su mejor carrera multijugador.",
+    "podium": "Podio",
+    "sort": "Ordenar ranking por",
+    "short": {
+      "wins": "Vic.",
+      "best": "Réc.",
+      "races": "Carr."
+    },
+    "score": {
+      "wins": "{count, plural, one {# victoria} other {# victorias}}",
+      "best": "{count} pts",
+      "races": "{count, plural, one {# carrera} other {# carreras}}"
+    }
   },
   "play": {
     "phase": "Carrera multijugador",

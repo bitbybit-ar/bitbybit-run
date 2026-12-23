@@ -64,8 +64,8 @@ describe("getLeaderboard", () => {
     for (const sort of LEADERBOARD_SORTS) {
       await expect(getLeaderboard({ sort })).resolves.toHaveLength(1);
     }
-    // One orderBy per sort, each with three tiebreaker terms.
+    // One orderBy per sort, each with three stats and a stable pubkey tie-break.
     expect(orderByCalls).toHaveLength(LEADERBOARD_SORTS.length);
-    for (const call of orderByCalls) expect(call).toHaveLength(3);
+    for (const call of orderByCalls) expect(call).toHaveLength(4);
   });
 });
