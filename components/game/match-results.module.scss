@@ -1,55 +1,135 @@
 @use "@/styles/colors" as *;
-@use "@/styles/spacing" as *;
 @use "@/styles/typography" as *;
 
 .results {
+  width: min(100%, 910px);
+  min-width: 0;
+  margin: auto;
+  padding: 20px 4px 32px;
+  container-type: inline-size;
+}
+.heading,
+.actions,
+.stats,
+.winner {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: $spacing-24;
-  width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: $spacing-24 $spacing-16 $spacing-32;
+  gap: 12px;
 }
-
 .heading {
-  margin: 0;
-  text-align: center;
-  font-family: $font-display;
-  font-size: $font-size-2xl;
-  font-weight: $font-weight-bold;
-  color: $color-text-primary;
-  text-shadow: 3px 3px 0 $title-shadow;
+  margin-bottom: 18px;
+  &::before {
+    content: "";
+    width: 30px;
+    height: 18px;
+    flex: none;
+    background: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%)
+      0 0/12px 12px;
+  }
+  h1 {
+    font: 700 22px/1.2 $font-display;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  span {
+    margin-left: auto;
+    color: $color-text-secondary;
+    font: 700 16px $font-display;
+  }
 }
-
-.subtitle {
-  margin: 0;
-  text-align: center;
-  font-size: $font-size-body;
-  color: $color-text-secondary;
+.results:not(:has(aside)) {
+  max-width: 598px;
 }
-
-// Explains a forced (grace-timeout) finish to a runner who didn't cross.
+.postcard {
+  display: grid;
+  gap: 20px;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 590px;
+  margin: auto;
+}
+.winner {
+  background:
+    repeating-linear-gradient(-45deg, #ffffff2b 0 6px, transparent 6px 16px),
+    var(--track-green);
+  color: $static-navy;
+  border: 2px solid $arcade-edge;
+  border-radius: 16px;
+  box-shadow: 3px 4px $arcade-edge;
+  padding: 14px 16px 14px 6px;
+  min-height: 134px;
+  overflow: hidden;
+}
+.portrait {
+  width: 28%;
+  height: 98px;
+  display: grid;
+  place-content: center;
+  flex: none;
+  --runner-size: 190px;
+}
+.portrait > div {
+  transform: none;
+}
+.summary {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  h2 {
+    font: 700 clamp(28px, 5cqw, 40px)/1.12 $font-display;
+    margin: 0 0 8px;
+  }
+}
+.stats {
+  font-weight: 800;
+  gap: 8px;
+  --avatar-size: 30px;
+}
 .timedOut {
-  margin: 0;
-  max-width: 460px;
-  text-align: center;
-  font-size: $font-size-body;
+  margin: 14px 0 0;
+  overflow-wrap: anywhere;
   color: $color-text-secondary;
-  padding: $spacing-12 $spacing-16;
-  background: $color-surface;
-  border: 2px solid $color-border;
-  border-radius: $border-radius-lg;
 }
-
-.results > div {
-  width: 100%;
-}
-
 .actions {
-  display: flex;
-  flex-wrap: wrap;
+  margin-top: 26px;
   justify-content: center;
-  gap: $spacing-12;
+  flex-wrap: wrap;
+}
+@container (min-width:730px) {
+  .postcard:has(aside) {
+    max-width: none;
+    grid-template-columns: minmax(0, 1.25fr) minmax(325px, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 20px 24px;
+    aside {
+      grid-area: 1/2/3/3;
+    }
+  }
+}
+@container (max-width:729px) {
+  .standings {
+    order: 1;
+  }
+  .winner {
+    min-height: 104px;
+  }
+  .portrait {
+    height: 78px;
+    --runner-size: 155px;
+  }
+}
+@container (max-width:450px) {
+  .heading span {
+    display: none;
+  }
+  .actions > * {
+    padding-inline: 9px;
+    font-size: 15px;
+  }
+  .stats {
+    font-size: 14px;
+    --avatar-size: 24px;
+  }
+  .postcard {
+    gap: 16px;
+  }
 }

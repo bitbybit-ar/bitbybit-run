@@ -24,7 +24,6 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     const user = await getUserByPubkey(parsed.data);
     return NextResponse.json({ lud16: user?.lud16 ?? null });
   } catch {
-    // No DB / lookup failure — degrade gracefully (no zap button shown).
-    return NextResponse.json({ lud16: null });
+    return NextResponse.json({ error: "lookup_failed" }, { status: 503 });
   }
 }

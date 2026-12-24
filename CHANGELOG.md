@@ -36,6 +36,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Celebrate the winning runner in Postal, with Nostr avatars in the standings
+  and an inline Lightning tip form for the other players.
+
 - Show runner cards with Nostr avatars, available lanes and the race title in the lobby. Use a two-column layout on phones.
 
 - Sierra brings race progress, points, time and boost duration into view

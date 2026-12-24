@@ -327,3 +327,45 @@
     padding: 12px;
   }
 }
+
+// The results table shares its row with a zap form even on wide screens.
+.compact .table {
+  table-layout: fixed;
+  font-size: clamp(13px, 3.5vw, 15px);
+  --avatar-size: clamp(24px, 7vw, 32px);
+  .colRank {
+    width: 38px;
+    text-align: center;
+  }
+  .colPlayer {
+    width: auto;
+  }
+  .colNum {
+    width: 22%;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .colNum:last-child {
+    width: 19%;
+  }
+  thead th,
+  tbody td {
+    padding: 10px 4px;
+  }
+  thead th {
+    font-size: 14px;
+  }
+  .player {
+    display: flex;
+    gap: 6px;
+  }
+  .name {
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+  .rankBadge {
+    min-width: 24px;
+    height: 24px;
+  }
+}

@@ -376,6 +376,7 @@ function LobbyAndRace({
   if (status === "finished" && multiplayer && snap && selfPubkey) {
     return (
       <MatchResults
+        selfAvatar={currentUser.avatarUrl}
         snapshot={snap}
         selfPubkey={selfPubkey}
         onPlayAgain={onLeave}

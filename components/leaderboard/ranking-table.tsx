@@ -41,6 +41,7 @@ export function RankingTable({
   columns,
   rows,
   rankOffset = 0,
+  compact = false,
   animatePlayers = false,
 }: {
   rankLabel: string;
@@ -50,10 +51,11 @@ export function RankingTable({
   /** Rank of the first row minus one — so paginated pages show global ranks
    *  (page 2 → 11, 12, …) and podium colors stay on the true top three. */
   rankOffset?: number;
+  compact?: boolean;
   animatePlayers?: boolean;
 }) {
   return (
-    <div className={styles.tableWrap}>
+    <div className={cn(styles.tableWrap, compact && styles.compact)}>
       <table className={styles.table}>
         <thead>
           <tr>
@@ -112,6 +114,7 @@ export function RankingTable({
             return (
               <tr
                 key={row.key}
+                aria-current={row.isCurrentUser || undefined}
                 className={cn(
                   podium && styles.podiumRow,
                   row.isCurrentUser && styles.meRow

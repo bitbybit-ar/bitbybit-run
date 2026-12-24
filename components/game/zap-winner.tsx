@@ -5,7 +5,13 @@ import { useTranslations } from "next-intl";
 import { QRCodeSVG } from "qrcode.react";
 import { Button } from "@/components/ui/button/button";
 import { Modal } from "@/components/ui/modal";
-import { CheckIcon, CopyIcon, ExternalLinkIcon } from "@/components/icons";
+import { PlayerAvatar } from "@/components/common/player-avatar/player-avatar";
+import {
+  BoltIcon,
+  CheckIcon,
+  CopyIcon,
+  ExternalLinkIcon,
+} from "@/components/icons";
 import {
   ZAP_SATS,
   getZapInvoice,
@@ -21,7 +27,7 @@ import styles from "./zap-winner.module.scss";
 // show the BOLT11 invoice as a QR / copyable string for any wallet.
 type Status = "idle" | "zapping" | "sent" | "error" | "confirm" | "invoice";
 
-/** Preset amounts (sats) offered in the zap dialog. */
+/** Preset amounts (sats) offered on the postcard. */
 const PRESETS = [21, 100, 1000, 5000] as const;
 
 /** Map a thrown zap error code to a localized message key (with a fallback). */
@@ -29,24 +35,80 @@ function errorKeyFor(code: string | null): string {
   return code === "no_webln" ? "zapNoWebln" : "zapFailed";
 }
 
-/**
- * "⚡ Zap the winner" — a manual Lightning tip from the viewer's wallet. Clicking
- * opens a dialog where the viewer picks the amount (presets or a custom value),
- * like any Nostr client. Looks up the winner's `lud16` by pubkey and only
- * renders once we know they have one; never shown to the winner themselves
- * (the parent gates that).
- */
+/** Inline Lightning tip. Only invoice review and QR payment need a modal. */
 export function ZapWinner({
   winnerPubkey,
   winnerName,
+  avatarUrl,
 }: {
   winnerPubkey: string;
   winnerName: string;
+  avatarUrl?: string | null;
 }) {
   const t = useTranslations("play.results");
-  const [lud16, setLud16] = useState<string | null>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [open, setOpen] = useState(false);
+  const common = useTranslations("common");
+  const [address, setAddress] = useState<
+    { value: string | null } | "error" | null
+  >(null);
+  const [attempt, retry] = useState(0);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`/api/lud16?pubkey=${encodeURIComponent(winnerPubkey)}`, {
+      signal: controller.signal,
+    })
+      .then(async (response) => {
+        if (!response.ok) throw new Error("lookup_failed");
+        const { lud16 } = await response.json();
+        if (!controller.signal.aborted)
+          setAddress({
+            value: typeof lud16 === "string" ? lud16.trim() : null,
+          });
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setAddress("error");
+      });
+    return () => controller.abort();
+  }, [winnerPubkey, attempt]);
+
+  return (
+    <aside className={styles.postal}>
+      <div className={styles.heading}>
+        <h2>{t("zapTitle", { name: winnerName })}</h2>
+        <PlayerAvatar name={winnerName} url={avatarUrl} />
+      </div>
+      {!address ? (
+        <p role="status" className={styles.note}>
+          {t("zapLoading")}
+        </p>
+      ) : address === "error" ? (
+        <>
+          <p role="alert" className={styles.note}>
+            {t("zapLookupFailed")}
+          </p>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() => {
+              setAddress(null);
+              retry((n) => n + 1);
+            }}
+          >
+            {common("retry")}
+          </Button>
+        </>
+      ) : address.value ? (
+        <ZapForm lud16={address.value} winnerName={winnerName} />
+      ) : (
+        <p className={styles.note} role="status">
+          {t("zapNoWallet")}
+        </p>
+      )}
+    </aside>
+  );
+}
+
+function ZapForm({ lud16, winnerName }: { lud16: string; winnerName: string }) {
+  const t = useTranslations("play.results");
   const [amount, setAmount] = useState<number>(ZAP_SATS);
   const [message, setMessage] = useState("");
   const [status, setStatus] = useState<Status>("idle");
@@ -57,39 +119,23 @@ export function ZapWinner({
   const [invoiceSats, setInvoiceSats] = useState<number>(ZAP_SATS);
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    let active = true;
-    fetch(`/api/lud16?pubkey=${winnerPubkey}`)
-      .then((r) => r.json())
-      .then((d) => {
-        if (active) setLud16(typeof d?.lud16 === "string" ? d.lud16 : null);
-      })
-      .catch(() => {})
-      .finally(() => {
-        if (active) setLoaded(true);
-      });
-    return () => {
-      active = false;
-    };
-  }, [winnerPubkey]);
-
-  // No Lightning address: stay silent while loading, then explain why there's
-  // nothing to zap (rather than rendering nothing, which reads as a bug).
-  if (!lud16) {
-    if (!loaded) return null;
-    return (
-      <p className={styles.note}>{t("zapNoWallet", { name: winnerName })}</p>
-    );
-  }
-
   if (status === "sent") {
-    return <p className={styles.sent}>{t("zapSent", { name: winnerName })}</p>;
+    return (
+      <p role="status" className={styles.sent}>
+        {t("zapSent", { name: winnerName })}
+      </p>
+    );
   }
 
   const suggestions = t.raw("zapMessages") as string[];
 
+  const valid =
+    Number.isSafeInteger(amount * 1000) &&
+    Number.isInteger(amount) &&
+    amount > 0;
+  const busy = status === "zapping";
   const send = async () => {
-    if (!amount || amount <= 0) return;
+    if (!valid || busy) return;
     setStatus("zapping");
     setErrorCode(null);
     try {
@@ -114,7 +160,6 @@ export function ZapWinner({
         try {
           await payWithWebln(inv);
           setStatus("sent");
-          setOpen(false);
           return;
         } catch {
           // Wallet missing/declined/errored — degrade to the QR fallback
@@ -135,7 +180,6 @@ export function ZapWinner({
     try {
       await payWithWebln(invoice);
       setStatus("sent");
-      setOpen(false);
     } catch {
       setStatus("invoice"); // declined/failed → fall back to the QR
     }
@@ -152,10 +196,8 @@ export function ZapWinner({
     }
   };
 
-  // Closing resets the transient state so reopening starts at a fresh form
-  // (e.g. after viewing the invoice fallback or hitting an error).
+  // Keep the message and requested amount if the player returns to edit.
   const close = () => {
-    setOpen(false);
     setStatus("idle");
     setInvoice(null);
     setErrorCode(null);
@@ -164,11 +206,80 @@ export function ZapWinner({
 
   return (
     <>
-      <Button type="button" size="lg" onClick={() => setOpen(true)}>
-        {t("zapWinner")}
-      </Button>
-
-      {open && (
+      <fieldset
+        disabled={busy || status === "invoice" || status === "confirm"}
+        className={styles.fields}
+      >
+        <legend className={styles.fieldLabel}>{t("zapAmountLabel")}</legend>
+        <div className={styles.presets}>
+          {PRESETS.map((sats) => (
+            <Button
+              type="button"
+              variant={amount === sats ? "secondary" : "ghost"}
+              size="sm"
+              key={sats}
+              aria-pressed={amount === sats}
+              onClick={() => setAmount(sats)}
+            >
+              {sats}
+            </Button>
+          ))}
+        </div>
+        <input
+          className={styles.input}
+          type="number"
+          min={1}
+          step={1}
+          aria-label={t("zapAmountLabel")}
+          inputMode="numeric"
+          value={amount || ""}
+          onChange={(e) => setAmount(e.currentTarget.valueAsNumber || 0)}
+        />
+        <label className={styles.field}>
+          <span className={styles.fieldLabel}>{t("zapMessageLabel")}</span>
+          <input
+            className={styles.input}
+            maxLength={200}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder={t("zapMessagePlaceholder")}
+          />
+        </label>
+        <div className={styles.suggestions}>
+          {suggestions.map((msg) => (
+            <Button
+              type="button"
+              size="xs"
+              variant={message === msg ? "secondary" : "ghost"}
+              key={msg}
+              aria-pressed={message === msg}
+              onClick={() => setMessage(message === msg ? "" : msg)}
+            >
+              {msg}
+            </Button>
+          ))}
+        </div>
+        {status === "error" && (
+          <p role="alert" className={styles.error}>
+            {t(errorKeyFor(errorCode))}
+          </p>
+        )}
+        <Button
+          variant="accent"
+          fullWidth
+          type="button"
+          onClick={send}
+          disabled={busy || !valid}
+        >
+          <BoltIcon size={20} />
+          {busy
+            ? t("zapping")
+            : valid
+              ? t("zapSend", { sats: amount })
+              : t("zapWinner")}
+        </Button>
+      </fieldset>
+      {(status === "confirm" || status === "invoice") && (
         <Modal
           onClose={close}
           title={t("zapTitle", { name: winnerName })}
@@ -180,7 +291,7 @@ export function ZapWinner({
               <p className={styles.note}>
                 {t("zapClampNote", { sats: invoiceSats, requested: amount })}
               </p>
-              <Button type="button" size="lg" onClick={confirmPay}>
+              <Button type="button" variant="accent" onClick={confirmPay}>
                 {t("zapSend", { sats: invoiceSats })}
               </Button>
             </div>
@@ -199,8 +310,9 @@ export function ZapWinner({
                   value={invoice}
                   size={200}
                   level="M"
-                  bgColor="transparent"
-                  fgColor="currentColor"
+                  bgColor="#ffffff"
+                  marginSize={4}
+                  fgColor="#000000"
                 />
               </div>
 
@@ -213,96 +325,24 @@ export function ZapWinner({
                   aria-label={t("zapCopyInvoice")}
                   onFocus={(e) => e.currentTarget.select()}
                 />
-                <button
+                <Button
                   type="button"
-                  className={styles.copyBtn}
+                  size="icon"
+                  variant="ghost"
                   onClick={copyInvoice}
                   aria-label={
                     copied ? t("zapCopiedInvoice") : t("zapCopyInvoice")
                   }
                 >
-                  {copied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-                </button>
+                  {copied ? <CheckIcon size={18} /> : <CopyIcon size={18} />}
+                </Button>
               </div>
-
-              <a href={`lightning:${invoice}`} className={styles.openWallet}>
+              <Button external href={`lightning:${invoice}`} variant="accent">
                 <ExternalLinkIcon size={18} />
                 {t("zapOpenInWallet")}
-              </a>
-            </div>
-          ) : (
-            <div className={styles.dialog}>
-              <div className={styles.presets}>
-                {PRESETS.map((sats) => (
-                  <button
-                    key={sats}
-                    type="button"
-                    className={styles.preset}
-                    aria-pressed={amount === sats}
-                    onClick={() => setAmount(sats)}
-                  >
-                    {sats}
-                  </button>
-                ))}
-              </div>
-
-              <label className={styles.field}>
-                <span className={styles.fieldLabel}>{t("zapAmountLabel")}</span>
-                <input
-                  className={styles.input}
-                  type="number"
-                  min={1}
-                  inputMode="numeric"
-                  value={amount}
-                  onChange={(e) =>
-                    setAmount(Math.max(0, Number(e.target.value)))
-                  }
-                />
-              </label>
-
-              <div className={styles.field}>
-                <span className={styles.fieldLabel}>
-                  {t("zapMessageLabel")}
-                </span>
-                <div className={styles.presets}>
-                  {suggestions.map((msg) => (
-                    <button
-                      key={msg}
-                      type="button"
-                      className={styles.preset}
-                      aria-pressed={message === msg}
-                      onClick={() => setMessage(msg)}
-                    >
-                      {msg}
-                    </button>
-                  ))}
-                </div>
-                <input
-                  className={styles.input}
-                  type="text"
-                  maxLength={200}
-                  value={message}
-                  placeholder={t("zapMessagePlaceholder")}
-                  onChange={(e) => setMessage(e.target.value)}
-                />
-              </div>
-
-              {status === "error" && (
-                <p className={styles.error}>{t(errorKeyFor(errorCode))}</p>
-              )}
-
-              <Button
-                type="button"
-                size="lg"
-                onClick={send}
-                disabled={status === "zapping" || !amount}
-              >
-                {status === "zapping"
-                  ? t("zapping")
-                  : t("zapSend", { sats: amount })}
               </Button>
             </div>
-          )}
+          ) : null}
         </Modal>
       )}
     </>
