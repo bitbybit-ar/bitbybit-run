@@ -34,6 +34,7 @@ function maxStatus(a: MatchStatus, b: MatchStatus): MatchStatus {
 }
 
 export interface CreateMatchInput {
+  raceName?: string;
   matchId: string;
   trackId: string;
   host?: string;
@@ -44,6 +45,7 @@ export interface CreateMatchInput {
 export function createMatchState(input: CreateMatchInput): MatchSnapshot {
   return {
     matchId: input.matchId,
+    raceName: input.raceName,
     trackId: input.trackId,
     host: input.host ?? "",
     status: input.status ?? "waiting",
@@ -214,10 +216,21 @@ export function applyEvent(
       // No-op echo (e.g. our own heartbeat coming back) → keep the same ref so
       // the orchestrator doesn't emit a needless snapshot.
       const rosterSame = sameRoster(players, state.players);
-      if (rosterSame && nextStatus === state.status) return state;
+      const host = state.host || event.data.host;
+      const raceName =
+        pubkey === host
+          ? event.data.raceName?.trim() || state.raceName
+          : state.raceName;
+      if (
+        rosterSame &&
+        nextStatus === state.status &&
+        raceName === state.raceName
+      )
+        return state;
       const next: MatchSnapshot = {
         ...state,
-        host: state.host || event.data.host,
+        host,
+        raceName,
         trackId: event.data.trackId,
         players: rosterSame ? state.players : players,
         status: nextStatus,

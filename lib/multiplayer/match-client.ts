@@ -124,6 +124,7 @@ export class MatchClient {
       trackId: opts.trackId,
       host: this.host,
       players: opts.players,
+      raceName: this.raceName,
     });
 
     this.sub = this.transport.subscribe(matchFilter(this.matchId), (event) =>

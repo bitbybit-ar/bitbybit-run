@@ -107,7 +107,6 @@
 .heading,
 .search,
 .count,
-.slots,
 .heading h2 {
   display: flex;
   align-items: center;
@@ -206,19 +205,6 @@
   color: $color-text-secondary;
   font-variant-numeric: tabular-nums;
 }
-.slots {
-  gap: 4px;
-  i {
-    width: 10px;
-    height: 18px;
-    transform: skew(-10deg);
-    background: $color-border;
-    border-radius: 2px;
-  }
-  i[data-taken="true"] {
-    background: var(--ranking-accent);
-  }
-}
 .note {
   --runner-size: 72px;
   display: grid;
@@ -304,13 +290,6 @@
     flex-direction: row;
     font-size: 12px;
     flex-wrap: wrap;
-  }
-  .slots {
-    gap: 3px;
-    i {
-      width: 7px;
-      height: 11px;
-    }
   }
   .heading {
     gap: 8px;

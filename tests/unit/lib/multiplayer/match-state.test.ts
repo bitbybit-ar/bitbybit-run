@@ -54,7 +54,12 @@ describe("match-state createMatchState", () => {
 function presence(
   pubkey: string,
   lane: number,
-  over: Partial<{ matchId: string; host: string; name: string }> = {}
+  over: Partial<{
+    matchId: string;
+    host: string;
+    name: string;
+    raceName: string;
+  }> = {}
 ): ParsedEvent {
   return {
     type: "discovery",
@@ -65,6 +70,7 @@ function presence(
       pubkey,
       lane,
       name: over.name,
+      raceName: over.raceName,
       status: "waiting",
       createdAt: 1,
     },
@@ -72,6 +78,20 @@ function presence(
 }
 
 describe("match-state discovery (self-presence aggregation)", () => {
+  it("accepts the race title only from the host and ignores repeated announcements", () => {
+    let s = createMatchState({ matchId: "m1", trackId: "classic-v1", host: A });
+    s = applyEvent(s, presence(B, 1, { raceName: "Other" }));
+    expect(s.raceName).toBeUndefined();
+    s = applyEvent(s, presence(A, 0));
+    const hostEvent = presence(A, 0, { raceName: "  City sprint  " });
+    s = applyEvent(s, hostEvent);
+    expect(s.raceName).toBe("City sprint");
+    expect(applyEvent(s, hostEvent)).toBe(s);
+    expect(applyEvent(s, presence(B, 1, { raceName: "Other" })).raceName).toBe(
+      "City sprint"
+    );
+  });
+
   it("aggregates each peer's seat into the roster, sorted by lane", () => {
     let s = createMatchState({ matchId: "m1", trackId: "classic-v1" });
     s = applyEvent(s, presence(B, 1, { name: "Bea" }));

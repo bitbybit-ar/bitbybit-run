@@ -2,27 +2,20 @@
 
 import { useEffect, useState } from "react";
 import { SimplePool } from "nostr-tools/pool";
-import type { OpenMatch } from "@/lib/multiplayer/discovery";
 import { PUBLIC_RELAYS } from "@/lib/nostr/relays";
 import { profilePicture } from "@/lib/nostr/metadata";
 
 // Group the initial burst of presences into a single kind 0 lookup. A
 // change in player count, sort order or search text needs no new requests.
-export function useHostAvatars(matches: OpenMatch[]) {
+export function usePlayerAvatars(pubkeys: string[]) {
   const [pictures, setPictures] = useState<Record<string, string | undefined>>(
     {}
   );
-  const hosts = [
-    ...new Set(
-      matches.filter((m) => m.hostLane !== undefined).map((m) => m.host)
-    ),
-  ]
-    .sort()
-    .join(",");
+  const keys = [...new Set(pubkeys)].sort().join(",");
   useEffect(() => {
-    if (!hosts) return;
+    if (!keys) return;
     const pool = new SimplePool();
-    const authors = hosts.split(",");
+    const authors = keys.split(",");
     let active = true;
     const timer = setTimeout(async () => {
       try {
@@ -51,6 +44,6 @@ export function useHostAvatars(matches: OpenMatch[]) {
       clearTimeout(timer);
       pool.destroy();
     };
-  }, [hosts]);
+  }, [keys]);
   return pictures;
 }

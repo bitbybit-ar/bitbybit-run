@@ -18,6 +18,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { shortPubkey } from "@/lib/utils";
+import { usePlayerAvatars } from "@/lib/hooks/use-player-avatars";
 import { Button } from "@/components/ui/button/button";
 import {
   CHARACTERS,
@@ -53,16 +55,12 @@ interface RunnerLobbyProps {
   onStart?: () => void;
 }
 
-/** Short, readable label for a remote pubkey we have no name for. */
-function shortPubkey(pubkey: string): string {
-  return `${pubkey.slice(0, 6)}…${pubkey.slice(-4)}`;
-}
-
 /** Map a live roster onto lanes keyed by character id (each char owns a lane). */
 function rosterToOccupants(
   players: MatchPlayer[],
   pubkey: string,
-  currentUser: CurrentUser
+  currentUser: CurrentUser,
+  pictures: Record<string, string | undefined>
 ): Partial<Record<CharacterId, LobbyOccupant>> {
   const map: Partial<Record<CharacterId, LobbyOccupant>> = {};
   for (const p of players) {
@@ -70,8 +68,8 @@ function rosterToOccupants(
     if (!char) continue;
     const isMe = p.pubkey === pubkey;
     map[char.id] = {
-      name: isMe ? currentUser.name : p.name || shortPubkey(p.pubkey),
-      avatarUrl: isMe ? currentUser.avatarUrl : null,
+      name: isMe ? currentUser.name : p.name?.trim() || shortPubkey(p.pubkey),
+      avatarUrl: isMe ? currentUser.avatarUrl : pictures[p.pubkey],
       isCurrentUser: isMe,
     };
   }
@@ -105,10 +103,10 @@ function WiredLobby({
 
   const players = useMemo(() => snapshot?.players ?? [], [snapshot]);
 
-  const occupants = useMemo(
-    () => rosterToOccupants(players, pubkey, currentUser),
-    [players, pubkey, currentUser]
+  const pictures = usePlayerAvatars(
+    players.filter((p) => p.pubkey !== pubkey).map((p) => p.pubkey)
   );
+  const occupants = rosterToOccupants(players, pubkey, currentUser, pictures);
 
   // We claimed a lane but lost it to an earlier claimant (the reducer resolves
   // ties deterministically) — prompt a re-pick.
@@ -187,11 +185,10 @@ function WiredLobby({
       occupants={occupants}
       playerCount={players.length}
       onClaim={claim}
-      onCreate={createRace}
-      onStart={startRace}
+      raceName={snapshot?.raceName}
+      mode={isHost ? (created ? "host" : "create") : "guest"}
+      onAction={created ? startRace : createRace}
       onBack={onLeave}
-      isHost={isHost}
-      created={created}
       canStart={enoughPlayers}
       inviteUrl={inviteUrl}
       notice={notice}
@@ -234,10 +231,9 @@ function LocalLobby({
       occupants={occupants}
       playerCount={claimedId ? 1 : 0}
       onClaim={claim}
-      onStart={() => onStart?.()}
+      mode="practice"
+      onAction={onStart}
       onBack={onLeave}
-      // The local fallback has no match to create — start the solo race directly.
-      created
     />
   );
 }

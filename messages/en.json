@@ -56,7 +56,7 @@
   "play": {
     "phase": "Multiplayer race",
     "practicePhase": "Practice",
-    "choose": "Choose your runner",
+    "choose": "Choose your character",
     "start": "Start",
     "change": "Change runner",
     "browser": {
@@ -85,19 +85,26 @@
       "clear": "Show all"
     },
     "lobby": {
-      "players": "{count}/4 runners",
       "you": "You",
       "waiting": "Open lane",
-      "claimHint": "Pick a runner to take a lane",
+      "claimHint": "Choose an open lane",
       "createRace": "Create race",
       "startRace": "Start race",
       "back": "Back",
       "taken": "That runner was already taken — pick another",
       "waitingHost": "Waiting for the host…",
-      "invite": "Invite your rivals",
       "copy": "Copy link",
       "copied": "Copied!",
-      "needPlayers": "You need at least {min} players to start."
+      "needPlayers": "You need at least {min} players to start.",
+      "lane": "Lane {lane}",
+      "host": "Host",
+      "guest": "Guest",
+      "manual": "Copy the invite link",
+      "laneInfo": "Each character has a lane. You can switch while you wait.",
+      "practiceInfo": "Practice solo without affecting the leaderboard.",
+      "practiceHint": "Ready to practice.",
+      "shareHint": "You can share the link once you create the race.",
+      "autoStart": "The race starts automatically with {max} runners."
     },
     "notFound": {
       "title": "This race doesn't exist or already ended",

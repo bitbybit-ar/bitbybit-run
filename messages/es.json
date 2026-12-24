@@ -56,7 +56,7 @@
   "play": {
     "phase": "Carrera multijugador",
     "practicePhase": "Práctica",
-    "choose": "Elegí tu corredor",
+    "choose": "Elegí tu personaje",
     "start": "Empezar",
     "change": "Cambiar corredor",
     "browser": {
@@ -85,19 +85,26 @@
       "clear": "Ver todas"
     },
     "lobby": {
-      "players": "{count}/4 corredores",
       "you": "Vos",
       "waiting": "Carril libre",
-      "claimHint": "Elegí un corredor para ocupar un carril",
+      "claimHint": "Elegí un carril libre",
       "createRace": "Crear carrera",
       "startRace": "Comenzar carrera",
       "back": "Volver",
       "taken": "Ese corredor ya fue tomado, elegí otro",
       "waitingHost": "Esperando al anfitrión…",
-      "invite": "Invitá a tus rivales",
-      "copy": "Copiar link",
+      "copy": "Copiar enlace",
       "copied": "¡Copiado!",
-      "needPlayers": "Necesitás al menos {min} jugadores para empezar."
+      "needPlayers": "Necesitás al menos {min} jugadores para empezar.",
+      "lane": "Carril {lane}",
+      "host": "Anfitrión",
+      "guest": "Invitado",
+      "manual": "Copiá el enlace para invitar",
+      "laneInfo": "Cada personaje ocupa un carril. Podés cambiar mientras esperás.",
+      "practiceInfo": "Practicá en solitario sin sumar al ranking.",
+      "practiceHint": "Todo listo para practicar.",
+      "shareHint": "Después vas a poder compartir el enlace.",
+      "autoStart": "Con {max} corredores, la carrera empieza sola."
     },
     "notFound": {
       "title": "Esta carrera no existe o ya terminó",

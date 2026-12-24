@@ -6,14 +6,14 @@ import { PlayerAvatar } from "@/components/common/player-avatar/player-avatar";
 import { RunnerSprite } from "@/components/common/runner-sprite/runner-sprite";
 import { StartingLine } from "@/components/landing/starting-line";
 import { CHARACTERS, getCharacter } from "@/lib/game/characters";
-import { useHostAvatars } from "@/lib/hooks/use-host-avatars";
+import { usePlayerAvatars } from "@/lib/hooks/use-player-avatars";
 import { searchMatches } from "@/lib/multiplayer/discovery";
 import { CloseIcon, SearchIcon } from "@/components/icons";
 import { Button } from "@/components/ui/button/button";
 import { Modal } from "@/components/ui/modal";
 import { useMatchDiscovery } from "@/lib/hooks/use-match-discovery";
 import { useOnlineStatus } from "@/lib/hooks/useOnlineStatus";
-import { MAX_PLAYERS } from "@/lib/multiplayer/types";
+import { PlayerCount } from "./player-count";
 import { shortPubkey } from "@/lib/utils";
 import styles from "./match-browser.module.scss";
 
@@ -38,7 +38,11 @@ export function MatchBrowser({
   // steer the player to practice (which runs entirely client-side).
   const online = useOnlineStatus();
   const { matches, loading, refresh } = useMatchDiscovery(online);
-  const pictures = useHostAvatars(online ? matches : []);
+  const pictures = usePlayerAvatars(
+    online
+      ? matches.filter((m) => m.hostLane !== undefined).map((m) => m.host)
+      : []
+  );
   const [query, setQuery] = useState("");
   const [searching, setSearching] = useState(false);
   const searchButton = useRef<HTMLButtonElement>(null);
@@ -231,16 +235,7 @@ export function MatchBrowser({
                     <h3 dir="auto">{title || name}</h3>
                     {title && <span>{t("hostedBy", { host: name })}</span>}
                   </div>
-                  <div className={styles.count}>
-                    <span className={styles.slots} aria-hidden="true">
-                      {Array.from({ length: MAX_PLAYERS }, (_, i) => (
-                        <i key={i} data-taken={i < m.players} />
-                      ))}
-                    </span>
-                    <span>
-                      {t("players", { count: m.players, max: MAX_PLAYERS })}
-                    </span>
-                  </div>
+                  <PlayerCount className={styles.count} count={m.players} />
                   <Button
                     type="button"
                     size="sm"
