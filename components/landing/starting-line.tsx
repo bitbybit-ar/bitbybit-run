@@ -39,8 +39,9 @@ function Skyline() {
 }
 
 type StartingLineProps =
-  | { children: ReactNode; guideSigns?: never }
-  | { children?: never; guideSigns: [string, string] };
+  | { compact: true; children?: never; guideSigns?: never }
+  | { compact?: never; children: ReactNode; guideSigns?: never }
+  | { compact?: never; children?: never; guideSigns: [string, string] };
 
 function FinishLine({ signs }: { signs: [string, string] }) {
   return (
@@ -55,11 +56,20 @@ function FinishLine({ signs }: { signs: [string, string] }) {
   );
 }
 
-export function StartingLine({ children, guideSigns }: StartingLineProps) {
+export function StartingLine({
+  children,
+  guideSigns,
+  compact,
+}: StartingLineProps) {
   return (
     <div
-      className={cn(styles.scene, guideSigns && styles.guide)}
-      data-game-scene=""
+      className={cn(
+        styles.scene,
+        guideSigns && styles.guide,
+        compact && styles.compact
+      )}
+      data-game-scene={compact ? undefined : ""}
+      aria-hidden={compact}
     >
       <div className={styles.sky}>
         <div className={styles.sun} aria-hidden="true" />

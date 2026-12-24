@@ -2,7 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
-import styles from "./leaderboard-table.module.scss";
+import styles from "./player-avatar.module.scss";
 
 export function PlayerAvatar({
   playerId,

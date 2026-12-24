@@ -4,6 +4,7 @@ import { LANES } from "@/lib/game/config";
 import type { MatchDiscovery } from "@/lib/schemas/match";
 import {
   addPresence,
+  searchMatches,
   selectOpenMatches,
   FRESH_WINDOW_MS,
   type DiscoveryState,
@@ -109,5 +110,40 @@ describe("discovery selectOpenMatches", () => {
       "new",
       "old",
     ]);
+  });
+});
+
+describe("race browser", () => {
+  it("uses only the host's chosen runner, even if the guest arrives first", () => {
+    const guest = presence({ pubkey: B, lane: 3, name: "Bea" });
+    expect(selectOpenMatches(build(guest), NOW)[0].hostLane).toBeUndefined();
+    const state = build(
+      guest,
+      presence({ lane: 0 }),
+      presence({ lane: 2, createdAt: NOW + 1 })
+    );
+    expect(selectOpenMatches(state, NOW + 2)[0].hostLane).toBe(2);
+  });
+
+  it("filters live results by race, host and visible key without reordering", () => {
+    const matches = selectOpenMatches(
+      build(
+        presence({ raceName: "Maratón del sur", name: "Lucía" }),
+        presence({
+          matchId: "m2",
+          host: B,
+          pubkey: B,
+          name: "Bruno",
+          createdAt: NOW + 1,
+        })
+      ),
+      NOW + 2
+    );
+    expect(searchMatches(matches, "   ")).toBe(matches);
+    expect(searchMatches(matches, "  MARATON ")).toEqual([matches[1]]);
+    expect(searchMatches(matches, "lucia")).toEqual([matches[1]]);
+    expect(searchMatches(matches, "BRUNO")).toEqual([matches[0]]);
+    expect(searchMatches(matches, "bbbbbbbb…bbbb")).toEqual([matches[0]]);
+    expect(searchMatches(matches, "Córdoba")).toEqual([]);
   });
 });

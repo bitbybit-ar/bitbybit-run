@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Search open races by name or host, refresh the list from Nostr and see
+  the host's profile picture and chosen runner alongside available seats.
+
 ### Documentation
 
 - Plan the Avenida course and Sierra race indicators, including how to

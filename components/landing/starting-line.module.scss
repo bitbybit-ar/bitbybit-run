@@ -327,3 +327,43 @@
     }
   }
 }
+
+// Framed, front-facing race browser illustration. Keep feet on the same
+// cross-section as the four lane centers regardless of the panel width.
+.scene.compact {
+  container-type: inline-size;
+  position: relative;
+  min-height: 0;
+  .city {
+    transform: scaleY(0.54);
+  }
+  .sun {
+    width: clamp(44px, 16cqw, 72px);
+    bottom: 25%;
+    right: 13%;
+  }
+  .clouds::before {
+    width: 24%;
+    left: 8%;
+  }
+  .clouds::after {
+    display: none;
+  }
+  .ground {
+    --track-height: clamp(60px, 21cqw, 100px);
+    padding: 0;
+    border-width: 2px;
+    &::after {
+      height: 2px;
+      top: 90%;
+    }
+  }
+  .runners {
+    inset-inline: 9.25%;
+    bottom: 23%;
+  }
+  .lane .runner {
+    --runner-size: 20cqw;
+    transform: translateY(30%) scale(1.35);
+  }
+}

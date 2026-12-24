@@ -1,7 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import type { LeaderboardSort } from "@/lib/multiplayer/store";
 import type { RankedPlayer } from "./standings";
-import { PlayerAvatar } from "./player-avatar";
+import { PlayerAvatar } from "@/components/common/player-avatar/player-avatar";
 import styles from "./stadium.module.scss";
 
 function Grandstand() {

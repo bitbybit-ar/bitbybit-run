@@ -1,4 +1,4 @@
-import { PlayerAvatar } from "./player-avatar";
+import { PlayerAvatar } from "@/components/common/player-avatar/player-avatar";
 import type { ComponentProps } from "react";
 import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";

@@ -223,25 +223,6 @@
   gap: $spacing-12;
 }
 
-.avatar {
-  display: inline-grid;
-  place-items: center;
-  width: var(--avatar-size, 36px);
-  height: var(--avatar-size, 36px);
-  overflow: hidden;
-  flex-shrink: 0;
-  border-radius: 50%;
-  border: solid 2px var(--avatar-ring, $color-border);
-  background: $color-bg-2;
-  color: $color-text-primary;
-  font-family: $font-display;
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    min-height: 0;
-  }
-}
 .name {
   font-weight: $font-weight-semibold;
   overflow-wrap: anywhere;
@@ -282,10 +263,6 @@
 // Let a promoted player travel beyond the table's edges.
 .page .tableWrap {
   overflow: visible;
-}
-.page .avatar {
-  position: relative;
-  z-index: 2;
 }
 .shortLabel {
   display: none;
