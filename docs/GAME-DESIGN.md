@@ -181,12 +181,13 @@ Players earn **points** during the race (shown live and in the final ranking):
      **rivals drawn as their own animated character** (with a name tag).
    - **Crowd signs:** funny localized slogans lining the track (see §9).
    - **Food messages:** a quick toast reacts to each pickup — a cheeky localized
-     line ("+1 sat of energy", "rekt by a snack 💀"). On narrow portrait it sits
-     **below the overhead signs** and **wraps onto a second line** so long lines
-     never overflow the canvas; on wider layouts it keeps its upper-centre spot.
-   - **Minimap:** where every runner is along the track (the shared multiplayer
-     surface — updates a few times per second).
-   - **Live HUD:** energy bar, poison bar, current position, live points/ranking.
+     line ("+1 sat of energy", "rekt by a snack 💀"). In portrait it wraps
+     between the meters and the overhead sign.
+   - **Progress rail** shows course completion and each runner's progress.
+     A ring marks your runner. The results screen confirms the final order.
+   - **Live HUD** shows points, elapsed time, energy, poison and boost duration.
+   - **Touch controls** let you steer with your left thumb while holding
+     acceleration with your right.
 5. **Results** — final standings, points, and a **⚡ Zap winner** button (shown
    to the non-winners once the match resolves; a note appears if the winner has
    no Lightning address). **Jugar de nuevo** returns to the races browser.

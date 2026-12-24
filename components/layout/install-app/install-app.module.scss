@@ -124,3 +124,10 @@
   position: static;
   margin: $spacing-12;
 }
+
+// Keep the race and its touch targets unobstructed, including after rotation.
+:global(body):has([data-race-track]) .wrapper {
+  position: relative;
+  inset: auto;
+  margin: $spacing-8;
+}

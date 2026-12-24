@@ -10,7 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- Plan the Avenida course and Sierra race indicators, including how to
+  separate the simulation from Phaser rendering.
+
 ### Fixed
+
+- Keep the whole race visible on phone rotation and move the mobile ad
+  below the game during play. Show confirmed finishers at the line even
+  when the last position update is missing.
 
 - Nostr login accepts signer-enabled NIP-05 addresses, shows pending approval
   links and clears the local client key on logout. Login signatures must match
@@ -21,6 +30,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   when the server is unreachable.
 
 ### Changed
+
+- Sierra brings race progress, points, time and boost duration into view
+  alongside the energy and poison meters. Overlapping multiplayer markers
+  spread across the rail. Touch controls leave all four lanes clear.
+
+- Match the roadside signs to How to Play. Pink and mint panels move
+  overhead on smaller screens and keep the indicators and pickups clear.
+
+- Race through Avenida with a day or night skyline, four contrasting lanes
+  and distance-based curb markings. Switching themes keeps the race running.
+
+- Separate race rules from Phaser drawing and input. Add replay tests for
+  movement, pickups, reconnects and finish reporting before the visual update.
 
 - How to play now opens with a four-lane city track, keyboard and touch
   controls, winner zaps and localized FAQs about ranking, zaps and Nostr.

@@ -1,13 +1,9 @@
+@use "@/styles/race";
 @use "@/styles/spacing" as *;
 @use "@/styles/typography" as *;
 
 .scene {
-  --building: #6f94c2;
-  --window: #9ec5de;
-  --lit: #fff3b3;
-  --grass: #64b770;
-  --track: #e78754;
-  --stripe: #fff9db;
+  @include race.day;
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -144,12 +140,7 @@
   }
 }
 :global([data-theme="dark"]) .scene {
-  --building: #392454;
-  --window: #67407e;
-  --lit: #ffc588;
-  --grass: #9a385d;
-  --track: #d96662;
-  --stripe: #ffe3bd;
+  @include race.night;
   .sky {
     background: linear-gradient(#241d52, #5643a1 48%, #ed7199 90%, #ffbe73);
   }

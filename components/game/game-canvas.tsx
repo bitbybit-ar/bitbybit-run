@@ -58,6 +58,21 @@ export function GameCanvas({
   const practiceRef = useRef(practice);
   practiceRef.current = practice;
 
+  // Keep both thumb controls visible on entry and rotation. Observe the
+  // wrapper, not the Phaser canvas that resizes in response to it.
+  useEffect(() => {
+    const track = containerRef.current;
+    if (!track) return;
+    const observer = new ResizeObserver(() => {
+      const bounds = track.getBoundingClientRect();
+      if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+        track.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+    });
+    observer.observe(track);
+    return () => observer.disconnect();
+  }, []);
+
   useEffect(() => {
     // Guard against React StrictMode double-invoke in dev.
     if (startedRef.current) return;
@@ -126,5 +141,7 @@ export function GameCanvas({
     // character.id); `t` and `character` are read fresh via refs at boot.
   }, [locale, character.id]);
 
-  return <div ref={containerRef} className={styles.canvas} />;
+  return (
+    <div ref={containerRef} data-race-track="" className={styles.canvas} />
+  );
 }

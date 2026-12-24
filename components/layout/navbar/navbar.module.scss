@@ -90,3 +90,9 @@
     color: $color-primary;
   }
 }
+
+// Keep the race and its touch targets unobstructed, including after rotation.
+:global(body):has([data-race-track]) .navbar {
+  position: relative;
+  inset: auto;
+}

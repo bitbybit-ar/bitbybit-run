@@ -55,3 +55,9 @@
 :global(body:has([data-offline-page])) .banner {
   display: none;
 }
+
+// Keep the race and its touch targets unobstructed, including after rotation.
+:global(body):has([data-race-track]) .banner {
+  position: relative;
+  inset: auto;
+}

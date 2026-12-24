@@ -1,12 +1,16 @@
+@use "@/styles/race";
 @use "@/styles/spacing" as *;
 
 .canvas {
+  @include race.day;
   width: 100%;
   max-width: 960px;
   // Landscape/desktop: the familiar 16:9 box. The Phaser canvas (Scale.RESIZE)
   // fills this element, so the box shape decides the play area's aspect.
   aspect-ratio: 16 / 9;
   max-height: 80svh;
+  // Keep a playable approach on narrow windows even in landscape.
+  min-height: min(320px, 95svh);
   margin: 0 auto;
   border-radius: $border-radius-md;
   overflow: hidden;
@@ -27,4 +31,8 @@
   .canvas {
     aspect-ratio: 3 / 4;
   }
+}
+
+:global([data-theme="dark"]) .canvas {
+  @include race.night;
 }

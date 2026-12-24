@@ -73,7 +73,9 @@ app/api/        Stateless route handlers (auth, matches, lud16)
 app/sw.ts, app/serwist/, app/manifest.ts   PWA service worker + manifest + icons
 components/game/        GameCanvas (mounts Phaser client-side) + match UI
 components/auth/, components/layout/, components/leaderboard/   React UI
-lib/game/       Game logic: config.ts, track.ts, foods.ts, scenes/race-scene.ts
+lib/game/               Race rules (simulation.ts), config, foods and seeded tracks
+lib/game/scenes/        Phaser lifecycle, input, effects and network sync
+lib/game/render/        Layout, projection, track, signs, actors and HUD
 lib/multiplayer/  Nostr transport, match state machine, discovery, persistence
 lib/nostr/      Signers (NIP-07/46/nsec), NIP-98 verify, profile, nonce store
 lib/lightning/  Zap (WebLN + LNURL-pay)

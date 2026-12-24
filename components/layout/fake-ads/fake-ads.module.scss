@@ -70,7 +70,7 @@
   // banner is display:none but still in the DOM, so :has must be gated), and
   // only while a banner is present (it vanishes once the pool is dismissed).
   @media (max-width: #{$ads-breakpoint - 1px}) {
-    :global(body):has(&) {
+    :global(body):has(&):not(:has([data-race-track])) {
       padding-bottom: calc(#{$spacing-80} + env(safe-area-inset-bottom));
       // Tell other bottom-pinned UI (the PWA install bar) how much space the
       // banner occupies so it can stack above instead of overlapping.
@@ -457,4 +457,11 @@
   :global(body:has([data-game-scene])):has(.banner) {
     padding-bottom: 0;
   }
+}
+
+// Keep the race and its touch targets unobstructed, including after rotation.
+:global(body):has([data-race-track]) .banner {
+  position: relative;
+  inset: auto;
+  margin: $spacing-8;
 }
