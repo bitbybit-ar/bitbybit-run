@@ -1,19 +1,27 @@
 @use "@/styles/colors" as *;
 @use "@/styles/spacing" as *;
 @use "@/styles/typography" as *;
-@use "@/styles/z-index" as *;
 
 .overlay {
   position: fixed;
   inset: 0;
-  z-index: $z-index-modal;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  border: none;
+  background: transparent;
+  color: $color-text-primary;
+  overflow: auto;
+  overscroll-behavior: contain;
+  &[open] {
+    display: flex;
+  }
+  &::backdrop {
+    background: alpha($static-black, 65%);
+  }
   padding: $spacing-16;
   padding-top: max($spacing-16, env(safe-area-inset-top));
   padding-bottom: max($spacing-16, env(safe-area-inset-bottom));
-  background: alpha($static-black, 60%);
   animation: fade-in 0.15s ease;
   height: 100vh;
   height: 100dvh;
@@ -29,7 +37,10 @@
   gap: $spacing-20;
   width: 100%;
   max-width: 360px;
-  padding: $spacing-32 $spacing-24 $spacing-24;
+  margin: auto;
+  flex: none;
+  padding: $spacing-8 $spacing-16 $spacing-24;
+  overflow-wrap: anywhere;
   background-color: $color-surface;
   border: 3px solid $color-highlight;
   border-radius: $border-radius-sm;
@@ -55,66 +66,52 @@
   border-color: $color-error;
 }
 
+.controls {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-8;
+  width: 100%;
+}
+
 .badge {
-  position: absolute;
-  top: 0;
-  left: 0;
-  padding: 2px $spacing-8;
-  font-family: $font-family-base;
-  font-size: 0.6rem;
+  margin: -8px 0 0 -16px;
+  padding: 3px $spacing-8;
+  font-size: $font-size-xs;
   font-weight: $font-weight-bold;
-  letter-spacing: $letter-spacing-wide;
   text-transform: uppercase;
   color: $color-text-secondary;
   background: $color-bg-2;
   border-bottom-right-radius: $border-radius-xs;
 }
 
-// Fake "Skip ad in Ns" pill — looks like a real interstitial control but is
-// inert until the countdown ends.
-.countdown {
-  position: absolute;
-  top: $spacing-8;
-  right: $spacing-8;
-  padding: $spacing-4 $spacing-8;
-  font-family: $font-family-base;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-bold;
-  color: $color-text-secondary;
-  background: $color-bg-2;
-  border: 1px solid $color-border;
-  border-radius: $border-radius-xs;
-  cursor: default;
-  user-select: none;
-}
-
 .skip {
-  position: absolute;
-  top: $spacing-8;
-  right: $spacing-8;
-  display: grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  color: $color-text-secondary;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $spacing-8;
+  min-height: 44px;
+  padding: $spacing-4 $spacing-8;
+  font: 700 $font-size-sm $font-family-base;
+  color: $color-text-primary;
   background: $color-bg-2;
-  border: 1px solid $color-border;
+  border: 2px solid currentColor;
   border-radius: $border-radius-xs;
   cursor: pointer;
-  animation: fade-in 0.2s ease;
-  transition:
-    color 0.15s ease,
-    background 0.15s ease;
 
-  &:hover {
-    color: $static-white;
-    background: $color-error;
+  &[aria-disabled="true"] {
+    color: $color-text-secondary;
+    border-color: $color-border;
+    cursor: default;
   }
 
-  &:focus-visible {
-    outline: 2px solid $focus-ring;
-    outline-offset: 2px;
+  &:hover:not([aria-disabled="true"]) {
+    background: $color-highlight;
+    color: $static-navy;
+  }
+
+  svg {
+    display: block;
   }
 }
 
@@ -123,7 +120,7 @@
   flex-direction: column;
   align-items: center;
   gap: $spacing-8;
-  margin-top: $spacing-8;
+  max-width: 100%;
   text-decoration: none;
   color: $color-text-primary;
 
@@ -166,8 +163,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .overlay,
-  .card,
-  .skip {
+  .card {
     animation: none;
   }
 }

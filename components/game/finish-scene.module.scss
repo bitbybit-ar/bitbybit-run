@@ -1,0 +1,90 @@
+@use "@/styles/race";
+@use "@/styles/colors" as *;
+@use "@/styles/typography" as *;
+
+.scene {
+  @include race.day;
+  position: relative;
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  min-height: 154px;
+  padding: 12px 4% 12px 0;
+  border: 2px solid $arcade-edge;
+  border-radius: 16px;
+  box-shadow: 3px 4px $arcade-edge;
+  background: linear-gradient(#76ccff, #fff5cd 73%, var(--track) 73%);
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 26%;
+    height: 16px;
+    background: repeating-conic-gradient(#271a3f 0 25%, white 0 50%) 0 0/16px
+      16px;
+    z-index: 1;
+  }
+}
+:global([data-theme="dark"]) .scene {
+  @include race.night;
+  background: linear-gradient(#372568, #ff9f99 73%, var(--track) 73%);
+}
+.city {
+  position: absolute;
+  bottom: 26%;
+  width: 100%;
+  height: 95px;
+}
+.portrait {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  height: 120px;
+  --runner-size: 198px;
+  > div {
+    transform: none;
+    animation-duration: 0.65s;
+  }
+}
+.sign {
+  position: relative;
+  z-index: 3;
+  color: white;
+  background: #231835;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  h2 {
+    color: #ffda76;
+    font: 700 clamp(24px, 3.8cqw, 34px)/1.1 $font-display;
+    margin: 0 0 7px;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sign h2 {
+    animation: enter 0.32s ease-out;
+  }
+}
+@container (max-width:729px) {
+  .scene {
+    min-height: 126px;
+  }
+  .portrait {
+    --runner-size: 160px;
+    height: 100px;
+  }
+  .sign {
+    font-size: 14px;
+    padding: 10px;
+  }
+}

@@ -12,6 +12,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  --avatar-size: 34px;
+  --avatar-ring: transparent;
   width: 40px;
   height: 40px;
   padding: 0;
@@ -41,19 +43,11 @@
   }
 }
 
-.avatarImg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+.feedback {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
 }
 
-.avatarFallback {
-  font-size: 20px;
-  line-height: 1;
-}
-
-// Dropdown — arcade panel.
 .menu {
   position: absolute;
   top: calc(100% + #{$spacing-8});

@@ -65,8 +65,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   background: transparent;
   border: none;
@@ -125,9 +125,25 @@
   margin: $spacing-12;
 }
 
-// Keep the race and its touch targets unobstructed, including after rotation.
-:global(body):has([data-race-track]) .wrapper {
-  position: relative;
-  inset: auto;
-  margin: $spacing-8;
+// Keep the deferred prompt mounted so it can return after the race.
+:global(body):has([data-race-track]) .wrapper,
+:global(body):has(input:focus, textarea:focus, [contenteditable="true"]:focus)
+  .wrapper {
+  display: none;
+}
+
+.bar button {
+  min-height: 44px;
+}
+
+@media (max-width: 380px) {
+  .mark {
+    display: none;
+  }
+  .bar {
+    gap: $spacing-8;
+  }
+  .title {
+    overflow-wrap: anywhere;
+  }
 }

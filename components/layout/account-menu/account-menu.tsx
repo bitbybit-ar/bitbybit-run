@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { useRouter } from "@/i18n/routing";
+import { PlayerAvatar } from "@/components/common/player-avatar/player-avatar";
 import { LogoutIcon } from "@/components/icons";
 import { useSignerContext } from "@/lib/contexts/signer-context";
 import { useClickOutside } from "@/lib/hooks/useClickOutside";
@@ -15,7 +16,7 @@ function shortPubkey(pubkey: string): string {
 }
 
 /**
- * Signed-in account control: the Nostr avatar (or a runner fallback)
+ * Signed-in account control: the Nostr avatar (or the name initial)
  * that opens a small menu — name + lightning address, "sync profile
  * from Nostr", and sign out. There's no full settings page; syncing
  * pulls the latest kind:0 metadata so the row tracks Nostr.
@@ -23,11 +24,13 @@ function shortPubkey(pubkey: string): string {
 export function AccountMenu() {
   const t = useTranslations("nav");
   const router = useRouter();
-  const { session, signOut, refresh } = useSignerContext();
+  const { session, signOut, syncProfile } = useSignerContext();
   const [open, setOpen] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
-  const [imgError, setImgError] = useState(false);
+  const [feedback, setFeedback] = useState<"synced" | "syncFailed" | null>(
+    null
+  );
   const ref = useRef<HTMLDivElement>(null);
   useClickOutside(ref, () => setOpen(false), open);
 
@@ -40,12 +43,13 @@ export function AccountMenu() {
   const handleSync = async () => {
     if (syncing) return;
     setSyncing(true);
+    setFeedback(null);
     try {
-      await fetch("/api/auth/sync-profile", { method: "POST" });
-      setImgError(false);
-      await refresh();
+      await syncProfile();
+      setFeedback("synced");
+      router.refresh();
     } catch {
-      // Best-effort; the menu stays open so the user can retry.
+      setFeedback("syncFailed");
     } finally {
       setSyncing(false);
     }
@@ -74,19 +78,7 @@ export function AccountMenu() {
         aria-expanded={open}
         aria-label={t("account")}
       >
-        {avatar && !imgError ? (
-          // eslint-disable-next-line @next/next/no-img-element -- arbitrary Nostr avatar URL; optimizer config not worth it for a 40px icon
-          <img
-            src={avatar}
-            alt=""
-            className={styles.avatarImg}
-            onError={() => setImgError(true)}
-          />
-        ) : (
-          <span className={styles.avatarFallback} aria-hidden="true">
-            🏃
-          </span>
-        )}
+        <PlayerAvatar key={feedback} name={name} url={avatar} />
       </button>
 
       {open && (
@@ -94,13 +86,16 @@ export function AccountMenu() {
           <div className={styles.header}>
             <span className={styles.name}>{name}</span>
             {lud16 ? <span className={styles.lud}>⚡ {lud16}</span> : null}
+            <span role="status" className={styles.feedback}>
+              {feedback && t(feedback)}
+            </span>
           </div>
           <button
             type="button"
             role="menuitem"
             className={styles.item}
             onClick={handleSync}
-            disabled={syncing}
+            disabled={syncing || signingOut}
           >
             {syncing ? t("syncing") : t("syncProfile")}
           </button>
@@ -109,7 +104,7 @@ export function AccountMenu() {
             role="menuitem"
             className={styles.item}
             onClick={handleSignOut}
-            disabled={signingOut}
+            disabled={signingOut || syncing}
           >
             <LogoutIcon size={16} />
             {t("signOut")}

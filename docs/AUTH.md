@@ -39,6 +39,10 @@ signed-in player's name + Lightning address and offers:
   rate-limited): re-fetches the latest kind:0 metadata from the relays and
   refreshes the stored `display_name` / `avatar_url` / `lud16`, so editing your
   profile in any Nostr client reflects here without re-signing in.
+  An empty relay result returns HTTP 502 before any database update. The menu
+  reports the failure and lets the player retry. On success the session uses
+  the returned user immediately. The menu and reconnection card both use
+  `PlayerAvatar`, with the player's initial as a fallback.
 - **Sign out** → `POST /api/auth/signout`.
 
 ## Session lifetime (rolling 7-day window)

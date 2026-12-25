@@ -22,6 +22,13 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
 
   try {
     const profile = await fetchKind0Profile(session.pubkey);
+    // A timeout or malformed event yields an empty profile. Keep the saved fields.
+    if (Object.keys(profile).length === 0) {
+      return NextResponse.json(
+        { error: "profile_unavailable" },
+        { status: 502 }
+      );
+    }
     const user = await syncUserFromKind0(session.pubkey, profile);
     if (!user) {
       return NextResponse.json({ error: "user_not_found" }, { status: 404 });

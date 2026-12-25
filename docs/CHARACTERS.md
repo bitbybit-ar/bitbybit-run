@@ -38,6 +38,11 @@ plugs straight into the game pipeline.
   translucent colored ghost.
 - Raw PixelLab export folders pasted in the project root are git-ignored.
 
+The 404 page uses an idle `RunnerSprite` from the playable roster. The
+localized 1200 × 630 Open Graph and Twitter previews read each runner's
+first south-facing frame at render time. Keep these PNGs in the repository
+when replacing a character. The previews use the site title for each locale.
+
 ## Roster
 
 ### 1. Sprinter — `default` ✅ done

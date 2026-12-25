@@ -14,6 +14,8 @@
  *   invoice_failed
  */
 
+import { bech32 } from "@scure/base";
+
 /** Default tip, in sats. */
 export const ZAP_SATS = 100;
 
@@ -27,6 +29,13 @@ export function lnurlpUrl(lud16: string): string {
     throw new Error("invalid_lud16");
   }
   return `https://${domain}/.well-known/lnurlp/${name}`;
+}
+
+/** Encode an LNURL-pay address for QR codes and wallet deep links. */
+export function encodeLnurlPay(lud16: string): string {
+  const words = bech32.toWords(new TextEncoder().encode(lnurlpUrl(lud16)));
+  // LNURLs can exceed Bech32's default 90-character limit.
+  return bech32.encode("lnurl", words, false).toUpperCase();
 }
 
 /**

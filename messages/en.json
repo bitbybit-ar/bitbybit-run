@@ -13,6 +13,8 @@
     "signOut": "Sign out",
     "account": "Account",
     "syncProfile": "Sync profile from Nostr",
+    "synced": "Profile updated.",
+    "syncFailed": "Couldn’t sync your profile. Try again.",
     "syncing": "Syncing…",
     "leaderboard": "Leaderboard"
   },
@@ -213,7 +215,14 @@
     "arena": "BitByBit Arena",
     "github": "GitHub",
     "githubAria": "View the source on GitHub",
-    "credit": "A <studio>BitByBit</studio> project"
+    "credit": "Made by <studio>BitByBit</studio> and <crypta>La Crypta</crypta>",
+    "zap": "Zap the dev",
+    "zapHint": "Scan with a Lightning wallet and choose how many sats to send.",
+    "zapQr": "Lightning payment QR code for {address}",
+    "zapAddress": "Lightning address",
+    "zapCopy": "Copy",
+    "zapCopied": "Copied!",
+    "zapOpenWallet": "Open Lightning wallet"
   },
   "game": {
     "go": "GO!",
