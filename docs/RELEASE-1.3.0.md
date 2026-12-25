@@ -6,7 +6,7 @@ Pista is the existing visual direction for BitByBit RUN. This release work cover
 
 An ad opens its existing `/gotcha/<id>` page. Gotcha shows the reveal, a short explanation, and a primary **Learn more** action that opens the article for that ad. It also gives players a way back to the game. Use link copy that promises a concrete answer, with enough context around the CTA that people know what they will learn.
 
-Review two Gotcha layouts within Pista before production implementation. The compact card puts the ad art beside the reveal and CTA. The illustrated card stacks the same elements so the image has more space. Both use the same palette, type, controls and copy. Review the ad creative in desktop margins, the mobile sticky banner and the existing demo interstitial. Preserve each placement, its interaction rules and the interstitial skip behavior. Check that the reveal and choices are easy to find at each viewport. Respect motion preferences.
+Review two Gotcha layouts within Pista before production implementation. The compact card puts the fish and hook illustration beside the reveal and CTA. The illustrated card stacks the same elements so the image has more space. Both use the same palette, type, controls and copy. Review the ad creative in desktop margins, the mobile sticky banner and the existing demo interstitial. Preserve each placement, its interaction rules and the interstitial skip behavior. Check that the reveal and choices are easy to find at each viewport. Use a separate fish illustration for the reveal. Animate the splash and the glint on the hook briefly, keeping the explanation and actions immediately available. Show the still frame when reduced motion is enabled.
 
 The Learn landing page introduces the topics and links to articles. Inline article pages use a left topic index on desktop and an expandable index on mobile. Mark the active article and link related articles. Keep the reading section free of fake ads, including the mobile sticky banner. Show a localized **Last updated** date near the headline.
 
@@ -42,6 +42,14 @@ Each row is an editorial brief. All articles start as drafts.
 3. Use a lead image and as many in-body figures as the explanation warrants. Use original illustration for the concept, annotated mockups for what a reader may see, and exact HTML diagrams for steps or relationships. Use clearly labeled mockups with fictional details. Keep important labels and takeaways available as text. Record asset credit or provenance, verify the right to publish it, and write meaningful localized alt text and captions. Deliver appropriately sized responsive sources and reserve their layout space.
 4. Ani reviews each Spanish article, its claims, sources and figures one at a time. Translate into English after Spanish approval. Review the English copy, link labels, image text and alt text for fidelity before approving the article for release. Track case ID, the revision reviewed, source checks, image checks, approvals for both locales and the review date. Re-review the affected locale or assets after material changes.
 5. Store first publication and last substantive update separately. Keep the displayed date, metadata dates and sitemap dates consistent with the published locale. A copy edit or rebuild does not reset the substantive update date.
+
+### Reading time and article structure
+
+Aim for two minutes and cap the estimated reading time at three minutes in each language. Estimate from the rendered title, introduction, body, figure labels, captions and optional explanations at 180 words per minute. Include visual inspection time in the editorial read-through. Trim material that distracts from the main question and link to deeper sources. Use the layout that fits each lesson, such as a profile comparison, annotated message, historical account or two recovery choices. Reserve numbered steps for an actual sequence.
+
+### Further reading
+
+Use image cards with the publisher, article title, language and direct link. During editorial review, check for a relevant page image, including the Open Graph image or an illustration from the article. Check its source and use rights. Keep a checked, optimized local copy when permitted. If the publisher provides no suitable image or it fails to load, use the topic's Pista artwork. Prepare distinct defaults for wallet security, Bitcoin history, Nostr and scam awareness, adding categories as the catalog expands. Check image crops and link labels at mobile sizes and with images disabled.
 
 ## SEO and social previews
 
