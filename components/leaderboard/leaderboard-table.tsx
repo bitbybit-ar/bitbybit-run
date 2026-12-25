@@ -2,7 +2,9 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import type { LeaderboardRow, LeaderboardSort } from "@/lib/multiplayer/store";
 import { RankingTable } from "./ranking-table";
-import { shortPubkey, cn } from "@/lib/utils";
+import { LEADERBOARD_SORTS } from "@/lib/multiplayer/store";
+import { standings } from "./standings";
+import { Stadium } from "./stadium";
 import styles from "./leaderboard-table.module.scss";
 
 type Props = {
@@ -32,86 +34,90 @@ export async function LeaderboardTable({
 }: Props) {
   const t = await getTranslations("leaderboard");
 
-  // Each numeric column is a sort toggle: clicking re-ranks the board by it and
-  // resets to page 1. The active column shows a ▼ and is highlighted.
-  const sortColumn = (
-    key: LeaderboardSort,
-    label: string,
-    collapsible = false
-  ) => ({
-    label,
-    collapsible,
+  const { leaders, remaining, rankOffset } = standings(rows, page, pageSize);
+  const columns = LEADERBOARD_SORTS.map((key) => ({
+    label: t(key),
+    shortLabel: t(`short.${key}`),
     active: sort === key,
     sortHref: {
       pathname: "/leaderboard" as const,
       query: { sort: key, page: 1 },
     },
-    sortLabel: t("sortBy", { column: label }),
-  });
-
+    sortLabel: t("sortBy", { column: t(key) }),
+  }));
   return (
-    <section className={styles.page}>
-      <h1 className={styles.title}>{t("title")}</h1>
-      <p className={styles.subtitle}>{t("subtitle")}</p>
-
-      {rows.length === 0 ? (
-        <p className={styles.empty}>{t("empty")}</p>
-      ) : (
-        <>
+    <section data-game-scene="" className={styles.page}>
+      <div className={styles.heading}>
+        <h1 className={styles.title}>{t("title")}</h1>
+        {rows.length > 0 && (
+          <nav className={styles.sorts} aria-label={t("sort")}>
+            {columns.map((col) => (
+              <Link
+                key={col.label}
+                href={col.sortHref}
+                aria-current={col.active ? "page" : undefined}
+              >
+                {col.label}
+              </Link>
+            ))}
+          </nav>
+        )}
+      </div>
+      {leaders.length > 0 && <Stadium leaders={leaders} sort={sort} />}
+      <div className={styles.content}>
+        {rows.length === 0 && <p className={styles.empty}>{t("empty")}</p>}
+        {remaining.length > 0 && (
           <RankingTable
+            animatePlayers
             rankLabel={t("rank")}
             playerLabel={t("player")}
-            rankOffset={(page - 1) * pageSize}
-            columns={[
-              sortColumn("wins", t("wins")),
-              sortColumn("best", t("best")),
-              sortColumn("races", t("races"), true),
-            ]}
-            rows={rows.map((row) => ({
-              key: row.pubkey,
-              name: row.display_name ?? shortPubkey(row.pubkey),
-              avatarUrl: row.avatar_url,
-              values: [row.wins, row.bestPoints, row.races],
+            rankOffset={rankOffset}
+            columns={columns}
+            rows={remaining.map((player) => ({
+              ...player,
+              values: LEADERBOARD_SORTS.map((key) => player.stats[key]),
             }))}
           />
-
-          {totalPages > 1 && (
-            <nav className={styles.pagination} aria-label={t("title")}>
+        )}
+        {totalPages > 1 && (
+          <nav
+            className={styles.pagination}
+            aria-label={t("pageOf", { page, total: totalPages })}
+          >
+            {page > 1 ? (
               <Link
+                rel="prev"
+                aria-label={t("prev")}
                 href={{
                   pathname: "/leaderboard",
                   query: { page: page - 1, sort },
                 }}
-                className={cn(
-                  styles.pageLink,
-                  page <= 1 && styles.pageLinkDisabled
-                )}
-                aria-disabled={page <= 1}
-                tabIndex={page <= 1 ? -1 : undefined}
               >
-                ← {t("prev")}
+                <span aria-hidden="true">‹</span>
               </Link>
-              <span className={styles.pageStatus}>
-                {t("pageOf", { page, total: totalPages })}
-              </span>
+            ) : (
+              <span aria-hidden="true">‹</span>
+            )}
+            <span aria-current="page">
+              {page} / {totalPages}
+            </span>
+            {page < totalPages ? (
               <Link
+                rel="next"
+                aria-label={t("next")}
                 href={{
                   pathname: "/leaderboard",
                   query: { page: page + 1, sort },
                 }}
-                className={cn(
-                  styles.pageLink,
-                  page >= totalPages && styles.pageLinkDisabled
-                )}
-                aria-disabled={page >= totalPages}
-                tabIndex={page >= totalPages ? -1 : undefined}
               >
-                {t("next")} →
+                <span aria-hidden="true">›</span>
               </Link>
-            </nav>
-          )}
-        </>
-      )}
+            ) : (
+              <span aria-hidden="true">›</span>
+            )}
+          </nav>
+        )}
+      </div>
     </section>
   );
 }

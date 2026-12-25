@@ -4,243 +4,257 @@
 @use "@/styles/media-mixins" as *;
 
 .page {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-24;
-  padding: $spacing-16 0 $spacing-32;
-}
-
-.title {
-  margin: 0;
-  text-align: center;
-  font-family: $font-display;
-  font-size: $font-size-2xl;
-  font-weight: $font-weight-bold;
   color: $color-text-primary;
-  text-shadow: 3px 3px 0 $title-shadow;
+  h1,
+  h2,
+  p {
+    margin: 0;
+  }
+  h1,
+  h2,
+  summary {
+    font: 700 $font-size-subtitle/$line-height-heading $font-display;
+  }
+  h1 {
+    font-size: clamp(1.85rem, 4vw, 2.25rem);
+  }
+  p {
+    color: $color-text-secondary;
+    line-height: 1.5;
+  }
+  .intro,
+  .content {
+    max-width: 920px;
+  }
+  .intro {
+    text-align: center;
+    display: grid;
+    gap: $spacing-8;
+    padding-block: $spacing-16;
+  }
+  .content {
+    display: grid;
+    gap: $spacing-24;
+    padding-bottom: $spacing-40;
+  }
+  @media (max-width:#{$ads-breakpoint - 1px}) {
+    .content {
+      padding-bottom: 112px;
+    }
+  }
 }
-
-.intro {
-  margin: 0 auto;
-  max-width: 640px;
-  text-align: center;
-  font-size: $font-size-md;
-  color: $color-text-secondary;
-  line-height: $line-height-base;
-}
-
-// Pickups row — the three food types side by side; stacks on mobile.
-.foodGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: $spacing-20;
-}
-
-// Outcome row — zap + ranking; stacks on mobile.
-.outcomeGrid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: $spacing-20;
-}
-
-// Arcade panel — surface card with the theme-aware offset edge (neon on dark).
-.card {
+.goal {
   display: flex;
-  flex-direction: column;
-  gap: $spacing-12;
-  padding: $spacing-20;
+  justify-content: center;
+  align-items: center;
+  gap: $spacing-4 $spacing-12;
+  flex-wrap: wrap;
+  h2 {
+    color: var(--ranking-accent);
+    font-size: $font-size-lg;
+  }
+  p {
+    color: $color-text-primary;
+  }
+}
+.card,
+.zap {
   background: $color-surface;
   border: 2px solid $color-border;
   border-radius: $border-radius-lg;
-  box-shadow: 4px 4px 0 0 $arcade-edge;
+  box-shadow: 3px 4px $arcade-edge;
+  padding: $spacing-20;
 }
-
-// Goal — highlighted full-width banner opening the guide: same arcade panel but
-// with a primary accent border and a centered, slightly larger pitch.
-.goal {
+.controlsHead,
+.switcher,
+.controls li,
+.keys,
+.zap,
+.actions {
   display: flex;
-  flex-direction: column;
   align-items: center;
   gap: $spacing-12;
-  padding: $spacing-24 $spacing-20;
-  text-align: center;
-  background: $color-surface;
-  border: 2px solid $color-primary;
-  border-radius: $border-radius-lg;
-  box-shadow: 6px 6px 0 0 $color-primary;
-
-  .cardText {
-    max-width: 540px;
-    font-size: $font-size-md;
+}
+.controlsHead {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.switcher {
+  padding: $spacing-4;
+  gap: $spacing-4;
+  border-radius: $border-radius-md;
+  background: $color-bg-2;
+  button {
+    flex: 1;
+    min-height: 40px;
+    border: 0;
+    background: transparent;
+    color: $color-text-primary;
+    font: 700 $font-size-base/$line-height-heading $font-display;
+    border-radius: $border-radius-sm;
+    padding: $spacing-4 $spacing-12;
+    white-space: nowrap;
+    cursor: pointer;
+    &:hover {
+      color: var(--ranking-accent);
+    }
+    &[aria-pressed="true"] {
+      background: var(--track-action);
+      color: var(--track-action-text);
+    }
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: -3px;
+    }
   }
 }
-
-.cardTitle {
-  margin: 0;
-  // Body font — the pixel display font isn't legible at heading-in-card size.
-  font-family: $font-body;
-  font-size: $font-size-lg;
-  font-weight: $font-weight-black;
-  color: $color-text-primary;
+.controls {
+  margin: $spacing-16 0 $spacing-4;
+  padding: 0;
+  list-style: none;
+  &:not([hidden]) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $spacing-16;
+  }
+  kbd {
+    display: grid;
+    place-items: center;
+    min-width: 28px;
+    height: 30px;
+    background: $color-bg-2;
+    color: $color-text-primary;
+    border: 2px solid $color-border;
+    box-shadow: 0 2px $color-text-secondary;
+    border-radius: $border-radius-xs;
+    font: 700 $font-size-body $font-body;
+  }
 }
-
-.cardText {
-  margin: 0;
-  font-size: $font-size-body;
-  color: $color-text-secondary;
-  line-height: $line-height-base;
+.keys {
+  gap: $spacing-4;
+  flex-shrink: 0;
 }
-
-// Per-food score chips.
+.foodGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $spacing-24;
+  article {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-8;
+  }
+  h2 {
+    font-size: $font-size-lg;
+  }
+  p {
+    flex: 1;
+  }
+}
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: $spacing-8;
+  gap: $spacing-4;
   margin: 0;
   padding: 0;
   list-style: none;
 }
-
 .chip {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: $spacing-4;
+  gap: $spacing-2;
+  background: $color-surface;
   padding: $spacing-4 $spacing-8;
-  border-radius: $border-radius-full;
-  background: $color-bg-2;
-  // Body font for the scores — the pixel font's digits aren't legible small.
-  font-family: $font-body;
+  border-radius: $border-radius-sm;
   font-size: $font-size-sm;
+  font-weight: $font-weight-bold;
 }
-
 .chipIcon {
-  font-size: 1.15em;
-  line-height: 1;
+  font-size: $font-size-base;
 }
-
 .chipGood {
-  color: $color-secondary;
-  font-weight: $font-weight-bold;
+  color: var(--guide-energy);
 }
-
 .chipBad {
-  color: $color-error;
-  font-weight: $font-weight-bold;
+  color: var(--ranking-accent);
 }
-
-// Booster: yellow — neutral/risky reward, distinct from good (green) and bad (red).
 .chipBoost {
-  color: $color-warning;
-  font-weight: $font-weight-bold;
+  color: var(--zap-ink);
 }
-
-// Keyboard (left) and touch (right) controls side by side; stacks on mobile.
-.controlsGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: $spacing-24;
-}
-
-.controlsCol {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-4;
-}
-
-// Sub-heading labelling each control column.
-.controlsLabel {
-  margin: 0;
-  font-family: $font-body;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-bold;
-  color: $color-text-primary;
-}
-
-// Controls list with arrow-key icons.
-.controls {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-8;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.controls li {
-  display: flex;
-  align-items: center;
-  gap: $spacing-12;
-  font-size: $font-size-body;
-  color: $color-text-secondary;
-}
-
-.keys {
-  display: inline-flex;
-  gap: $spacing-4;
-  flex-shrink: 0;
-}
-
-.key {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 28px;
-  height: 28px;
-  padding: 0 $spacing-4;
-  border: 2px solid $arcade-edge;
-  border-radius: 4px;
-  background: $color-surface;
-  box-shadow: 2px 2px 0 0 $arcade-edge;
-  color: $color-text-primary;
-  // Body font — the pixel font isn't readable at keycap size.
-  font-family: $font-body;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-bold;
-}
-
-// On-screen gamepad glyphs — round buttons, mirroring the in-game controls.
-.touchKeys {
-  display: inline-flex;
-  gap: $spacing-4;
-  flex-shrink: 0;
-}
-
-.touchKey {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  border: 2px solid $arcade-edge;
-  border-radius: $border-radius-full;
-  background: $color-surface;
-  box-shadow: 2px 2px 0 0 $arcade-edge;
-  color: $color-text-primary;
-  font-size: $font-size-sm;
-  line-height: 1;
-
-  svg {
-    display: block;
+.zap {
+  background: var(--zap-panel);
+  border-color: $color-highlight;
+  h2 {
+    color: var(--zap-ink);
+    font-size: $font-size-xl;
+  }
+  p {
+    color: $color-text-primary;
+    margin-top: $spacing-4;
+  }
+  .coin {
+    --runner-size: 82px;
+    flex: none;
+    transform: scale(1.35);
+    transform-origin: center;
   }
 }
-
+.faq {
+  h2 {
+    margin-bottom: $spacing-8;
+  }
+  details {
+    border-bottom: 1px solid $color-border;
+  }
+  summary {
+    cursor: pointer;
+    padding: $spacing-12 0;
+    font-size: $font-size-lg;
+  }
+  summary::marker,
+  summary:hover {
+    color: var(--ranking-accent);
+  }
+  p {
+    padding-bottom: $spacing-16;
+  }
+}
 .actions {
-  display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: $spacing-16;
-  justify-content: center;
-  margin-top: $spacing-8;
 }
-
 @include mobile {
+  .card,
+  .zap {
+    padding: $spacing-12;
+  }
   .foodGrid,
-  .outcomeGrid,
-  .controlsGrid {
+  .controls:not([hidden]) {
     grid-template-columns: 1fr;
   }
-
-  .actions {
-    flex-direction: column;
-    align-items: stretch;
+  .foodGrid {
+    gap: $spacing-20;
+  }
+  .controls li {
+    gap: $spacing-8;
+  }
+  .switcher {
+    width: 100%;
+    button {
+      white-space: normal;
+      min-height: 44px;
+      padding: $spacing-4;
+      font-size: $font-size-body;
+    }
+  }
+  .zap {
+    display: block;
+    .coin {
+      float: right;
+      --runner-size: 72px;
+    }
+  }
+  .actions a {
+    padding-inline: $spacing-16;
   }
 }

@@ -119,27 +119,19 @@ export const RUNNER_SPRITE = {
  * the `--game-*` tokens in styles/_theme.scss.
  */
 export const GAME_COLORS = {
-  // Daytime athletics stadium.
-  skyTop: 0x4aa3e0,
-  skyHorizon: 0xcdeaf8,
-  grassTop: 0x57a64e,
-  grassBottom: 0x3c7d39,
-  track: 0xdd7a3c, // orange tartan
-  trackEdge: 0xc9692f,
-  laneLine: 0xffffff,
   finish: 0xffffff,
   // Actors.
   runner: 0xffd166,
   runnerOutline: 0xffffff,
   runnerShadow: 0x000000,
-  energy: 0x4ade80,
-  poison: 0xc084fc,
+  energy: 0x65efa4,
+  poison: 0xdb9cff,
   goodFood: 0x37c871,
   junkFood: 0xb44ce0,
   boostFood: 0xffd23f, // yellow halo — the 🚀 booster is neutral/risky (it forces
   // speed without asking, so it can help or hurt), distinct from green/purple food
   toast: 0xfff3d6,
-  hudPanel: 0x0b1020,
+  hudPanel: 0x211836,
 };
 
 /**

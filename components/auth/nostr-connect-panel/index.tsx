@@ -6,6 +6,8 @@ import { QRCodeSVG } from "qrcode.react";
 import type { BunkerSigner } from "nostr-tools/nip46";
 import {
   NIP46_TIMEOUT_MS,
+  BunkerLoginError,
+  safeAuthUrl,
   createConnectSession,
   waitForConnection,
   connectWithBunkerURL,
@@ -37,32 +39,15 @@ interface NostrConnectPanelProps {
    * - `"bunker"` → shows a bunker:// URL input + Connect button.
    */
   mode: Mode;
-  onSigner: (signer: SignerHandle) => void | Promise<void>;
+  onSigner: (signer: SignerHandle) => Promise<boolean>;
   onError?: (error: AuthError) => void;
   /** When provided, rejects signers whose pubkey doesn't match. */
   expectedPubkey?: string;
 }
 
-type ConnectStatus = "scanning" | "connecting" | "expired";
+type ConnectStatus = "scanning" | "connecting" | "expired" | "retry";
 
 const SLOW_HINT_MS = 10_000;
-
-/**
- * Reject auth URLs that aren't http(s) before rendering them as a
- * link. A malicious bunker could otherwise return `javascript:`
- * and hijack the click.
- */
-function safeAuthUrl(url: string): string | null {
-  try {
-    const parsed = new URL(url);
-    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
-      return parsed.toString();
-    }
-  } catch {
-    // Not a valid URL; fall through.
-  }
-  return null;
-}
 
 function formatMmSs(ms: number): string {
   const total = Math.max(0, Math.ceil(ms / 1000));
@@ -92,9 +77,7 @@ export function NostrConnectPanel({
   // QR — which you can't scan with the same screen — is demoted to a
   // cross-device fallback.
   const isMobile = useIsMobile();
-  const [status, setStatus] = useState<ConnectStatus>(
-    mode === "qr" ? "scanning" : "scanning"
-  );
+  const [status, setStatus] = useState<ConnectStatus>("scanning");
   const [uri, setUri] = useState("");
   const [bunkerUrl, setBunkerUrl] = useState("");
   const [isCopied, setIsCopied] = useState(false);
@@ -137,28 +120,38 @@ export function NostrConnectPanel({
     }
   }, []);
 
-  const finalize = useCallback(async (bunker: BunkerSigner) => {
-    try {
-      const pubkey = await bunker.getPublicKey();
-      const expected = expectedPubkeyRef.current;
-      if (expected && pubkey !== expected) {
-        await bunker.close();
-        onErrorRef.current?.(reSignInError("mismatch"));
-        return;
-      }
-      // Remember the pointer so the bunker connection can be rebuilt silently
-      // after a reload (the session cookie outlives the in-memory signer).
-      persistBunkerPointer(bunker.bp);
-      await onSignerRef.current(makeNip46Signer(bunker, pubkey));
-    } catch {
+  const finalize = useCallback(
+    async (bunker: BunkerSigner, signal: AbortSignal) => {
+      let signer: SignerHandle | undefined;
+      const abort = () => void bunker.close();
+      signal.addEventListener("abort", abort, { once: true });
       try {
-        await bunker.close();
+        signal.throwIfAborted();
+        const pubkey = await bunker.getPublicKey();
+        signal.throwIfAborted();
+        if (expectedPubkeyRef.current && pubkey !== expectedPubkeyRef.current) {
+          onErrorRef.current?.(reSignInError("mismatch"));
+        } else {
+          signer = makeNip46Signer(bunker, pubkey);
+          if (await onSignerRef.current(signer)) {
+            persistBunkerPointer(bunker.bp);
+            return;
+          }
+        }
       } catch {
-        // Ignore — we're tearing down anyway.
+        if (!signal.aborted) onErrorRef.current?.(loginError("connectError"));
+      } finally {
+        signal.removeEventListener("abort", abort);
       }
-      onErrorRef.current?.(loginError("connectError"));
-    }
-  }, []);
+      if (signer) await signer.close?.();
+      else await bunker.close();
+      if (!signal.aborted) {
+        setAuthChallengeUrl(null);
+        setStatus(mode === "qr" ? "retry" : "scanning");
+      }
+    },
+    [mode]
+  );
 
   const startScan = useCallback(() => {
     setLocalError(null);
@@ -194,38 +187,18 @@ export function NostrConnectPanel({
         clearSlowHint();
         clearCountdown();
         setStatus("connecting");
-        await finalize(bunker);
+        await finalize(bunker, controller.signal);
       })
-      .catch((err) => {
+      .catch(() => {
+        if (controller.signal.aborted) return;
         clearSlowHint();
         clearCountdown();
-        // Log the underlying error so we can tell the difference
-        // between a clean 60s timeout and a relay/parse failure
-        // that surfaces seconds after mount. Without this the
-        // panel just renders "expired" with no diagnostic trail.
-        if (!controller.signal.aborted) {
-          console.error("[nip46] waitForConnection failed:", err);
-          setStatus("expired");
-        }
+        setStatus("expired");
       });
   }, [finalize, clearSlowHint, clearCountdown]);
 
-  // Mount-once effect: in QR mode, start the scan when the panel
-  // opens and abort whatever is in flight on unmount. In bunker
-  // mode there is no scan to start — the form drives the flow on
-  // submit. Mode is captured at mount via a ref so the effect deps
-  // can stay empty; without that, HMR or any prop-identity blip
-  // could re-fire the effect, abort the in-flight BunkerSigner,
-  // and invalidate the QR the user has already scanned.
-  const modeRef = useRef(mode);
-  modeRef.current = mode;
-  const startScanRef = useRef(startScan);
   useEffect(() => {
-    startScanRef.current = startScan;
-  }, [startScan]);
-  useEffect(() => {
-    if (modeRef.current !== "qr") return;
-    startScanRef.current();
+    if (mode === "qr") startScan();
     return () => {
       abortRef.current?.abort();
       if (slowHintTimerRef.current) {
@@ -235,41 +208,34 @@ export function NostrConnectPanel({
         clearInterval(countdownRef.current);
       }
     };
-  }, []);
-
-  // Cheap shape check before we tear down the QR session and burn
-  // the round-trip to the bunker. Catches the typo case AND
-  // validates the host portion is a 64-char hex pubkey or an npub1
-  // — the only two shapes the NIP-46 spec allows after `bunker://`.
-  // Anything looser would let a half-valid URL slip past us and
-  // surface the deeper "Connection failed" message a few seconds
-  // later, which read as a different error to users even though
-  // it's the same root cause.
-  const BUNKER_HOST_RE = /^(?:[0-9a-f]{64}|npub1[ac-hj-np-z02-9]{58,})/i;
-  const looksLikeBunkerUrl = (raw: string): boolean => {
-    const trimmed = raw.trim();
-    if (!trimmed.startsWith("bunker://")) return false;
-    const remainder = trimmed.slice("bunker://".length);
-    return BUNKER_HOST_RE.test(remainder);
-  };
+  }, [mode, startScan]);
 
   const handleBunkerConnect = async () => {
     const trimmed = bunkerUrl.trim();
     if (!trimmed) return;
-    if (!looksLikeBunkerUrl(trimmed)) {
-      setLocalError(t("connectInvalidBunker"));
-      return;
-    }
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
     setStatus("connecting");
+    setAuthChallengeUrl(null);
     setLocalError(null);
     try {
       const bunker = await connectWithBunkerURL(trimmed, {
+        abortSignal: controller.signal,
         onAuthUrl: (url) => setAuthChallengeUrl(safeAuthUrl(url)),
       });
-      await finalize(bunker);
-    } catch {
+      setBunkerUrl("");
+      await finalize(bunker, controller.signal);
+    } catch (error) {
+      if (controller.signal.aborted) return;
       setStatus("scanning");
-      setLocalError(t("connectError"));
+      setLocalError(
+        t(
+          error instanceof BunkerLoginError
+            ? "connectInvalidBunker"
+            : "connectError"
+        )
+      );
     }
   };
 
@@ -286,16 +252,34 @@ export function NostrConnectPanel({
   if (status === "connecting") {
     return (
       <div className={styles.connectingState}>
-        <span className={styles.spinner} aria-hidden />
+        {authChallengeUrl ? (
+          <Button
+            external
+            fullWidth
+            href={authChallengeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.approveBanner}
+          >
+            <LinkIcon size={16} />
+            <span>
+              {t("connectApproveInSigner")}
+              <br />
+              {new URL(authChallengeUrl).host}
+            </span>
+          </Button>
+        ) : (
+          <span className={styles.spinner} aria-hidden />
+        )}
         <p className={styles.waiting}>{t("connectConnecting")}</p>
       </div>
     );
   }
 
-  if (mode === "qr" && status === "expired") {
+  if (mode === "qr" && (status === "expired" || status === "retry")) {
     return (
       <div className={styles.expired}>
-        <p>{t("connectExpired")}</p>
+        {status === "expired" && <p>{t("connectExpired")}</p>}
         <Button type="button" variant="primary" size="sm" onClick={startScan}>
           {t("connectRetry")}
         </Button>
@@ -314,7 +298,7 @@ export function NostrConnectPanel({
         <div className={styles.bunkerInputRow}>
           <input
             id="bunker-input"
-            type="text"
+            type="password"
             className={styles.bunkerInput}
             placeholder={t("connectBunkerPlaceholder")}
             value={bunkerUrl}
@@ -348,8 +332,9 @@ export function NostrConnectPanel({
         value={uri}
         size={200}
         level="M"
-        bgColor="transparent"
-        fgColor="currentColor"
+        marginSize={4}
+        bgColor="#fff"
+        fgColor="#161329"
       />
     </div>
   );
@@ -374,32 +359,20 @@ export function NostrConnectPanel({
         aria-label={t("connectCopyURI")}
         onFocus={(e) => e.currentTarget.select()}
       />
-      <button
+      <Button
+        variant="ghost"
+        size="icon"
         type="button"
-        className={styles.uriCopyBtn}
         onClick={handleCopyURI}
         aria-label={isCopied ? t("connectCopiedURI") : t("connectCopyURI")}
       >
         {isCopied ? <CheckIcon size={14} /> : <CopyIcon size={14} />}
-      </button>
+      </Button>
     </div>
   );
 
   return (
     <>
-      {authChallengeUrl ? (
-        <a
-          href={authChallengeUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={styles.approveBanner}
-          onClick={() => setAuthChallengeUrl(null)}
-        >
-          <LinkIcon size={16} />
-          {t("connectApproveInSigner")}
-        </a>
-      ) : null}
-
       {isMobile ? (
         <>
           <p className={styles.intro}>{t("connectAppModalIntro")}</p>
@@ -412,14 +385,16 @@ export function NostrConnectPanel({
             is not an external http(s) link, and opening it in a blank
             tab would strand an empty tab instead of switching apps.
           */}
-          <a
-            href={uri || undefined}
+          <Button
+            external
+            fullWidth
+            href={uri}
             className={styles.openAppButton}
             aria-disabled={uri ? undefined : true}
           >
             <ExternalLinkIcon size={20} />
             {t("connectOpenInApp")}
-          </a>
+          </Button>
 
           {statusRow}
 

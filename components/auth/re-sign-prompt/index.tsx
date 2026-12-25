@@ -88,10 +88,11 @@ export function ReSignPrompt({ open, onSigner, onCancel }: ReSignPromptProps) {
       // match for nsec; the extension button does the same.
       if (expectedPubkey && next.pubkey !== expectedPubkey) {
         setError(lookupAuthError(reSignInError("mismatch")));
-        return;
+        return false;
       }
       setSigner(next);
       onSigner(next);
+      return true;
     } finally {
       setBusy(false);
     }

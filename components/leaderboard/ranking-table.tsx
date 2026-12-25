@@ -1,3 +1,4 @@
+import { PlayerAvatar } from "@/components/common/player-avatar/player-avatar";
 import type { ComponentProps } from "react";
 import { Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
@@ -5,10 +6,9 @@ import styles from "./leaderboard-table.module.scss";
 
 export interface RankingColumn {
   label: string;
-  /** Hidden on phones to keep rows tidy (e.g. the global "races" column). */
-  collapsible?: boolean;
+  shortLabel?: string;
   /** When set, the header becomes a link that re-sorts the table by this
-   *  column (used by the global leaderboard; the results screen leaves it off). */
+   *  column. */
   sortHref?: ComponentProps<typeof Link>["href"];
   /** True when the table is currently sorted by this column. */
   active?: boolean;
@@ -23,24 +23,18 @@ export interface RankingRow {
   avatarUrl?: string | null;
   /** Trailing numeric cells, aligned 1:1 with `columns`. */
   values: Array<string | number>;
-  /** Highlight this row as the viewer's own (results screen). */
+  /** Highlight this row as the viewer's own. */
   isCurrentUser?: boolean;
 }
 
-/**
- * Presentational ranking table — the shared visual behind both the global
- * leaderboard and the end-of-match results screen: a rank badge (podium colors
- * for the top three), a player chip (avatar or initial + name), and a
- * configurable set of right-aligned numeric columns. No data fetching or i18n
- * here so it works in both server and client trees; callers pass translated
- * labels + ready-made rows.
- */
+/** Paginated ranking with optional sort links and animated player avatars. */
 export function RankingTable({
   rankLabel,
   playerLabel,
   columns,
   rows,
   rankOffset = 0,
+  animatePlayers = false,
 }: {
   rankLabel: string;
   playerLabel: string;
@@ -49,6 +43,7 @@ export function RankingTable({
   /** Rank of the first row minus one — so paginated pages show global ranks
    *  (page 2 → 11, 12, …) and podium colors stay on the true top three. */
   rankOffset?: number;
+  animatePlayers?: boolean;
 }) {
   return (
     <div className={styles.tableWrap}>
@@ -64,10 +59,7 @@ export function RankingTable({
             {columns.map((col, i) => (
               <th
                 key={i}
-                className={cn(
-                  styles.colNum,
-                  col.collapsible && styles.colRaces
-                )}
+                className={cn(styles.colNum, col.active && styles.selected)}
                 scope="col"
                 aria-sort={
                   col.sortHref
@@ -86,8 +78,10 @@ export function RankingTable({
                     )}
                     aria-label={col.sortLabel}
                   >
-                    {col.label}
-                    <span aria-hidden="true">{col.active ? " ▼" : ""}</span>
+                    <span className={styles.fullLabel}>{col.label}</span>
+                    <span className={styles.shortLabel}>
+                      {col.shortLabel ?? col.label}
+                    </span>
                   </Link>
                 ) : (
                   col.label
@@ -111,6 +105,7 @@ export function RankingTable({
             return (
               <tr
                 key={row.key}
+                aria-current={row.isCurrentUser || undefined}
                 className={cn(
                   podium && styles.podiumRow,
                   row.isCurrentUser && styles.meRow
@@ -121,25 +116,14 @@ export function RankingTable({
                 </td>
                 <td className={styles.colPlayer}>
                   <span className={styles.player}>
-                    {row.avatarUrl ? (
-                      // eslint-disable-next-line @next/next/no-img-element -- arbitrary Nostr avatar URLs
-                      <img
-                        className={styles.avatar}
-                        src={row.avatarUrl}
-                        alt=""
-                        width={36}
-                        height={36}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <span
-                        className={styles.avatarFallback}
-                        aria-hidden="true"
-                      >
-                        {row.name.charAt(0).toUpperCase()}
-                      </span>
-                    )}
-                    <span className={styles.name}>{row.name}</span>
+                    <PlayerAvatar
+                      playerId={animatePlayers ? row.key : undefined}
+                      name={row.name}
+                      url={row.avatarUrl}
+                    />
+                    <bdi className={styles.name} title={row.name}>
+                      {row.name}
+                    </bdi>
                   </span>
                 </td>
                 {row.values.map((value, j) => (
@@ -147,7 +131,7 @@ export function RankingTable({
                     key={j}
                     className={cn(
                       styles.colNum,
-                      columns[j]?.collapsible && styles.colRaces
+                      columns[j]?.active && styles.selected
                     )}
                   >
                     {value}

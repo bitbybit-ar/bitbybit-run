@@ -4,31 +4,83 @@
 @use "@/styles/media-mixins" as *;
 
 .page {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-16;
-  padding: $spacing-16 0 $spacing-32;
+  padding-bottom: 32px;
+  @media (max-width: #{$ads-breakpoint - 1}) {
+    padding-bottom: 104px;
+  }
 }
-
+.heading,
+.content {
+  width: min(850px, calc(100% - 24px));
+  margin: auto;
+}
+.heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0;
+  @media (max-width: 560px) {
+    flex-direction: column;
+    padding: 12px 0;
+  }
+}
 .title {
   margin: 0;
-  text-align: center;
-  font-family: $font-display;
-  font-size: $font-size-2xl;
-  font-weight: $font-weight-bold;
+  font: 700 32px/1.1 $font-display;
   color: $color-text-primary;
-  text-shadow: 3px 3px 0 $title-shadow;
 }
-
-.subtitle {
-  margin: 0 auto $spacing-8;
-  max-width: 640px;
-  text-align: center;
-  font-size: $font-size-md;
-  color: $color-text-secondary;
-  line-height: $line-height-base;
+.sorts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: min(100%, 340px);
+  background: $color-surface;
+  border: 2px solid $color-border;
+  border-radius: 14px;
+  padding: 3px;
+  &::before {
+    content: "";
+    grid-area: 1 / 1;
+    background: var(--track-action);
+    border-radius: 9px;
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  }
+  &:has(a:nth-child(2)[aria-current])::before {
+    transform: translateX(100%);
+  }
+  &:has(a:nth-child(3)[aria-current])::before {
+    transform: translateX(200%);
+  }
+  a {
+    grid-row: 1;
+    z-index: 1;
+    &:first-child {
+      grid-column: 1;
+    }
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+    min-height: 36px;
+    color: $color-text-primary;
+    text-decoration: none;
+    font: 700 clamp(14px, 3vw, 16px) $font-display;
+    border-radius: 9px;
+    &:hover:not([aria-current]) {
+      color: var(--ranking-accent);
+    }
+    &[aria-current] {
+      color: var(--track-action-text);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+    }
+  }
 }
-
+.content {
+  margin-top: 16px;
+}
 // Empty state — same arcade panel look as the table, centered message.
 .empty {
   margin: $spacing-16 auto;
@@ -92,9 +144,12 @@
   cursor: pointer;
   border-radius: $border-radius-sm;
 
+  @media (prefers-reduced-motion: no-preference) {
+    transition: color 160ms ease;
+  }
+
   &:hover {
-    color: $color-text-primary;
-    text-decoration: underline;
+    color: var(--ranking-accent);
   }
 
   &:focus-visible {
@@ -168,85 +223,107 @@
   gap: $spacing-12;
 }
 
-.avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: $border-radius-full;
-  object-fit: cover;
-  border: 2px solid $color-border;
-  flex-shrink: 0;
-}
-
-.avatarFallback {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: $border-radius-full;
-  background: $color-bg-2;
-  border: 2px solid $color-border;
-  color: $color-text-secondary;
-  font-family: $font-display;
-  font-size: $font-size-md;
-  flex-shrink: 0;
-}
-
 .name {
   font-weight: $font-weight-semibold;
   overflow-wrap: anywhere;
 }
-
-// Prev / page-status / next, centered under the table.
 .pagination {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: $spacing-16;
-  margin-top: $spacing-8;
-}
-
-.pageLink {
-  display: inline-flex;
-  align-items: center;
-  padding: $spacing-8 $spacing-16;
-  background: $color-surface;
-  border: 2px solid $color-border;
-  border-radius: $border-radius-md;
-  box-shadow: 3px 3px 0 0 $arcade-edge;
-  color: $color-text-primary;
-  font-family: $font-display;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-bold;
-  text-decoration: none;
-  white-space: nowrap;
-
-  &:hover {
-    background: $color-bg-2;
-  }
-}
-
-.pageLinkDisabled {
-  opacity: 0.4;
-  pointer-events: none;
-}
-
-.pageStatus {
-  font-size: $font-size-sm;
+  gap: 4px;
+  margin-top: 12px;
   color: $color-text-secondary;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
+
+  a,
+  > span[aria-hidden] {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    font: 500 25px/1 $font-body;
+    color: inherit;
+    border-radius: 50%;
+    text-decoration: none;
+  }
+  > span[aria-hidden] {
+    opacity: 0.35;
+  }
+  a:hover {
+    background: $color-bg-2;
+    color: var(--ranking-accent);
+  }
+  a:focus-visible {
+    outline: 2px solid $focus-ring;
+  }
 }
 
-// On phones the races column is the least essential — hide to keep rows tidy.
-@include mobile {
-  .colRaces {
-    display: none;
+// Let a promoted player travel beyond the table's edges.
+.page .tableWrap {
+  overflow: visible;
+}
+.shortLabel {
+  display: none;
+}
+.page .table {
+  table-layout: fixed;
+  .colNum {
+    width: 16%;
+    text-align: right;
   }
-
-  .table {
+  .colPlayer {
+    width: auto;
+  }
+  .selected,
+  .sortActive {
+    color: var(--ranking-accent);
+  }
+  .player {
+    display: flex;
+  }
+  .name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  thead th,
+  tbody td {
+    padding: 9px 12px;
+  }
+  @include mobile {
+    --avatar-size: clamp(23px, 7vw, 32px);
+    font-size: clamp(12px, 3.65vw, 15px);
+    .colRank {
+      width: 36px;
+    }
+    .player {
+      gap: 5px;
+    }
     thead th,
     tbody td {
-      padding: $spacing-12 $spacing-12;
+      padding: 9px 3px;
     }
+    thead th {
+      font-size: 13px;
+    }
+    .colNum:last-child {
+      padding-right: 7px;
+    }
+  }
+  @media (max-width: 600px) {
+    .fullLabel {
+      display: none;
+    }
+    .shortLabel {
+      display: inline;
+    }
+  }
+}
+@include mobile {
+  .table thead th,
+  .table tbody td {
+    padding: 12px;
   }
 }

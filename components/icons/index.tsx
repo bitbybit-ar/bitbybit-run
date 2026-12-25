@@ -36,3 +36,4 @@ export { TrashIcon } from "./TrashIcon";
 export { TrophyIcon } from "./TrophyIcon";
 export { UserIcon } from "./UserIcon";
 export { WotIcon } from "./WotIcon";
+export { SearchIcon } from "./SearchIcon";

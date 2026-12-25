@@ -27,7 +27,7 @@ import { claimNonce } from "@/lib/nostr/nonce-store";
  * from:
  *   - the `u` tag binding the event to this exact URL
  *   - the `method` tag binding it to POST
- *   - the ±10s `created_at` window (validateNip98AuthEvent)
+ *   - the 55s `created_at` window (validateNip98AuthEvent)
  *
  * The signer method (extension / nsec / nip46) and the user's
  * locale travel in custom `["bbr_signer", ...]` and
@@ -93,18 +93,18 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     // user-actionable "sync your device's time" message instead of
     // a generic signature error.
     if (validation.reason === "clock") {
-      return NextResponse.json({ error: "auth_clock_skew" }, { status: 400 });
+      return NextResponse.json({ error: "auth_clock_skew" }, { status: 401 });
     }
     return NextResponse.json(
       { error: "auth_invalid_signature", reason: validation.reason },
-      { status: 400 }
+      { status: 401 }
     );
   }
 
   const event = validation.event;
 
   // Single-use: a valid event is honored once. Replaying the captured header
-  // within the ±10s window (to mint a second session) is rejected here. Backed
+  // within the 55s window (to mint a second session) is rejected here. Backed
   // by Postgres so the guard holds across serverless instances/cold starts.
   if (!(await claimNonce(event.id))) {
     return NextResponse.json({ error: "auth_replayed" }, { status: 400 });

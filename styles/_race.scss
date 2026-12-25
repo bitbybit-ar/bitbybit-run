@@ -1,0 +1,18 @@
+// Shared by the starting line, guide and live Phaser backdrop.
+@mixin day {
+  --building: #6f94c2;
+  --window: #9ec5de;
+  --lit: #fff3b3;
+  --grass: #64b770;
+  --track: #e78754;
+  --stripe: #fff9db;
+}
+
+@mixin night {
+  --building: #392454;
+  --window: #67407e;
+  --lit: #ffc588;
+  --grass: #9a385d;
+  --track: #d96662;
+  --stripe: #ffe3bd;
+}

@@ -55,8 +55,8 @@ lobby for opponents — can never outlive the session and strand the player.
 
 ## Replay protection (single-use auth events)
 
-A NIP-98 event is valid only within a **±10s** `created_at` window
-(`CLOCK_SKEW_SECONDS`, `lib/nostr/verify.ts`). To stop a captured
+A NIP-98 event can be up to **45 seconds old or 10 seconds ahead**
+(`lib/nostr/verify.ts`). To stop a captured
 `Authorization: Nostr …` header from being replayed within that window to mint a
 second session, the login route records each honored event id and rejects a
 repeat (`claimNonce`, `lib/nostr/nonce-store.ts`).
@@ -77,15 +77,15 @@ treated as signed-out):
 - **Extension (NIP-07)** — the key lives in the extension; we re-read the pubkey
   from `window.nostr` and rebuild the handle.
 - **NIP-46 (Amber, nsec.app…)** — the remote-signer **pointer**
-  (`{ relays, pubkey, secret }`, _not_ a private key) is persisted to
+  (`{ relays, pubkey, secret: null }`) is persisted to
   `localStorage` at login (`persistBunkerPointer`) and the bunker connection is
   rebuilt silently after a reload (`restoreNip46Signer`) using the reused client
-  key, which the remote signer recognises. Cleared on sign-out
+  key, which the remote signer recognises. Cleared together with the local client key on sign-out
   (`clearBunkerPointer`). Falls back to the reconnect prompt if the bunker is
   unreachable or the restored identity doesn't match the session. While the
   signer is live, `makeNip46Signer` keeps the relay tunnel warm with a periodic
   `ping` (public relays drop idle connections) and **reconnects-and-retries
-  once** if a signature fails — so a tunnel that went cold during a long lobby
+  once** on subscription loss — so a tunnel that went cold during a long lobby
   wait recovers without bouncing the player.
 - **nsec** — the raw key is intentionally never persisted, so an nsec user must
   re-attach after a reload.
@@ -115,3 +115,28 @@ reload auto-restore (`nip46-login.test.ts`), schemas, and the users helpers.
 ## Notes
 
 - i18n strings live under the `login` / `reSignIn` / `errors` namespaces.
+
+## Login review for 1.2.0
+
+- [NIP-07](https://github.com/nostr-protocol/nips/blob/master/07.md) extensions
+  appear when detected. Both extension and remote signers must return the
+  selected public key. Switching accounts requires a fresh login.
+- [NIP-46](https://github.com/nostr-protocol/nips/blob/master/46.md) supports
+  same-device app links, cross-device QR, bunker URLs and
+  [NIP-05](https://github.com/nostr-protocol/nips/blob/master/05.md) addresses
+  with signer relay data. A public identifier alone cannot sign in. The client
+  requires WSS relays and displays the HTTPS approval host while connecting.
+  It drops the pairing secret after use and removes legacy secrets on restore.
+- [NIP-98](https://github.com/nostr-protocol/nips/blob/master/98.md) requires the
+  exact absolute request URL and method. The POST has no body. Retry after
+  expiry to sign a fresh event. The 60-second nonce lifetime must exceed the
+  combined past and future tolerance.
+- Manual key import appears directly in the picker with a warning and explicit risk acknowledgement. New identities keep the
+  same key across authentication retries. The confirmation dialog masks the
+  secret until revealed and requires backup acknowledgement before closing.
+  An encrypted [NIP-49](https://github.com/nostr-protocol/nips/blob/master/49.md)
+  export remains a possible enhancement.
+
+Before release, check late extension injection and account switching, app and
+QR pairing with a real signer, approval and rejection, reconnect after a reload,
+and logout. Verify the canonical login URL behind the deployment proxy.

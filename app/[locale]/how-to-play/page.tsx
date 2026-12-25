@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { Container } from "@/components/ui/container";
 import { HowToPlayContent } from "@/components/how-to-play/how-to-play-content";
 import { pageMetadata } from "@/lib/seo";
 
@@ -14,7 +13,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     locale,
     path: "/how-to-play",
-    title: t("title"),
+    title: t("metaTitle"),
     description: t("metaDescription"),
   });
 }
@@ -23,9 +22,5 @@ export default async function HowToPlayPage({ params }: Props) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  return (
-    <Container>
-      <HowToPlayContent />
-    </Container>
-  );
+  return <HowToPlayContent />;
 }

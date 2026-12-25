@@ -82,3 +82,18 @@ export async function pageMetadata({
 
 /** Pages with no search value of their own (game, sign-in, offline). */
 export const NOINDEX: Metadata["robots"] = { index: false, follow: true };
+
+// Use exactly the questions and answers displayed in the page's disclosures.
+export function faqJsonLd(
+  items: { question: string; answer: string }[]
+): string {
+  return JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map(({ question, answer }) => ({
+      "@type": "Question",
+      name: question,
+      acceptedAnswer: { "@type": "Answer", text: answer },
+    })),
+  }).replace(/</g, "\\u003c");
+}

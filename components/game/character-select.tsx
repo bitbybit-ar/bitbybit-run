@@ -2,14 +2,16 @@
 
 import { useState, type CSSProperties } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button/button";
+import { PlayerAvatar } from "@/components/common/player-avatar/player-avatar";
 import { RunnerSprite } from "@/components/common/runner-sprite/runner-sprite";
+import { CheckIcon, CopyIcon } from "@/components/icons";
+import { Button } from "@/components/ui/button/button";
 import { CHARACTERS, type CharacterId } from "@/lib/game/characters";
+import { MAX_PLAYERS } from "@/lib/multiplayer/types";
 import { cn } from "@/lib/utils";
+import { PlayerCount } from "./player-count";
 import styles from "./character-select.module.scss";
 
-/** A player sitting in a lane. The lobby container builds this map from the
- *  live match snapshot (or local state when offline). */
 export interface LobbyOccupant {
   name: string;
   avatarUrl?: string | null;
@@ -17,195 +19,191 @@ export interface LobbyOccupant {
 }
 
 interface CharacterSelectProps {
-  /** Lane roster keyed by character id — each character owns a lane. */
   occupants: Partial<Record<CharacterId, LobbyOccupant>>;
-  /** Filled lanes, for the `x/4` counter. */
   playerCount: number;
+  mode: "practice" | "create" | "host" | "guest";
+  raceName?: string;
   onClaim: (id: CharacterId) => void;
-  /** Host only — publish the match (reveals the invite link + Start button). */
-  onCreate?: () => void;
-  /** Begin the race (host once created, or the local single-player fallback). */
-  onStart: () => void;
-  /** Leave the lobby, back to the races browser. Absent in the local fallback. */
+  onAction?: () => void;
   onBack?: () => void;
-  /** Whether the local player is allowed to start the race. */
   canStart?: boolean;
-  /** Host only — when false, a joiner waits for the host instead of starting. */
-  isHost?: boolean;
-  /** Host only — the match has been created (link shareable, Start available). */
-  created?: boolean;
-  /** Host only — a shareable link that drops others into this match. Shown
-   *  once the match is created. */
   inviteUrl?: string;
-  /** Transient banner (e.g. "that runner was already taken"). */
   notice?: string;
+}
+
+function InviteButton({ url }: { url: string }) {
+  const t = useTranslations("play.lobby");
+  const [result, setResult] = useState<"copy" | "copied" | "manual">("copy");
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url);
+      setResult("copied");
+    } catch {
+      setResult("manual");
+    }
+  }
+
+  return result === "manual" ? (
+    <label className={styles.manual}>
+      {t("manual")}
+      <input
+        readOnly
+        value={url}
+        autoFocus
+        onFocus={(e) => e.currentTarget.select()}
+      />
+    </label>
+  ) : (
+    <Button type="button" variant="ghost" onClick={copy}>
+      {result === "copied" ? <CheckIcon size={17} /> : <CopyIcon size={17} />}
+      <span aria-live="polite">{t(result)}</span>
+    </Button>
+  );
 }
 
 export function CharacterSelect({
   occupants,
   playerCount,
+  mode,
+  raceName,
   onClaim,
-  onCreate,
-  onStart,
+  onAction,
   onBack,
   canStart = true,
-  isHost = true,
-  created = false,
   inviteUrl,
   notice,
 }: CharacterSelectProps) {
   const t = useTranslations("play");
-  const [hoveredId, setHoveredId] = useState<CharacterId | null>(null);
-  const [copied, setCopied] = useState(false);
-
-  const copyInvite = () => {
-    if (!inviteUrl) return;
-    navigator.clipboard?.writeText(inviteUrl).then(
-      () => setCopied(true),
-      () => {}
-    );
+  const selected = CHARACTERS.find((c) => occupants[c.id]?.isCurrentUser);
+  const practice = mode === "practice";
+  const action = {
+    create: t("lobby.createRace"),
+    host: t("lobby.startRace"),
+    practice: t("browser.practice"),
+  };
+  const hint = {
+    create: t("lobby.shareHint"),
+    guest: t("lobby.waitingHost"),
+    host: t("lobby.autoStart", { max: MAX_PLAYERS }),
+    practice: t("lobby.practiceHint"),
   };
 
-  const me = Object.values(occupants).find((o) => o?.isCurrentUser) ?? null;
-  const hasClaimed = !!me;
-
   return (
-    <div className={styles.select}>
-      <div className={styles.header}>
-        <h2 className={styles.heading}>{t("choose")}</h2>
-        <span className={styles.counter}>
-          {t("lobby.players", { count: playerCount })}
-        </span>
-      </div>
-
-      {notice && (
-        <p className={styles.notice} role="status">
-          {notice}
-        </p>
-      )}
-
-      {inviteUrl && (
-        <button
-          type="button"
-          className={styles.invite}
-          onClick={copyInvite}
-          aria-label={t("lobby.invite")}
-        >
-          <span className={styles.inviteLabel}>{t("lobby.invite")}</span>
-          <span className={styles.inviteAction}>
-            {copied ? t("lobby.copied") : t("lobby.copy")}
-          </span>
-        </button>
-      )}
-
+    <section className={styles.select}>
+      <header className={styles.header}>
+        <div>
+          {!practice && (
+            <div className={styles.role}>
+              {raceName && (
+                <>
+                  <bdi>{raceName}</bdi> ·{" "}
+                </>
+              )}
+              {t(mode === "guest" ? "lobby.guest" : "lobby.host")}
+            </div>
+          )}
+          <h1>{t("choose")}</h1>
+          <p>{t(practice ? "lobby.practiceInfo" : "lobby.laneInfo")}</p>
+        </div>
+        {!practice && (
+          <PlayerCount count={playerCount} className={styles.counter} />
+        )}
+      </header>
       <ul className={styles.cards}>
         {CHARACTERS.map((c) => {
-          const occupant = occupants[c.id] ?? null;
-          const mine = occupant?.isCurrentUser ?? false;
+          const occupant = occupants[c.id];
+          const mine = !!occupant?.isCurrentUser;
           const taken = !!occupant && !mine;
-          const laneNo = c.startLane + 1;
-          const facing = hoveredId === c.id || mine ? "back" : "front";
-
+          const lane = c.startLane + 1;
+          const label = mine
+            ? t("lobby.you")
+            : (occupant?.name ?? t("lobby.waiting"));
           return (
-            <li key={c.id} className={styles.cell}>
+            <li key={c.id}>
               <button
                 type="button"
-                onClick={() => !taken && onClaim(c.id)}
-                onMouseEnter={() => setHoveredId(c.id)}
-                onMouseLeave={() =>
-                  setHoveredId((prev) => (prev === c.id ? null : prev))
-                }
+                onClick={() => {
+                  if (!mine) onClaim(c.id);
+                }}
                 disabled={taken}
                 aria-pressed={mine}
-                aria-label={
-                  occupant ? `${c.label} — ${occupant.name}` : c.label
-                }
-                className={cn(
-                  styles.card,
-                  mine && styles.mine,
-                  taken && styles.taken,
-                  !occupant && styles.free
+                aria-label={[c.label, t("lobby.lane", { lane }), label].join(
+                  ", "
                 )}
+                className={cn(styles.card, mine && styles.mine)}
                 style={{ "--lane-color": c.laneColor } as CSSProperties}
               >
-                <span className={styles.laneBadge}>{laneNo}</span>
-
-                <span className={styles.sprite}>
-                  <RunnerSprite
-                    character={c}
-                    facing={facing}
-                    idle={!occupant && hoveredId !== c.id}
-                  />
-                </span>
-
-                <span className={styles.label}>
-                  {occupant ? (
-                    <span key="player" className={styles.playerChip}>
-                      {occupant.avatarUrl ? (
-                        // eslint-disable-next-line @next/next/no-img-element -- arbitrary Nostr avatar URLs
-                        <img
-                          src={occupant.avatarUrl}
-                          alt=""
-                          className={styles.avatar}
-                          loading="lazy"
-                        />
-                      ) : (
-                        <span
-                          className={styles.avatarFallback}
-                          aria-hidden="true"
-                        >
-                          {occupant.name.charAt(0).toUpperCase()}
-                        </span>
-                      )}
-                      <span className={styles.playerName}>{occupant.name}</span>
-                      {mine && (
-                        <span className={styles.youBadge}>
-                          {t("lobby.you")}
-                        </span>
-                      )}
-                    </span>
-                  ) : (
-                    <span key="char" className={styles.charBlock}>
-                      <span className={styles.charName}>{c.label}</span>
-                      <span className={styles.waiting}>
-                        {t("lobby.waiting")}
-                      </span>
+                <span
+                  aria-hidden="true"
+                  className={styles.picture}
+                  data-number={String(lane).padStart(2, "0")}
+                >
+                  <span className={styles.bib}>{lane}</span>
+                  {mine && (
+                    <span className={styles.check}>
+                      <CheckIcon size={18} />
                     </span>
                   )}
+                  <RunnerSprite
+                    character={c}
+                    facing="front"
+                    idle={!mine}
+                    className={styles.runner}
+                  />
+                </span>
+                <span className={styles.caption}>
+                  <strong>{c.label}</strong>
+                  <span className={styles.owner}>
+                    {occupant && (
+                      <PlayerAvatar
+                        name={occupant.name}
+                        url={occupant.avatarUrl}
+                      />
+                    )}
+                    <bdi title={occupant?.name}>{label}</bdi>
+                  </span>
                 </span>
               </button>
             </li>
           );
         })}
       </ul>
-
-      <div className={styles.actions}>
-        {!hasClaimed ? (
-          <p className={styles.hint}>{t("lobby.claimHint")}</p>
-        ) : (
-          <>
-            {onBack && (
-              <Button variant="outline" size="lg" onClick={onBack}>
-                {t("lobby.back")}
-              </Button>
-            )}
-            {isHost ? (
-              !created ? (
-                <Button size="lg" onClick={onCreate}>
-                  {t("lobby.createRace")}
-                </Button>
-              ) : (
-                <Button size="lg" onClick={onStart} disabled={!canStart}>
-                  {t("lobby.startRace")} ▶
-                </Button>
-              )
-            ) : (
-              <p className={styles.hint}>{t("lobby.waitingHost")}</p>
-            )}
-          </>
-        )}
+      <div className={styles.bottom}>
+        <div role="status" className={styles.status}>
+          {selected ? (
+            <strong>
+              {selected.label}{" "}
+              <span>· {t("lobby.lane", { lane: selected.startLane + 1 })}</span>
+            </strong>
+          ) : (
+            <strong>{t("lobby.claimHint")}</strong>
+          )}
+          {notice ? (
+            <p className={styles.notice}>{notice}</p>
+          ) : (
+            selected && <p>{hint[mode]}</p>
+          )}
+        </div>
+        <div className={styles.actions}>
+          {onBack && (
+            <Button type="button" variant="ghost" onClick={onBack}>
+              {t("lobby.back")}
+            </Button>
+          )}
+          {mode === "host" && inviteUrl && <InviteButton url={inviteUrl} />}
+          {mode !== "guest" && (
+            <Button
+              type="button"
+              disabled={!selected || (mode === "host" && !canStart)}
+              onClick={onAction}
+            >
+              {action[mode]}
+            </Button>
+          )}
+        </div>
       </div>
-    </div>
+    </section>
   );
 }
 

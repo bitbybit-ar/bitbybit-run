@@ -1,73 +1,38 @@
-@use "@/styles/colors" as *;
-@use "@/styles/spacing" as *;
-@use "@/styles/typography" as *;
-@use "@/styles/media-mixins" as *;
-
-// Mobile/tablet first: a single centered column — 2 polaroids, the text, then
-// 2 more polaroids (document order: leftCast, center, rightCast). On desktop
-// (>=1024px) it becomes a 3-column grid with polaroids flanking the center.
-// Width/padding come from the wrapping <Container fill>.
-.hero {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: $spacing-24;
-
-  @media (min-width: #{$breakpoint-tablet}) {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: center;
-    gap: $spacing-32;
-  }
-}
-
-// Each side holds 2 polaroids: a row when stacked, a column when flanking.
-.cast {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: $spacing-16;
-
-  @media (min-width: #{$breakpoint-tablet}) {
-    flex-direction: column;
-    gap: $spacing-32;
-  }
-}
-
-.center {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: $spacing-20;
+[data-game-scene] .copy {
   text-align: center;
-
-  @media (min-width: #{$breakpoint-tablet}) {
-    gap: $spacing-24;
-  }
+  position: relative;
+  z-index: 1;
+  // Keep the actions clear of the buildings, including with large text.
+  padding-block: clamp(28px, 5vh, 64px) 108px;
 }
 
 .tagline {
-  margin: 0;
-  max-width: 560px;
-  font-family: $font-family-base;
-  font-size: $font-size-base;
-  color: $color-text-primary;
-  line-height: $line-height-base;
-  white-space: pre-line;
-
-  @include tabletAndUp {
-    font-size: $font-size-lg;
-  }
+  margin: clamp(18px, 3vh, 32px) auto 18px;
+  font-weight: 800;
+  font-size: clamp(1.05rem, 2vw, 1.35rem);
+  text-wrap: balance;
+  line-height: 1.4;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-16;
-  justify-content: center;
+:global([data-theme="dark"]) .copy {
+  text-shadow: 0 2px 3px #271446;
+}
+
+@media (max-width: 540px) {
+  [data-game-scene] .copy {
+    padding-block: 28px 84px;
+  }
+  .tagline {
+    margin: 16px auto;
+    max-width: 16rem;
+  }
+}
+@media (max-height: 480px) and (min-width: 541px) {
+  [data-game-scene] .copy {
+    padding-block: 12px 52px;
+  }
+  .tagline {
+    margin: 8px auto;
+    font-size: 1rem;
+  }
 }

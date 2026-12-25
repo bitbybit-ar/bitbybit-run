@@ -1,3 +1,4 @@
+import { finishRows } from "@/lib/multiplayer/finish-view";
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
 import type { ParsedEvent } from "@/lib/multiplayer/events";
@@ -54,7 +55,12 @@ describe("match-state createMatchState", () => {
 function presence(
   pubkey: string,
   lane: number,
-  over: Partial<{ matchId: string; host: string; name: string }> = {}
+  over: Partial<{
+    matchId: string;
+    host: string;
+    name: string;
+    raceName: string;
+  }> = {}
 ): ParsedEvent {
   return {
     type: "discovery",
@@ -65,6 +71,7 @@ function presence(
       pubkey,
       lane,
       name: over.name,
+      raceName: over.raceName,
       status: "waiting",
       createdAt: 1,
     },
@@ -72,6 +79,20 @@ function presence(
 }
 
 describe("match-state discovery (self-presence aggregation)", () => {
+  it("accepts the race title only from the host and ignores repeated announcements", () => {
+    let s = createMatchState({ matchId: "m1", trackId: "classic-v1", host: A });
+    s = applyEvent(s, presence(B, 1, { raceName: "Other" }));
+    expect(s.raceName).toBeUndefined();
+    s = applyEvent(s, presence(A, 0));
+    const hostEvent = presence(A, 0, { raceName: "  City sprint  " });
+    s = applyEvent(s, hostEvent);
+    expect(s.raceName).toBe("City sprint");
+    expect(applyEvent(s, hostEvent)).toBe(s);
+    expect(applyEvent(s, presence(B, 1, { raceName: "Other" })).raceName).toBe(
+      "City sprint"
+    );
+  });
+
   it("aggregates each peer's seat into the roster, sorted by lane", () => {
     let s = createMatchState({ matchId: "m1", trackId: "classic-v1" });
     s = applyEvent(s, presence(B, 1, { name: "Bea" }));
@@ -384,5 +405,41 @@ describe("match-state status adoption from presence", () => {
     // Never moves backward: a stale "waiting" presence can't un-start it.
     s = applyEvent(s, presence(B, 1));
     expect(s.status).toBe("playing");
+  });
+});
+
+describe("finish screen", () => {
+  it("uses live standings until the final snapshot, keeping the time and last progress", () => {
+    const s = applyEvent(
+      { ...base(), startAt: 1000 },
+      finishEvent(A, { finishTime: 25800 })
+    );
+    s.runners[B] = runner(B, { progress: 0.82 });
+    expect(finishRows(s)).toMatchObject([
+      { pubkey: A, state: "crossed", seconds: 24.8, percent: 100 },
+      { pubkey: B, state: "racing", percent: 82 },
+    ]);
+    const standings = resolveStandings(s);
+    expect(
+      finishRows({ ...s, status: "finished", standings })[1]
+    ).toMatchObject({ state: "dnf", percent: 82, points: standings[1].points });
+  });
+  it("shows early finish frames without inventing a finish time", () => {
+    const s = base();
+    s.runners[B] = runner(B, { progress: 1, status: "finished" });
+    expect(finishRows(s).find((r) => r.pubkey === B)).toMatchObject({
+      state: "crossed",
+      percent: 100,
+      seconds: null,
+    });
+  });
+  it("keeps abandoned runners at their last position", () => {
+    const s = base();
+    s.players[1].left = true;
+    s.runners[B] = runner(B, { progress: 0.52 });
+    expect(finishRows(s).find((r) => r.pubkey === B)).toMatchObject({
+      state: "left",
+      percent: 52,
+    });
   });
 });

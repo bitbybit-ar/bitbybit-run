@@ -1,45 +1,30 @@
 @use "@/styles/colors" as *;
-@use "@/styles/spacing" as *;
 @use "@/styles/typography" as *;
-
 .banner {
-  position: absolute;
-  top: $spacing-12;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 3;
-  max-width: calc(100% - #{$spacing-16});
-  padding: $spacing-8 $spacing-16;
-  text-align: center;
-  font-family: $font-display;
-  font-size: $font-size-md;
-  font-weight: $font-weight-bold;
-  color: $static-white;
-  background: $color-primary;
-  border-radius: $border-radius-lg;
-  box-shadow: 4px 4px 0 0 $arcade-edge;
-  // Wrap rather than clip — localized strings (longer in Spanish) must stay
-  // readable on the narrow portrait canvas.
-  text-wrap: balance;
+  --avatar-size: 28px;
+  height: var(--race-header-height, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 700 clamp(13px, 3.4vw, 16px) $font-display;
+  white-space: nowrap;
+  strong {
+    background: $static-navy;
+    color: #ffda76;
+    padding: 5px 9px;
+    min-width: 54px;
+    text-align: center;
+    border-radius: 7px;
+    font-size: 17px;
+  }
 }
-
-.urgent {
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.urgent strong {
   background: $color-warning;
-  animation: pulse 0.8s ease-in-out infinite;
-}
-
-@keyframes pulse {
-  0%,
-  100% {
-    transform: translateX(-50%) scale(1);
-  }
-  50% {
-    transform: translateX(-50%) scale(1.05);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .urgent {
-    animation: none;
-  }
+  color: $static-navy;
 }

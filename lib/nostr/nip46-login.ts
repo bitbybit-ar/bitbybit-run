@@ -64,14 +64,15 @@ const RESTORE_TIMEOUT_MS = 12_000;
 /**
  * Remember the remote signer pointer so we can rebuild the bunker connection
  * after a reload (the session cookie outlives the in-memory `BunkerSigner`).
- * The pointer is `{ relays, pubkey, secret }` — connection metadata, *not* the
- * user's private key, which never leaves the remote signer. It lives at the
- * same trust level as the already-persisted client key.
+ * Pairing secrets are single-use and must never be stored or replayed.
  */
 export function persistBunkerPointer(bp: BunkerPointer): void {
   if (typeof localStorage === "undefined") return;
   try {
-    localStorage.setItem(BUNKER_POINTER_STORAGE, JSON.stringify(bp));
+    localStorage.setItem(
+      BUNKER_POINTER_STORAGE,
+      JSON.stringify({ pubkey: bp.pubkey, relays: bp.relays, secret: null })
+    );
   } catch {
     // Storage unavailable — auto-restore just won't be possible.
   }
@@ -80,6 +81,7 @@ export function persistBunkerPointer(bp: BunkerPointer): void {
 export function clearBunkerPointer(): void {
   if (typeof localStorage === "undefined") return;
   try {
+    localStorage.removeItem(LOCAL_CLIENT_KEY_STORAGE);
     localStorage.removeItem(BUNKER_POINTER_STORAGE);
   } catch {
     // Ignore.
@@ -92,13 +94,9 @@ function loadBunkerPointer(): BunkerPointer | null {
     const raw = localStorage.getItem(BUNKER_POINTER_STORAGE);
     if (!raw) return null;
     const bp = JSON.parse(raw) as BunkerPointer;
-    if (
-      bp &&
-      typeof bp.pubkey === "string" &&
-      Array.isArray(bp.relays) &&
-      (bp.secret === null || typeof bp.secret === "string")
-    ) {
-      return bp;
+    if (validPointer(bp)) {
+      if (bp.secret !== null) persistBunkerPointer(bp);
+      return { ...bp, secret: null };
     }
   } catch {
     // Malformed — fall through.
@@ -125,7 +123,7 @@ export async function restoreNip46Signer(
     bunker = BunkerSigner.fromBunker(clientSecretKey, bp);
     const pubkey = await withTimeout(
       (async () => {
-        await bunker!.connect();
+        await bunker!.connect(clientMetadata());
         return bunker!.getPublicKey();
       })(),
       RESTORE_TIMEOUT_MS
@@ -198,6 +196,42 @@ export interface BunkerLoginOptions {
   onAuthUrl?: (url: string) => void;
 }
 
+function clientMetadata() {
+  return {
+    name: "BitByBit RUN",
+    url:
+      typeof window !== "undefined"
+        ? window.location.origin
+        : process.env.NEXT_PUBLIC_BASE_URL || getSiteUrl(),
+  };
+}
+
+export function safeAuthUrl(value: string) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password
+      ? url.href
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function validPointer(bp: BunkerPointer | null): bp is BunkerPointer {
+  return (
+    !!bp &&
+    typeof bp.pubkey === "string" &&
+    /^[a-f0-9]{64}$/.test(bp.pubkey) &&
+    Array.isArray(bp.relays) &&
+    bp.relays.length > 0 &&
+    bp.relays.every((relay) => {
+      if (typeof relay !== "string" || !URL.canParse(relay)) return false;
+      const url = new URL(relay);
+      return url.protocol === "wss:" && !url.username && !url.password;
+    })
+  );
+}
+
 interface NostrConnectSession {
   uri: string;
   clientSecretKey: Uint8Array;
@@ -216,11 +250,7 @@ export function createConnectSession(): NostrConnectSession {
     clientPubkey,
     relays: NIP46_CONNECT_RELAYS,
     secret,
-    name: "BitByBit RUN",
-    url:
-      typeof window !== "undefined"
-        ? window.location.origin
-        : process.env.NEXT_PUBLIC_BASE_URL || getSiteUrl(),
+    ...clientMetadata(),
   });
 
   return { uri, clientSecretKey };
@@ -237,61 +267,62 @@ export async function waitForConnection(
 ): Promise<BunkerSigner> {
   const { abortSignal, onAuthUrl } = options;
 
-  // BunkerSigner.fromURI's 4th arg accepts either a number
-  // (timeout ms) or an AbortSignal — not both. We want both, so we
-  // wire the abort signal through a Promise.race against our own
-  // timeout.
-  const fromUriPromise = BunkerSigner.fromURI(
+  const timeout = AbortSignal.timeout(NIP46_TIMEOUT_MS);
+  const signal = abortSignal
+    ? AbortSignal.any([abortSignal, timeout])
+    : timeout;
+  signal.throwIfAborted();
+  const signer = await BunkerSigner.fromURI(
     session.clientSecretKey,
     session.uri,
-    {
-      onauth: onAuthUrl,
-    },
-    NIP46_TIMEOUT_MS
+    { onauth: onAuthUrl },
+    signal
   );
-
-  if (!abortSignal) return fromUriPromise;
-
-  return new Promise<BunkerSigner>((resolve, reject) => {
-    const onAbort = () => reject(new Error("aborted"));
-    if (abortSignal.aborted) {
-      onAbort();
-      return;
-    }
-    abortSignal.addEventListener("abort", onAbort, { once: true });
-    fromUriPromise
-      .then((signer) => {
-        abortSignal.removeEventListener("abort", onAbort);
-        resolve(signer);
-      })
-      .catch((err) => {
-        abortSignal.removeEventListener("abort", onAbort);
-        reject(err);
-      });
-  });
+  signer.bp.secret = null;
+  if (signal.aborted) {
+    await closeQuietly(signer);
+    signal.throwIfAborted();
+  }
+  return signer;
 }
 
 /**
- * Connect via a `bunker://` URL pasted by the user.
+ * Connect via a `bunker://` URL or a NIP-05 signer identifier.
  */
 export async function connectWithBunkerURL(
   bunkerInput: string,
-  options: BunkerLoginOptions = {}
+  options: BunkerLoginOptions & { abortSignal?: AbortSignal } = {}
 ): Promise<BunkerSigner> {
-  const bp = await parseBunkerInput(bunkerInput.trim());
-  if (!bp) {
+  const input = bunkerInput.trim();
+  if (
+    !input.startsWith("bunker://") &&
+    !/^[a-z0-9._-]+@[a-z0-9.-]+$/i.test(input)
+  ) {
+    throw new BunkerLoginError("bunker_invalid_url");
+  }
+  const bp = await parseBunkerInput(input);
+  if (!validPointer(bp)) {
     throw new BunkerLoginError("bunker_invalid_url");
   }
 
+  const signal = options.abortSignal;
+  signal?.throwIfAborted();
   const clientSecretKey = getLocalClientSecret();
   const signer = BunkerSigner.fromBunker(clientSecretKey, bp, {
     onauth: options.onAuthUrl,
   });
 
-  // Prime the connection and cache the user pubkey. Calling
-  // connect + getPublicKey here means any auth-url prompt fires
-  // now, not mid-finalize.
-  await signer.connect();
-  await signer.getPublicKey();
-  return signer;
+  const abort = () => void closeQuietly(signer);
+  signal?.addEventListener("abort", abort, { once: true });
+  try {
+    await signer.connect(clientMetadata());
+    signer.bp.secret = null;
+    signal?.throwIfAborted();
+    return signer;
+  } catch (error) {
+    await closeQuietly(signer);
+    throw error;
+  } finally {
+    signal?.removeEventListener("abort", abort);
+  }
 }

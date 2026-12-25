@@ -66,6 +66,14 @@ describe("createRaceNet", () => {
     expect(views[0].progress).toBeCloseTo(0.3, 5);
     expect(views[0].name).toBe("Bea");
 
+    // The finish can arrive without a final position sample.
+    await clientB.finish({ points: 510 });
+    expect(netA.frame(1100)[0]).toMatchObject({
+      progress: 1,
+      status: "finished",
+    });
+    expect(clientA.getSnapshot().runners[b.pubkey].progress).toBe(0.3);
+
     netA.dispose();
     clientA.leave();
     clientB.leave();

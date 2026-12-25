@@ -1,91 +1,76 @@
 @use "@/styles/colors" as *;
 @use "@/styles/spacing" as *;
-@use "@/styles/typography" as *;
-@use "@/styles/media-mixins" as *;
 
 .footer {
   border-top: 1px solid $color-border;
-  padding: $spacing-16 0;
+  background: $color-surface;
 }
-
 .inner {
   max-width: $container-max-width;
-  margin: 0 auto;
-  padding: 0 $container-padding;
+  padding: 10px $container-padding;
+  margin: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: $spacing-16;
-
-  @include mobile {
-    padding: 0 $container-padding-mobile;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: $spacing-16;
-  }
-}
-
-.identity {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: $spacing-8;
-
-  @include mobile {
-    align-items: center;
-  }
-}
-
-.credit {
-  margin: 0;
+  gap: 12px;
+  font-size: 0.9rem;
   color: $color-text-secondary;
-  font-size: $font-size-xs;
-
-  .link {
-    display: inline;
-    font-size: inherit;
-    text-decoration: underline;
-  }
 }
-
-.brand {
+.credit {
   display: flex;
   align-items: center;
-  gap: $spacing-8;
-  font-size: $font-size-md;
+  white-space: pre;
+  &::before {
+    content: "";
+    width: 24px;
+    height: 16px;
+    margin-right: 10px;
+    background: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%)
+      0 0/8px 8px;
+    transform: skew(-10deg);
+  }
 }
-
+.link {
+  display: inline-flex;
+  color: $color-text-primary;
+  font-weight: 700;
+  gap: 7px;
+  align-items: center;
+  min-height: 40px;
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
 .links {
   display: flex;
   align-items: center;
-  column-gap: $spacing-20;
-  row-gap: $spacing-12;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-
-  @include mobile {
-    justify-content: center;
-  }
+  gap: 24px;
 }
-
-.link {
-  display: inline-flex;
-  align-items: center;
-  gap: $spacing-8;
-  color: $color-text-secondary;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-medium;
-  text-decoration: none;
-  transition: color 0.2s ease;
-  line-height: 1;
-
-  svg {
-    display: block;
+.bit {
+  width: 7px;
+  height: 7px;
+  background: $color-primary;
+}
+.link:nth-child(2) .bit {
+  background: $color-secondary;
+}
+.link:nth-child(3) .bit {
+  background: $color-highlight;
+}
+@media (max-width: 700px) {
+  .inner {
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 10px;
+    font-size: 0.85rem;
   }
-
-  &:hover {
-    color: $color-text-primary;
+  .links {
+    gap: clamp(10px, 4vw, 22px);
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .link {
+    gap: 5px;
   }
 }

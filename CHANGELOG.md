@@ -10,6 +10,72 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-24
+
+### Added
+
+- Search open races by name or host, refresh the list from Nostr and see
+  the host's profile picture and chosen runner alongside available seats.
+
+### Documentation
+
+- Plan the Avenida course and Sierra race indicators, including how to
+  separate the simulation from Phaser rendering.
+
+### Fixed
+
+- Keep the whole race visible on phone rotation and move the mobile ad
+  below the game during play. Show confirmed finishers at the line even
+  when the last position update is missing.
+
+- Nostr login accepts signer-enabled NIP-05 addresses, shows pending approval
+  links and clears the local client key on logout. Login signatures must match
+  the exact request and account, with more time for mobile approval.
+
+- Sign-in always requests a fresh response. The PWA refreshes its fallback
+  and practice pages on each build and lets players retry the original page
+  when the server is unreachable.
+
+### Changed
+
+- Keep the same finish scene, Nostr avatars and runner progress bars as live
+  standings become final. Show the first finisher above the track.
+
+- Celebrate the winning runner in Postal, with Nostr avatars in the standings
+  and an inline Lightning tip form for the other players.
+
+- Show runner cards with Nostr avatars, available lanes and the race title in the lobby. Use a two-column layout on phones.
+
+- Sierra brings race progress, points, time and boost duration into view
+  alongside the energy and poison meters. Overlapping multiplayer markers
+  spread across the rail. Touch controls leave all four lanes clear.
+
+- Match the roadside signs to How to Play. Pink and mint panels move
+  overhead on smaller screens and keep the indicators and pickups clear.
+
+- Race through Avenida with a day or night skyline, four contrasting lanes
+  and distance-based curb markings. Switching themes keeps the race running.
+
+- Separate race rules from Phaser drawing and input. Add replay tests for
+  movement, pickups, reconnects and finish reporting before the visual update.
+
+- How to play now opens with a four-lane city track, keyboard and touch
+  controls, winner zaps and localized FAQs about ranking, zaps and Nostr.
+
+- The global leaderboard features a first-page stadium podium with Nostr
+  avatars and keeps all three sortable stats visible on mobile in the table.
+
+- Sign-in uses a pixel-art locker room in both themes. Private key import stays
+  visible with its warning. Newly generated keys require backup confirmation.
+
+- How to play now sits beside the leaderboard in the navigation bar.
+  The compact footer keeps the BitByBit projects and GitHub together.
+- The home page now puts the four runners on a full-width starting line.
+  The landscape follows the light and dark themes and continues behind the
+  original parody ads.
+- The home page offers a direct solo demo and a separate Nostr multiplayer
+  entry in English and Spanish. Signed-in players see the race browser first.
+
 ## [1.1.0] — 2026-12-21
 
 ### Added
@@ -202,5 +268,6 @@ ships in 1.0.0.
   below the overhead crowd signs and wraps long lines onto a second line, so both
   stay fully readable (desktop is unchanged).
 
+[1.2.0]: https://github.com/bitbybit-ar/bitbybit-run/releases/tag/v1.2.0
 [1.1.0]: https://github.com/bitbybit-ar/bitbybit-run/releases/tag/v1.1.0
 [1.0.0]: https://github.com/bitbybit-ar/bitbybit-run/releases/tag/v1.0.0

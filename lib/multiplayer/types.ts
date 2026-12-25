@@ -54,6 +54,8 @@ export interface FinalStanding {
  * `match-state.ts`, consumed by the UI and the persistence layer.
  */
 export interface MatchSnapshot {
+  /** Optional label supplied by the host. */
+  raceName?: string;
   matchId: string;
   trackId: string;
   /** Host pubkey, or "" until a discovery event names one. */

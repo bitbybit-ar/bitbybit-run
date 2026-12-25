@@ -11,7 +11,7 @@ import styles from "./signer-method-buttons.module.scss";
 
 interface SignerMethodButtonsProps {
   /** Fires when any of the methods produces a ready signer. */
-  onSigner: (signer: SignerHandle) => void | Promise<void>;
+  onSigner: (signer: SignerHandle) => Promise<boolean>;
   /** Fires with a structured error from any of the child flows. */
   onError: (error: AuthError) => void;
   /**
@@ -33,12 +33,6 @@ interface SignerMethodButtonsProps {
    * to hide methods weaker than the user's original signer.
    */
   allowedMethods?: SignerType[];
-  /**
-   * Play the stagger fade-in when mounted. Useful on first page
-   * load (sign-in page). Should stay off inside modals that re-
-   * mount the picker on back navigation.
-   */
-  animate?: boolean;
 }
 
 const ALL_METHODS: SignerType[] = ["extension", "nip46", "nsec"];
@@ -52,34 +46,26 @@ export function SignerMethodButtons({
   onSelectNsec,
   disabled,
   allowedMethods = ALL_METHODS,
-  animate = false,
 }: SignerMethodButtonsProps) {
   const t = useTranslations("login");
   const isMobile = useIsMobile();
-
-  const wrapperClassName = animate
-    ? `${styles.methods} ${styles.animate}`
-    : styles.methods;
 
   const allowed = new Set(allowedMethods);
   const showExtension = allowed.has("extension");
   const showNip46 = allowed.has("nip46");
   const showNsec = allowed.has("nsec");
 
-  // Mobile browsers have no NIP-07 extension to call. Hide the
-  // extension button there — but only when another method is on
-  // offer, so a re-attach flow restricted to `extension` alone never
-  // renders an empty picker.
-  const hideExtensionOnMobile = isMobile && (showNip46 || showNsec);
+  // A restricted re-attach flow still needs to explain a missing extension.
+  const hideUnavailable = isMobile && (showNip46 || showNsec);
 
   return (
-    <div className={wrapperClassName}>
+    <div className={styles.methods}>
       {showExtension ? (
         <ExtensionSignerButton
           onSigner={onSigner}
           onError={onError}
           expectedPubkey={expectedPubkey}
-          hideIfUnavailable={hideExtensionOnMobile}
+          hideIfUnavailable={hideUnavailable}
         />
       ) : null}
 

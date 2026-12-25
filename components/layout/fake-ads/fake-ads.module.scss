@@ -7,7 +7,6 @@
 // clear the centered 1024px container without overlapping it. Below this they're
 // hidden entirely (tablet/mobile have no usable margins). 1280px leaves ~128px
 // per side; the column width is clamped to whatever the margin can spare.
-$ads-breakpoint: 1280px;
 
 .column {
   display: none;
@@ -71,7 +70,7 @@ $ads-breakpoint: 1280px;
   // banner is display:none but still in the DOM, so :has must be gated), and
   // only while a banner is present (it vanishes once the pool is dismissed).
   @media (max-width: #{$ads-breakpoint - 1px}) {
-    :global(body):has(&) {
+    :global(body):has(&):not(:has([data-race-track])) {
       padding-bottom: calc(#{$spacing-80} + env(safe-area-inset-bottom));
       // Tell other bottom-pinned UI (the PWA install bar) how much space the
       // banner occupies so it can stack above instead of overlapping.
@@ -423,4 +422,46 @@ $ads-breakpoint: 1280px;
   .sticker {
     animation: none;
   }
+}
+
+// Keep the original parodies on top of the full-bleed game landscape.
+:global(#page-frame:has([data-game-scene])) {
+  .column {
+    position: absolute;
+    top: 14px;
+    bottom: 14px;
+    gap: 14px;
+  }
+  .banner {
+    position: absolute;
+    bottom: 10px;
+  }
+  .banner .close {
+    width: 32px;
+    height: 32px;
+  }
+  .banner .title {
+    white-space: normal;
+  }
+  @media (max-width: 540px) {
+    .banner {
+      padding: 8px;
+      gap: 6px;
+    }
+    .bannerLink {
+      gap: 6px;
+    }
+  }
+}
+@media (max-width: #{$ads-breakpoint - 1px}) {
+  :global(body:has([data-game-scene])):has(.banner) {
+    padding-bottom: 0;
+  }
+}
+
+// Keep the race and its touch targets unobstructed, including after rotation.
+:global(body):has([data-race-track]) .banner {
+  position: relative;
+  inset: auto;
+  margin: $spacing-8;
 }

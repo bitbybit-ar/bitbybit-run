@@ -90,3 +90,24 @@
   font-weight: $font-weight-normal;
   opacity: 0.85;
 }
+
+@mixin signer-input {
+  min-width: 0;
+  flex: 1;
+  padding: $spacing-8 $spacing-12;
+  min-height: $spacing-40;
+  border: $spacing-2 solid $color-border;
+  border-radius: $border-radius-sm;
+  background: $color-bg;
+  color: $color-text-primary;
+  font: $font-size-base monospace;
+  text-overflow: ellipsis;
+  &::placeholder {
+    font: $font-size-sm $font-body;
+    color: $color-text-secondary;
+  }
+  &:focus-visible {
+    outline: $spacing-2 solid $focus-ring;
+    outline-offset: $spacing-2;
+  }
+}

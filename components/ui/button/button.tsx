@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "@/i18n/routing";
+import { getPathname, Link } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 import styles from "./button.module.scss";
 
@@ -14,7 +14,7 @@ type ButtonBaseProps = {
     | "outline"
     | "ghost"
     | "link";
-  size?: "xs" | "sm" | "default" | "lg";
+  size?: "icon" | "xs" | "sm" | "default" | "lg";
   fullWidth?: boolean;
   className?: string;
   children?: React.ReactNode;
@@ -31,6 +31,11 @@ type ButtonAsLink = ButtonBaseProps &
     keyof ButtonBaseProps | "href"
   > & {
     href: React.ComponentProps<typeof Link>["href"];
+    prefetch?: boolean;
+    /** Use a native anchor for external approvals and app deep links. */
+    external?: boolean;
+    /** Navigate to a precached document without requesting a Next.js RSC payload. */
+    documentLocale?: string;
   };
 
 export type ButtonProps = ButtonAsButton | ButtonAsLink;
@@ -56,9 +61,32 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     );
 
     if (props.href !== undefined) {
-      const { href, ...anchorProps } = props;
+      const { href, documentLocale, external, prefetch, ...anchorProps } =
+        props;
+      if (external && typeof href === "string")
+        return (
+          <a href={href} className={classes} {...anchorProps}>
+            {children}
+          </a>
+        );
+      if (documentLocale && typeof href === "string") {
+        return (
+          <a
+            href={getPathname({ locale: documentLocale, href })}
+            className={classes}
+            {...anchorProps}
+          >
+            {children}
+          </a>
+        );
+      }
       return (
-        <Link href={href} className={classes} {...anchorProps}>
+        <Link
+          prefetch={prefetch}
+          href={href}
+          className={classes}
+          {...anchorProps}
+        >
           {children}
         </Link>
       );

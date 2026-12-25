@@ -23,11 +23,10 @@ export function RunnerSprite({
   className?: string;
 }) {
   const sheet = facing === "back" ? character.sheet : character.southSheet;
-  const sheetWidth = character.frameWidth * character.frames;
   const style = {
     "--rs-sheet": `url("${sheet}")`,
-    "--rs-frame": `${character.frameWidth}px`,
-    "--rs-sheet-width": `${sheetWidth}px`,
+    "--rs-frame": `var(--runner-size, ${character.frameWidth}px)`,
+    "--rs-sheet-width": `calc(var(--rs-frame) * ${character.frames})`,
   } as CSSProperties;
 
   return (

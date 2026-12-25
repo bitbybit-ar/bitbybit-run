@@ -16,7 +16,7 @@ import {
 import styles from "./nsec-signer-form.module.scss";
 
 interface NsecSignerFormProps {
-  onSigner: (signer: SignerHandle) => void | Promise<void>;
+  onSigner: (signer: SignerHandle) => Promise<boolean>;
   onError?: (error: AuthError) => void;
   /** When provided, the derived pubkey must match this value. */
   expectedPubkey?: string;
@@ -104,14 +104,15 @@ export function NsecSignerForm({
           autoComplete="off"
           spellCheck={false}
         />
-        <button
+        <Button
+          variant="ghost"
+          size="icon"
           type="button"
-          className={styles.toggle}
           onClick={() => setIsNsecVisible((v) => !v)}
           aria-label={isNsecVisible ? t("hideKey") : t("showKey")}
         >
           {isNsecVisible ? <EyeOffIcon size={16} /> : <EyeIcon size={16} />}
-        </button>
+        </Button>
       </div>
 
       {requireAcceptRisk ? (

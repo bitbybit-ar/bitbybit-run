@@ -1,5 +1,10 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { languageAlternates, localizedUrl, PUBLIC_PATHS } from "@/lib/seo";
+import {
+  faqJsonLd,
+  languageAlternates,
+  localizedUrl,
+  PUBLIC_PATHS,
+} from "@/lib/seo";
 
 const originalEnv = { ...process.env };
 
@@ -41,5 +46,29 @@ describe("seo/PUBLIC_PATHS", () => {
     ]) {
       expect(PUBLIC_PATHS).not.toContain(path);
     }
+  });
+});
+
+describe("seo/faqJsonLd", () => {
+  it("pairs each visible question with the full localized answer", () => {
+    const items = [
+      { question: "¿Cómo entro?", answer: "Jugá con Nostr." },
+      { question: "What are zaps?", answer: "Tips in sats." },
+    ];
+    expect(JSON.parse(faqJsonLd(items))).toEqual({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: items.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    });
+  });
+  it("escapes script endings without changing the answer", () => {
+    const answer = "</script>";
+    const json = faqJsonLd([{ question: "Example", answer }]);
+    expect(json).not.toContain("<");
+    expect(JSON.parse(json).mainEntity[0].acceptedAnswer.text).toBe(answer);
   });
 });

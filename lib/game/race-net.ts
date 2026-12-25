@@ -59,7 +59,16 @@ export function createRaceNet(client: MatchClientLike): RaceNet {
     frame(nowMono) {
       if (!snapshot) return [];
       remotes.ingest(snapshot.runners, client.pubkey, nowMono);
-      return remotes.frame(nowMono, snapshot.players);
+      const views = remotes.frame(nowMono, snapshot.players);
+      // Position broadcasts are throttled. A confirmed finish takes
+      // precedence even if the last movement sample never arrived.
+      for (const view of views) {
+        if (snapshot.finishes[view.pubkey]) {
+          view.progress = 1;
+          view.status = "finished";
+        }
+      }
+      return views;
     },
 
     dispose() {

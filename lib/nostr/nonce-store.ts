@@ -7,7 +7,7 @@ import { authNonces } from "@/lib/db/schema";
 /**
  * Single-use guard for NIP-98 auth events (anti-replay).
  *
- * The login route accepts a signed event whose `created_at` is within a ±10s
+ * The login route accepts a signed event whose `created_at` is within a 55s
  * window. Without this, a captured `Authorization: Nostr …` header could be
  * replayed within that window to mint a second session for the same pubkey.
  * We record each event id we've honored and reject a repeat.
@@ -20,7 +20,7 @@ import { authNonces } from "@/lib/db/schema";
  */
 
 // Keep ids a bit longer than the validation window so a replay can't outlast
-// the memory of it (the event itself is rejected as too-old past ~10s anyway).
+// the memory of it (the event itself is rejected as too-old past 45s anyway).
 const TTL_MS = 60_000;
 
 /**

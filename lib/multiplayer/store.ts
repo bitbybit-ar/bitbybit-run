@@ -167,7 +167,7 @@ export async function getLeaderboard(
     .from(results)
     .leftJoin(users, eq(users.pubkey, results.pubkey))
     .groupBy(results.pubkey, users.display_name, users.avatar_url)
-    .orderBy(...orderBy)
+    .orderBy(...orderBy, results.pubkey)
     .limit(limit)
     .offset(offset);
 

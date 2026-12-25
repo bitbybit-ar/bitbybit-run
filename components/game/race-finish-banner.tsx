@@ -1,39 +1,61 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { PlayerAvatar } from "@/components/common/player-avatar/player-avatar";
+import { usePlayerAvatars } from "@/lib/hooks/use-player-avatars";
 import { useCountdown } from "@/lib/hooks/use-countdown";
 import { shortPubkey, cn } from "@/lib/utils";
 import type { MatchSnapshot } from "@/lib/multiplayer/types";
 import styles from "./race-finish-banner.module.scss";
 
-/**
- * Overlaid on a runner who is still racing once a rival has crossed the line:
- * the match force-ends `FINISH_GRACE_MS` after the first finish, so this warns
- * them — with a live countdown — that they have limited time to reach the line,
- * instead of being yanked to the results screen out of nowhere (which is how
- * the "race ended unexpectedly" complaint happened). Renders nothing until the
- * first finisher arms the shared `finishGraceUntil` deadline.
- */
 export function RaceFinishBanner({ snapshot }: { snapshot: MatchSnapshot }) {
-  const t = useTranslations("play.race");
-  const seconds = useCountdown(snapshot.finishGraceUntil);
-
+  const t = useTranslations("play");
   const first = Object.values(snapshot.finishes).sort(
     (a, b) => a.finishTime - b.finishTime
   )[0];
-  if (seconds == null || !first) return null;
-
-  const seat = snapshot.players.find((p) => p.pubkey === first.pubkey);
-  const name = seat?.name?.trim() || shortPubkey(first.pubkey);
-  const urgent = seconds <= 5;
-
+  const pictures = usePlayerAvatars(first ? [first.pubkey] : []);
+  const name =
+    first &&
+    (snapshot.players.find((p) => p.pubkey === first.pubkey)?.name?.trim() ||
+      shortPubkey(first.pubkey));
+  if (!first || snapshot.finishGraceUntil === null)
+    return (
+      <div className={styles.banner}>
+        <span className={styles.name}>{snapshot.raceName || t("phase")}</span>
+      </div>
+    );
   return (
-    <div className={cn(styles.banner, urgent && styles.urgent)} role="status">
-      {urgent
-        ? t("lastCall", { seconds })
-        : t("firstFinisher", { name, seconds })}
-    </div>
+    <FinishClock
+      key={snapshot.finishGraceUntil}
+      name={name}
+      picture={pictures[first.pubkey]}
+      until={snapshot.finishGraceUntil}
+    />
   );
 }
 
-export default RaceFinishBanner;
+function FinishClock({
+  name,
+  picture,
+  until,
+}: {
+  name: string;
+  picture?: string;
+  until: number;
+}) {
+  const t = useTranslations("play");
+  const seconds = useCountdown(until);
+  const urgent = seconds !== null && seconds <= 5;
+  return (
+    <div className={cn(styles.banner, urgent && styles.urgent)}>
+      <PlayerAvatar name={name} url={picture} />
+      <span className={styles.name} title={name}>
+        <bdi>{name}</bdi>
+      </span>
+      <span role="status">
+        {t(urgent ? "race.lastCall" : "race.firstFinisher")}
+      </span>
+      <strong role="timer">{seconds} s</strong>
+    </div>
+  );
+}

@@ -14,13 +14,9 @@
 }
 
 .gradient {
-  background: linear-gradient(
-    90deg,
-    $color-primary 0%,
-    $color-secondary 50%,
-    $color-highlight 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: $color-primary;
+}
+
+:global([data-theme="light"]) .gradient {
+  color: #b71d54;
 }

@@ -1,0 +1,31 @@
+@use "@/styles/colors" as *;
+.count,
+.slots {
+  display: inline-flex;
+  align-items: center;
+}
+.count {
+  gap: 9px;
+}
+.slots {
+  gap: 4px;
+  i {
+    width: 10px;
+    height: 18px;
+    transform: skew(-10deg);
+    background: $color-border;
+    border-radius: 2px;
+  }
+  i[data-taken="true"] {
+    background: var(--ranking-accent);
+  }
+}
+@media (max-width: 680px) {
+  .slots {
+    gap: 3px;
+    i {
+      width: 7px;
+      height: 11px;
+    }
+  }
+}

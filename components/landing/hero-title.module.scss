@@ -1,81 +1,37 @@
-@use "@/styles/colors" as *;
-@use "@/styles/typography" as *;
-@use "@/styles/media-mixins" as *;
-
 .title {
-  margin: 0;
+  font-size: clamp(2rem, 10vw, 5.25rem);
   line-height: 1;
-  font-family: $font-display;
-  font-weight: $font-weight-extrabold;
-  letter-spacing: $letter-spacing-tight;
-  // Smaller floor so it shrinks on phones; caps large on desktop.
-  font-size: clamp(2rem, 8.5vw, 5rem);
-  text-shadow: 3px 3px 0 $pixel-shadow;
+  letter-spacing: -0.055em;
+  transform: rotate(-3deg);
+  text-shadow:
+    0 0.05em white,
+    0 0.09em #54639650;
 
-  @include mobile {
-    text-shadow: 2px 2px 0 $pixel-shadow;
+  span {
+    background: linear-gradient(110deg, #fc477d 20%, #28c895 56%, #ffbd17);
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 0.02em #231838;
+    text-shadow: none;
+    filter: drop-shadow(0 0.05em #241a39);
   }
 }
 
-// Allow "BitByBit RUN" to wrap onto two lines on narrow screens.
-.inner {
-  display: inline-block;
-  transform-origin: center bottom;
-  white-space: normal;
+:global([data-theme="dark"]) .title {
+  text-shadow: 0 0.06em #0e0b1f;
+  span {
+    background-image: linear-gradient(
+      110deg,
+      #ff80a8 17%,
+      #85edc1 55%,
+      #ffdc68
+    );
+    -webkit-text-stroke: 0;
+  }
 }
 
-// "BitByBit" — the Bitcoin "₿" stands in for each capital B but shares the same
-// color (and inherited text-shadow) as the rest of the word, so it reads as one
-// wordmark: dark indigo on light, near-white on dark.
-.primary {
-  color: $color-text-primary;
-}
-
-// On light, "BitByBit" is near-black (--color-text-primary), so the inherited
-// dark pixel offset would smear black-on-black. Drop it for this word only —
-// the gradient "RUN" keeps its offset (it's a contrasting fill). On dark the
-// word is near-white, so the inherited dark offset reads fine and stays.
-:global([data-theme="light"]) .primary {
-  text-shadow: none;
-}
-
-.gradient {
-  background: linear-gradient(
-    90deg,
-    $color-primary 0%,
-    $color-secondary 50%,
-    $color-highlight 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-// On dark, "RUN" reads solid white like the rest of the wordmark, but its
-// drop-shadow keeps the brand gradient. text-shadow can't hold a gradient, so a
-// duplicate "RUN" with the gradient fill sits offset behind the white text.
-:global([data-theme="dark"]) .gradient {
-  position: relative;
-  background: none;
-  color: $color-text-primary;
-  -webkit-text-fill-color: $color-text-primary;
-  text-shadow: none;
-}
-
-:global([data-theme="dark"]) .gradient::after {
-  content: "RUN";
-  position: absolute;
-  left: 3px;
-  top: 3px;
-  z-index: -1;
-  background: linear-gradient(
-    90deg,
-    $color-primary 0%,
-    $color-secondary 50%,
-    $color-highlight 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+@media (max-height: 480px) and (min-width: 541px) {
+  .title {
+    font-size: clamp(2rem, 10vh, 3rem);
+  }
 }

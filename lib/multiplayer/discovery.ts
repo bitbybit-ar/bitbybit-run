@@ -9,6 +9,7 @@
  * renders `selectOpenMatches`.
  */
 import type { MatchDiscovery, MatchLobbyStatus } from "@/lib/schemas/match";
+import { shortPubkey } from "@/lib/utils";
 import { MAX_PLAYERS } from "./types";
 
 /** A joinable match surfaced in the lobby browser. */
@@ -16,6 +17,7 @@ export interface OpenMatch {
   matchId: string;
   host: string;
   hostName?: string;
+  hostLane?: number;
   /** Optional label the host gave the race (helps players find a match). */
   raceName?: string;
   trackId: string;
@@ -25,6 +27,7 @@ export interface OpenMatch {
 }
 
 interface Seat {
+  lane: number;
   name?: string;
   host: string;
   trackId: string;
@@ -54,6 +57,7 @@ export function addPresence(
       ...seats,
       [p.pubkey]: {
         name: p.name,
+        lane: p.lane,
         host: p.host,
         trackId: p.trackId,
         status: p.status,
@@ -95,6 +99,7 @@ export function selectOpenMatches(
       matchId,
       host,
       hostName: hostSeat?.name,
+      hostLane: hostSeat?.lane,
       raceName: hostSeat?.raceName,
       trackId: hostSeat?.trackId ?? entries[0].trackId,
       players: entries.length,
@@ -103,4 +108,19 @@ export function selectOpenMatches(
   }
 
   return matches.sort((a, b) => b.updatedAt - a.updatedAt);
+}
+
+function normalize(value: string) {
+  return value.trim().normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+
+/** Filter locally so the query never travels to the relays. */
+export function searchMatches(matches: OpenMatch[], query: string) {
+  const term = normalize(query);
+  if (!term) return matches;
+  return matches.filter(({ raceName, hostName, host }) =>
+    [raceName, hostName, host, shortPubkey(host)].some(
+      (value) => value && normalize(value).includes(term)
+    )
+  );
 }

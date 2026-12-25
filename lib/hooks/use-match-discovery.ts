@@ -19,17 +19,29 @@ export interface UseMatchDiscovery {
   matches: OpenMatch[];
   /** True until the first relay event (or a short grace) lands. */
   loading: boolean;
+  refresh: () => void;
 }
 
-export function useMatchDiscovery(): UseMatchDiscovery {
+export function useMatchDiscovery(online = true): UseMatchDiscovery {
   const [state, setState] = useState<DiscoveryState>({});
   const [loading, setLoading] = useState(true);
 
+  const [request, setRequest] = useState(0);
+  const [now, setNow] = useState(Date.now);
+  function refresh() {
+    setLoading(true);
+    setRequest((n) => n + 1);
+  }
+
   useEffect(() => {
+    if (!online) return;
+    // Expire abandoned races even during a quiet period on the relays.
+    const clock = setInterval(() => setNow(Date.now()), 15000);
     const transport = new NostrTransport();
     const sub = transport.subscribe(lobbyFilter(), (event) => {
       const parsed = parseEvent(event);
       if (parsed?.type !== "discovery") return;
+      setNow(Date.now());
       setState((prev) => addPresence(prev, parsed.data));
       setLoading(false);
     });
@@ -37,14 +49,13 @@ export function useMatchDiscovery(): UseMatchDiscovery {
     const grace = setTimeout(() => setLoading(false), 2500);
 
     return () => {
+      clearInterval(clock);
       clearTimeout(grace);
       sub.close();
       transport.close();
     };
-  }, []);
+  }, [online, request]);
 
-  // Recomputed on every state change; `Date.now()` drives the staleness filter.
-  const matches = useMemo(() => selectOpenMatches(state, Date.now()), [state]);
-
-  return { matches, loading };
+  const matches = useMemo(() => selectOpenMatches(state, now), [state, now]);
+  return { matches, loading, refresh };
 }

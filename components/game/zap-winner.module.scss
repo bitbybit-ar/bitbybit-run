@@ -1,165 +1,114 @@
 @use "@/styles/colors" as *;
-@use "@/styles/spacing" as *;
 @use "@/styles/typography" as *;
-
-.sent {
-  margin: 0;
-  font-family: $font-display;
-  font-size: $font-size-md;
-  font-weight: $font-weight-bold;
-  color: $color-secondary;
-}
-
-.dialog {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-16;
-}
-
-.presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-8;
-}
-
-.preset {
-  flex: 1 1 0;
-  min-width: 64px;
-  padding: $spacing-8 $spacing-12;
-  background: $color-surface;
-  border: 2px solid $color-border;
-  border-radius: $border-radius-md;
-  color: $color-text-primary;
-  font-family: $font-display;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-bold;
-  cursor: pointer;
-
-  &:hover {
-    border-color: $color-primary;
-  }
-
-  &[aria-pressed="true"] {
-    border-color: $color-primary;
-    background: alpha($color-primary, 12%);
-  }
-}
-
+.postal,
+.dialog,
+.fields,
 .field {
   display: flex;
   flex-direction: column;
-  gap: $spacing-4;
+  min-width: 0;
+  gap: 14px;
+  overflow-wrap: anywhere;
 }
-
-.fieldLabel {
-  font-size: $font-size-sm;
-  color: $color-text-secondary;
-}
-
-.input {
-  padding: $spacing-12;
-  background: $color-bg;
-  border: 2px solid $color-border;
-  border-radius: $border-radius-md;
-  color: $color-text-primary;
-  font-family: $font-body;
-  font-size: $font-size-body;
-
-  &:focus {
-    outline: none;
-    border-color: $color-primary;
+.postal {
+  border: 2px solid $arcade-edge;
+  border-radius: 16px;
+  padding: 0 clamp(12px, 2.4cqw, 22px) 22px;
+  background: $color-surface;
+  box-shadow: 3px 4px $arcade-edge;
+  &::before {
+    content: "";
+    height: 11px;
+    background: $color-highlight;
+    border-radius: 0 0 6px 6px;
   }
 }
-
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  --avatar-size: 40px;
+  h2 {
+    margin: 0;
+    font: 700 25px/1.15 $font-display;
+  }
+}
+.fields {
+  border: none;
+  padding: 0;
+  margin: 0;
+}
+.fields legend {
+  padding: 0;
+  margin-bottom: 7px;
+}
+.fieldLabel {
+  font: 700 14px $font-body;
+  color: $color-text-secondary;
+}
+.field {
+  gap: 5px;
+}
+.presets,
+.suggestions {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  button {
+    padding-inline: 2px;
+    min-height: 44px;
+  }
+}
+.suggestions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  button {
+    font: 700 13px $font-body;
+    min-height: 44px;
+  }
+}
+.input,
+.invoiceInput {
+  min-width: 0;
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 2px solid $color-border;
+  background: $color-bg;
+  color: $color-text-primary;
+  font: 600 16px $font-body;
+  &:focus {
+    outline: 2px solid var(--ranking-accent);
+  }
+}
+.sent {
+  font: 700 20px $font-display;
+  color: var(--ranking-accent);
+}
+.note,
 .error {
   margin: 0;
-  font-size: $font-size-sm;
   color: $color-text-secondary;
+  line-height: 1.4;
 }
-
-.note {
-  margin: 0;
-  text-align: center;
-  font-size: $font-size-sm;
-  color: $color-text-secondary;
+.error {
+  color: var(--ranking-accent);
 }
-
-// No-wallet fallback: show the BOLT11 invoice as a QR + copyable string so the
-// viewer can pay from any Lightning wallet. Mirrors the Nostr-connect panel.
 .qrWrapper {
   display: flex;
   justify-content: center;
-  padding: $spacing-16;
-  background: $color-surface;
-  border: 1px solid $color-border;
-  border-radius: $border-radius-md;
-  color: $color-text-primary;
+  svg {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
 }
-
 .invoiceField {
   display: flex;
-  align-items: stretch;
-  gap: $spacing-8;
-  min-width: 0;
+  align-items: center;
+  gap: 8px;
 }
-
 .invoiceInput {
-  flex: 1;
-  min-width: 0;
-  padding: $spacing-8 $spacing-12;
-  background: $color-surface;
-  border: 1px solid $color-border;
-  border-radius: $border-radius-md;
-  font-family: monospace;
-  font-size: $font-size-xs;
-  color: $color-text-primary;
-  outline: none;
-  box-sizing: border-box;
+  font: 16px monospace;
   text-overflow: ellipsis;
-
-  &:focus {
-    border-color: $color-primary;
-  }
-}
-
-.copyBtn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  width: 36px;
-  background: $color-surface;
-  border: 1px solid $color-border;
-  border-radius: $border-radius-md;
-  color: $color-text-secondary;
-  cursor: pointer;
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease;
-
-  &:hover {
-    color: $color-primary;
-    border-color: $color-primary;
-  }
-}
-
-.openWallet {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: $spacing-8;
-  padding: $spacing-12;
-  background: $color-surface;
-  border: 2px solid $color-border;
-  border-radius: $border-radius-md;
-  color: $color-text-primary;
-  font-family: $font-display;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-bold;
-  text-decoration: none;
-  cursor: pointer;
-
-  &:hover {
-    border-color: $color-primary;
-  }
 }

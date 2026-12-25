@@ -1,293 +1,299 @@
 @use "@/styles/colors" as *;
 @use "@/styles/spacing" as *;
 @use "@/styles/typography" as *;
-@use "@/styles/media-mixins" as *;
 
 .select {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $spacing-24;
-  padding: $spacing-24 0;
+  width: min(100%, 880px);
+  min-width: 0;
+  padding: 24px 0 32px;
+  p {
+    margin-top: 5px;
+    line-height: 1.4;
+    color: $color-text-secondary;
+  }
 }
-
+.header,
+.bottom,
+.actions,
+.owner,
+.caption {
+  display: flex;
+  align-items: center;
+}
+.header,
+.bottom {
+  gap: 16px;
+  justify-content: space-between;
+}
 .header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $spacing-8;
+  h1 {
+    font-size: clamp(30px, 4.2vw, 44px);
+    text-shadow: 3px 3px $title-shadow;
+  }
+  > div {
+    min-width: 0;
+  }
 }
-
-.heading {
-  margin: 0;
-  font-family: $font-family-display;
-  font-size: $font-size-xl;
-  font-weight: $font-weight-extrabold;
-  color: $color-text-primary;
+.role {
+  margin-bottom: 5px;
+  font: 700 15px $font-display;
+  color: var(--ranking-accent);
+  overflow-wrap: anywhere;
 }
-
 .counter {
-  font-family: $font-family-display;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-bold;
-  color: $color-text-secondary;
-  padding: $spacing-2 $spacing-12;
-  border: 2px solid $color-border;
-  border-radius: $border-radius-full;
+  flex: none;
+  font: 700 16px $font-display;
+  padding: 8px 12px;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-sm;
+  background: $color-surface;
 }
-
 .cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: $spacing-16;
-  margin: 0;
-  padding: 0;
   list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 20px);
+  margin: 26px 0 28px;
 }
-
-.cell {
-  display: flex;
-}
-
 .card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $spacing-8;
-  width: 170px;
-  padding: $spacing-16 $spacing-12 $spacing-12;
-  background: $color-surface;
-  // The lane accent shows as a top stripe; per-card color comes from --lane-color.
-  border: 2px solid $color-border;
-  border-top: 4px solid var(--lane-color, #{$color-border});
-  border-radius: $border-radius-lg;
-  cursor: pointer;
-  transition:
-    transform 0.15s ease,
-    border-color 0.15s ease,
-    box-shadow 0.15s ease,
-    opacity 0.15s ease;
-
-  &:hover:not(:disabled) {
-    transform: translateY(-3px);
-    border-color: var(--lane-color, #{$color-primary});
-    box-shadow: 0 10px 24px alpha(var(--lane-color, #{$color-primary}), 28%);
-  }
-
-  @include mobile {
-    width: 140px;
-  }
-}
-
-// Current player's claimed lane — solid accent glow.
-.mine {
-  border-color: var(--lane-color, #{$color-primary});
-  box-shadow: 0 8px 24px alpha(var(--lane-color, #{$color-primary}), 38%);
-}
-
-// Lane held by another player — not selectable.
-.taken {
-  cursor: not-allowed;
-  opacity: 0.85;
-}
-
-// Open lane, no one in it yet — dimmed, waiting.
-.free {
-  .sprite {
-    opacity: 0.5;
-    filter: grayscale(0.35);
-    transition:
-      opacity 0.15s ease,
-      filter 0.15s ease;
-  }
-
-  &:hover .sprite {
-    opacity: 0.95;
-    filter: none;
-  }
-}
-
-// Lane number, top-left, tinted with the lane accent. Uses the body font (not
-// the pixel display font) so the single digit stays legible at this size.
-.laneBadge {
-  position: absolute;
-  top: $spacing-8;
-  left: $spacing-8;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  font-family: $font-family-base;
-  font-size: $font-size-md;
-  font-weight: $font-weight-extrabold;
-  line-height: 1;
-  color: $static-white;
-  background: var(--lane-color, #{$color-primary});
-  border-radius: $border-radius-full;
-}
-
-// Fixed-height stage so the (scaled, bottom-anchored) sprite sits neatly inside
-// the card regardless of each character's frame size.
-.sprite {
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  height: 150px;
-}
-
-.label {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 100%;
-  min-height: 44px;
-}
-
-// — Unclaimed: character name + waiting hint —
-.charBlock {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $spacing-2;
-}
-
-.charName {
-  font-family: $font-family-display;
-  font-weight: $font-weight-bold;
-  font-size: $font-size-md;
-  color: $color-text-primary;
-}
-
-.waiting {
-  font-size: $font-size-xs;
-  color: $color-text-secondary;
-}
-
-// — Claimed: animated player chip (name swaps in for the character name) —
-.playerChip {
-  display: flex;
-  align-items: center;
-  gap: $spacing-8;
-  max-width: 100%;
-  min-width: 0;
-  animation: name-pop 0.32s cubic-bezier(0.22, 1.2, 0.36, 1) both;
-}
-
-.avatar,
-.avatarFallback {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
-  border-radius: $border-radius-full;
-  border: 2px solid var(--lane-color, #{$color-border});
-  object-fit: cover;
-}
-
-.avatarFallback {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: $font-family-display;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-bold;
-  color: $static-white;
-  background: var(--lane-color, #{$color-primary});
-}
-
-.playerName {
-  min-width: 0;
+  display: block;
+  position: relative;
+  border: 2px solid var(--track-alt-edge);
+  border-radius: $border-radius-lg;
+  box-shadow: 0 4px var(--track-alt-shadow);
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-family: $font-family-display;
-  font-weight: $font-weight-bold;
-  font-size: $font-size-sm;
-  color: $color-text-primary;
-}
-
-.youBadge {
-  flex-shrink: 0;
-  font-family: $font-family-display;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-extrabold;
-  color: $static-white;
-  background: var(--lane-color, #{$color-primary});
-  padding: $spacing-2 $spacing-8;
-  border-radius: $border-radius-full;
-  text-transform: uppercase;
-}
-
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: $spacing-12;
-  min-height: 48px;
-}
-
-.hint {
-  margin: 0;
-  font-size: $font-size-sm;
-  color: $color-text-secondary;
-}
-
-.notice {
-  margin: 0;
-  padding: $spacing-8 $spacing-16;
-  font-family: $font-family-base;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-bold;
-  color: $color-warning;
-  background: alpha($color-warning, 12%);
-  border: 2px solid $color-warning;
-  border-radius: $border-radius-full;
-}
-
-.invite {
-  display: inline-flex;
-  align-items: center;
-  gap: $spacing-12;
-  padding: $spacing-8 $spacing-16;
   background: $color-surface;
-  border: 2px solid $color-border;
-  border-radius: $spacing-8;
+  color: $color-text-primary;
   cursor: pointer;
-  font-family: $font-family-base;
-
-  &:hover {
-    border-color: $color-primary;
+  font-family: $font-body;
+  &:focus-visible {
+    outline: 3px solid $focus-ring;
+    outline-offset: 5px;
+  }
+  &:disabled {
+    cursor: default;
+    .picture {
+      background-color: $color-bg-2;
+    }
+    .runner {
+      filter: saturate(0.45);
+    }
   }
 }
-
-.inviteLabel {
-  font-size: $font-size-sm;
+.picture {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  height: clamp(157px, 22vw, 204px);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 12px, #fff2 12px 17px),
+    var(--lane-color);
+  border-bottom: 2px solid var(--track-alt-edge);
+  &::before {
+    content: attr(data-number);
+    position: absolute;
+    top: 4%;
+    font: 700 clamp(110px, 16vw, 165px)/1 $font-display;
+    color: #fff6;
+    letter-spacing: -0.08em;
+    padding-right: 0.08em;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 18%;
+    width: 40%;
+    height: 5%;
+    border-radius: 50%;
+    background: #2c193638;
+  }
+  .runner {
+    --runner-size: clamp(178px, 26vw, 246px);
+    position: absolute;
+    transform: translateY(1%);
+    z-index: 1;
+  }
+}
+.bib,
+.check {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  background: var(--guide-post);
+  color: $static-white;
+  border-radius: 7px;
+  font: 700 18px $font-display;
+}
+.bib {
+  left: 10px;
+}
+.check {
+  right: 10px;
+  background: var(--track-action);
+  color: var(--guide-post);
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.caption {
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 8px;
+  strong {
+    font: 700 22px/1.1 $font-display;
+  }
+}
+.owner {
+  --avatar-size: 24px;
+  font-size: 14px;
+  font-weight: 700;
+  min-height: var(--avatar-size);
+  max-width: 100%;
+  gap: 6px;
   color: $color-text-secondary;
-}
-
-.inviteAction {
-  font-family: $font-family-display;
-  font-size: $font-size-sm;
-  font-weight: $font-weight-extrabold;
-  color: $color-primary;
-  text-transform: uppercase;
-}
-
-@keyframes name-pop {
-  from {
-    opacity: 0;
-    transform: translateY(8px) scale(0.85);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
+  bdi {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .playerChip {
-    animation: none;
+.mine {
+  border-color: var(--ranking-accent);
+  box-shadow:
+    0 4px var(--ranking-accent),
+    0 0 0 3px var(--track-action);
+  .owner {
+    color: var(--ranking-accent);
+  }
+}
+.bottom {
+  border-top: 1px solid $color-border;
+  padding-top: 18px;
+}
+.status {
+  strong {
+    font: 700 19px $font-display;
+  }
+  strong span,
+  .notice {
+    color: var(--ranking-accent);
+  }
+  p {
+    font-size: 14px;
+  }
+}
+.actions {
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  button {
+    padding-inline: 16px;
+    min-height: 44px;
+  }
+}
+.manual {
+  font-size: 14px;
+  min-width: 0;
+  input {
+    display: block;
+    width: 100%;
+    padding: 6px;
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .mine {
+    transform: translateY(-5px);
+  }
+  @media (hover: hover) {
+    .card:hover:not(:disabled):not(.mine) {
+      transform: translateY(-3px);
+    }
+  }
+}
+@media (max-width: 830px) {
+  .bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+@media (max-width: 660px) {
+  .select {
+    padding: 14px 0 24px;
+  }
+  .header {
+    align-items: start;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .header p {
+    font-size: 14px;
+  }
+  .counter {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
+    margin: 19px 0 21px;
+  }
+  .picture {
+    height: clamp(104px, 30vw, 150px);
+    &::before {
+      font-size: clamp(88px, 24vw, 128px);
+    }
+    .runner {
+      --runner-size: clamp(132px, 38vw, 186px);
+    }
+  }
+  .bib,
+  .check {
+    width: 24px;
+    height: 24px;
+    top: 6px;
+    font-size: 15px;
+  }
+  .bib {
+    left: 6px;
+  }
+  .check {
+    right: 6px;
+  }
+  .caption {
+    padding: 8px 6px;
+    gap: 4px;
+    strong {
+      font-size: 18px;
+    }
+  }
+  .owner {
+    --avatar-size: 21px;
+    font-size: 13px;
+  }
+  .bottom {
+    padding-top: 12px;
+    gap: 12px;
+  }
+  .status strong {
+    font-size: 17px;
+  }
+  .actions {
+    gap: 12px 9px;
+    button {
+      font-size: 15px;
+      padding-inline: 10px;
+    }
   }
 }

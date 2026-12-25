@@ -23,7 +23,7 @@ export type Character = {
    *  Each character owns a lane: Sprinter 1, Barbie 2, T-Rex 3, Bitcoin 4. */
   startLane: number;
   /** Accent color for this character's lane in the selection lobby (decorative,
-   *  theme-independent). Drives the lane badge + claimed-card highlight. */
+   *  theme-independent). Used on the illustrated character cards. */
   laneColor: string;
 };
 
@@ -37,7 +37,7 @@ export const CHARACTERS: Character[] = [
     frameHeight: 116,
     frames: 8,
     startLane: 0, // lane 1
-    laneColor: "#f5a524", // amber
+    laneColor: "#ffbd68", // amber
   },
   {
     id: "female",
@@ -48,7 +48,7 @@ export const CHARACTERS: Character[] = [
     frameHeight: 124,
     frames: 8,
     startLane: 1, // lane 2
-    laneColor: "#ff5fa2", // pink
+    laneColor: "#f792bd", // pink
   },
   {
     id: "trex",
@@ -59,7 +59,7 @@ export const CHARACTERS: Character[] = [
     frameHeight: 120,
     frames: 8,
     startLane: 2, // lane 3
-    laneColor: "#3fb950", // green
+    laneColor: "#79e1b5", // mint
   },
   {
     id: "coin",
@@ -70,7 +70,7 @@ export const CHARACTERS: Character[] = [
     frameHeight: 112,
     frames: 8,
     startLane: 3, // lane 4
-    laneColor: "#f7931a", // bitcoin orange
+    laneColor: "#ffdc6a", // bitcoin orange
   },
 ];
 

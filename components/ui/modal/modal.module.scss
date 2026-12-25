@@ -15,7 +15,8 @@
   padding: $spacing-16;
   padding-top: max($spacing-16, env(safe-area-inset-top));
   padding-bottom: max($spacing-16, env(safe-area-inset-bottom));
-  background: alpha($static-black, 50%);
+  background: alpha($static-navy, 68%);
+  backdrop-filter: blur(3px);
   animation: fadeIn 0.15s ease;
   // 100dvh tracks the dynamic viewport (browser chrome expand/
   // collapse on mobile) so the backdrop covers the visible area.
@@ -58,106 +59,47 @@
   overflow-y: auto;
   animation: slideIn 0.25s ease;
   background: $color-surface;
-  // Arcade panel — hard border + hard offset block, matching the buttons and
-  // cards. The edge contrasts the bg in both themes (neon-sticker on dark).
-  border: 3px solid $arcade-edge;
-  border-radius: $border-radius-xs;
-  box-shadow: 6px 6px 0 0 $arcade-edge;
-
+  border: $spacing-2 solid $arcade-edge;
+  border-radius: $border-radius-lg;
+  box-shadow: 0 $spacing-8 $pixel-shadow;
+  overscroll-behavior: contain;
   @include mobile {
-    max-width: 100%;
-    max-height: 90vh;
     max-height: 90dvh;
-    padding: $spacing-24 $spacing-20;
+    padding: $spacing-16;
   }
 }
 
 .sm {
-  max-width: 420px;
+  max-width: 440px;
 }
 .md {
   max-width: 520px;
 }
 .lg {
   max-width: 640px;
-
-  @include mobile {
-    padding: $spacing-24 $spacing-20;
-  }
 }
-
 .titleRow {
   display: flex;
   align-items: center;
-  gap: $spacing-8;
-  margin-bottom: $spacing-24;
-  padding-right: $spacing-32;
-  min-width: 0;
+  gap: $spacing-12;
+  padding-bottom: $spacing-16;
+  margin-bottom: $spacing-16;
+  border-bottom: 1px solid $color-border;
+  > :last-child {
+    margin-inline-start: auto;
+  }
 }
-
 .title {
-  font-family: $font-family-display;
-  font-size: $font-size-lg;
-  font-weight: $font-weight-bold;
-  color: $color-text-primary;
-  margin: 0;
+  font-size: $font-size-xl;
+  overflow-wrap: anywhere;
   min-width: 0;
-  word-break: break-word;
-}
-
-.backButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  padding: $spacing-4;
-  background: none;
-  border: none;
-  color: $color-text-secondary;
-  cursor: pointer;
-  border-radius: $border-radius-sm;
-  @include transition;
-
-  &:hover {
-    color: $color-primary;
-    background: alpha($color-text-primary, 6%);
-  }
-
-  &:focus-visible {
-    outline: 2px solid $focus-ring;
-    outline-offset: 2px;
+  @include mobile {
+    font-size: $font-size-lg;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .overlay,
   .modal {
     animation: none;
-  }
-}
-
-.closeButton {
-  position: absolute;
-  top: $spacing-20;
-  right: $spacing-20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: $spacing-4;
-  border: none;
-  background: transparent;
-  color: $color-text-secondary;
-  cursor: pointer;
-  border-radius: $border-radius-sm;
-  @include transition;
-
-  &:hover {
-    color: $color-text-primary;
-    background: alpha($color-text-primary, 8%);
-  }
-
-  &:focus-visible {
-    outline: 2px solid $focus-ring;
-    outline-offset: 2px;
   }
 }

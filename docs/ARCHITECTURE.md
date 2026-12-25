@@ -73,7 +73,9 @@ app/api/        Stateless route handlers (auth, matches, lud16)
 app/sw.ts, app/serwist/, app/manifest.ts   PWA service worker + manifest + icons
 components/game/        GameCanvas (mounts Phaser client-side) + match UI
 components/auth/, components/layout/, components/leaderboard/   React UI
-lib/game/       Game logic: config.ts, track.ts, foods.ts, scenes/race-scene.ts
+lib/game/               Race rules (simulation.ts), config, foods and seeded tracks
+lib/game/scenes/        Phaser lifecycle, input, effects and network sync
+lib/game/render/        Layout, projection, track, signs, actors and HUD
 lib/multiplayer/  Nostr transport, match state machine, discovery, persistence
 lib/nostr/      Signers (NIP-07/46/nsec), NIP-98 verify, profile, nonce store
 lib/lightning/  Zap (WebLN + LNURL-pay)
@@ -285,7 +287,7 @@ native Vercel integration.
 - Identity = the user's **npub/pubkey**. Fetch their profile (kind 0) for name &
   avatar, and their `lud16` Lightning address for zaps.
 - No passwords, no email, no session DB needed for auth.
-- Login is a signed **NIP-98** event (kind 27235), valid in a ±10s window and
+- Login is a signed **NIP-98** event (kind 27235), accepted up to 45s old or 10s ahead and
   honored **once** — a durable `auth_nonces` record rejects a replayed header
   even across serverless instances (see [`AUTH.md`](AUTH.md)).
 

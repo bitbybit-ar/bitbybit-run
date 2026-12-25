@@ -1,3 +1,4 @@
+import { requiresNetwork } from "../lib/pwa";
 import { defaultCache } from "@serwist/turbopack/worker";
 import {
   type PrecacheEntry,
@@ -29,7 +30,8 @@ const serwist = new Serwist({
     // — never serve a stale session or match response. The Nostr relays use
     // wss:// and never surface as fetch events, so they're untouched either way.
     {
-      matcher: ({ url }) => url.pathname.startsWith("/api/"),
+      matcher: ({ url, sameOrigin }) =>
+        sameOrigin && requiresNetwork(url.pathname),
       handler: new NetworkOnly(),
     },
     ...defaultCache,

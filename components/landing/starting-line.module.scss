@@ -1,0 +1,369 @@
+@use "@/styles/race";
+@use "@/styles/spacing" as *;
+@use "@/styles/typography" as *;
+
+.scene {
+  @include race.day;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sky {
+  background: linear-gradient(#76ccff, #c3eeff 68%, #fff5cd);
+  position: relative;
+  display: grid;
+  align-items: center;
+  flex: 1;
+}
+.sun {
+  position: absolute;
+  right: clamp(5%, calc(50% - 25rem), 40%);
+  bottom: 24%;
+  width: clamp(86px, 13vw, 165px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#fffabe, #ffda46);
+  box-shadow:
+    0 0 0 10px #fffbc045,
+    0 0 0 20px #fffbc025;
+}
+.clouds {
+  position: absolute;
+  inset: 0;
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    width: clamp(80px, 15vw, 200px);
+    aspect-ratio: 3;
+    background: linear-gradient(white 85%, #e4f7ff 85%);
+    clip-path: polygon(
+      0 100%,
+      0 75%,
+      8% 75%,
+      8% 52%,
+      21% 52%,
+      21% 26%,
+      32% 26%,
+      32% 0,
+      60% 0,
+      60% 25%,
+      71% 25%,
+      71% 54%,
+      90% 54%,
+      90% 75%,
+      100% 75%,
+      100% 100%
+    );
+  }
+  &::before {
+    left: 12%;
+    top: 15%;
+  }
+  &::after {
+    right: 12%;
+    bottom: 28%;
+    scale: 0.76;
+  }
+}
+.city {
+  clip-path: inset(1px 0 0);
+  position: absolute;
+  width: 100%;
+  height: 95px;
+  bottom: 0;
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+.ground {
+  --track-height: clamp(130px, 20vh, 225px);
+  background: var(--grass);
+  @media (max-width:#{$ads-breakpoint - 1px}) {
+    padding-bottom: 90px;
+  }
+  position: relative;
+  border-top: 4px solid var(--stripe);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: calc(var(--track-height) * 0.82) 0 auto;
+    height: 4px;
+    background: var(--stripe);
+  }
+}
+.track {
+  position: relative;
+  max-width: $container-max-width;
+  margin: auto;
+  height: var(--track-height);
+  svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    display: block;
+  }
+}
+.runners {
+  position: absolute;
+  inset: auto 8% 23%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: end;
+}
+.lane {
+  position: relative;
+  display: grid;
+  place-items: center;
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: -3%;
+    width: 45%;
+    height: 6%;
+    border-radius: 50%;
+    background: #2f193888;
+  }
+}
+.lane .runner {
+  // Normalize the four sheets without changing their native frame sizes elsewhere.
+  --runner-size: clamp(66px, 20vw, 186px);
+  transform: translateY(23%);
+  animation-duration: 0.82s;
+}
+@for $i from 2 through 4 {
+  .lane:nth-child(#{$i}) .runner {
+    animation-delay: -0.18s * ($i - 1);
+  }
+}
+:global([data-theme="dark"]) .scene {
+  @include race.night;
+  .sky {
+    background: linear-gradient(#241d52, #5643a1 48%, #ed7199 90%, #ffbe73);
+  }
+  .clouds {
+    background:
+      radial-gradient(1.5px 1.5px at 13px 22px, #ffecc9 90%, transparent) 0 0 /
+        181px 121px,
+      radial-gradient(1px 1px at 95px 75px, #fff 90%, transparent) 0 0 / 127px
+        93px,
+      radial-gradient(1px 1px at 64px 47px, #fff 90%, transparent) 0 0 / 89px
+        150px;
+    mask-image: linear-gradient(black 55%, transparent);
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+  .sun {
+    bottom: -6%;
+    background: linear-gradient(#ffeb93, #ffab63);
+    box-shadow: none;
+  }
+}
+@media (max-width: 800px) {
+  .city {
+    transform: scaleY(0.72);
+  }
+  .runners {
+    inset-inline: 3%;
+  }
+  .clouds::before {
+    left: -4%;
+    top: 20%;
+  }
+  .clouds::after {
+    right: -4%;
+  }
+  .sun {
+    right: -3%;
+    bottom: 8%;
+  }
+  :global([data-theme="dark"]) .sun {
+    bottom: -2%;
+  }
+}
+
+@media (max-width: 540px) {
+  .ground {
+    --track-height: clamp(110px, 29vw, 140px);
+  }
+  .lane .runner {
+    --runner-size: 23vw;
+  }
+  .city {
+    transform: scaleY(0.56);
+  }
+}
+@media (max-height:480px) and (min-width:541px) and (max-width:#{$ads-breakpoint - 1px}) {
+  .ground {
+    --track-height: 94px;
+  }
+  .lane .runner {
+    --runner-size: 110px;
+  }
+  .city {
+    transform: scaleY(0.48);
+  }
+}
+@media (min-width: $ads-breakpoint) {
+  .scene {
+    min-height: 520px;
+  }
+}
+
+// The guide looks down the track. Keep the scenery full bleed but place
+// the signs and the runners inside the same lane grid, clear of the ads.
+.scene.guide {
+  min-height: 0;
+  flex: none;
+  .sky {
+    flex: none;
+    height: clamp(84px, 10vw, 116px);
+  }
+  .sun {
+    width: clamp(62px, 9vw, 98px);
+    bottom: 4%;
+    right: 18%;
+  }
+  .city {
+    transform: scaleY(0.64);
+  }
+  .ground {
+    --track-height: clamp(110px, 15vw, 154px);
+    padding: 0;
+  }
+  .ground::after {
+    display: none;
+  }
+  .track {
+    max-width: 900px;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 90% 5.8% auto;
+      height: $spacing-4;
+      background: var(--stripe);
+    }
+  }
+  .runners {
+    inset: auto 7% 11%;
+  }
+  .lane {
+    min-width: 0;
+    grid-template-columns: 100%;
+  }
+  .lane .runner {
+    --runner-size: min(29vw, var(--track-height));
+  }
+  @media (max-width: 540px) {
+    .city {
+      transform: scaleY(0.46);
+    }
+    .sun {
+      right: 11%;
+    }
+  }
+}
+.finish {
+  position: absolute;
+  width: 21%;
+  bottom: 99%;
+  left: 39.5%;
+  height: clamp(34px, 5vw, 56px);
+  border-inline: clamp(4px, 1vw, 8px) solid var(--guide-post);
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0 -4px auto;
+    height: clamp(12px, 2vw, 20px);
+    background: repeating-conic-gradient(
+        var(--guide-post) 0 25%,
+        var(--stripe) 25% 50%
+      )
+      0 0 / clamp(12px, 2vw, 20px) 100%;
+    outline: 2px solid var(--guide-post);
+  }
+}
+.signs {
+  display: flex;
+  justify-content: space-between;
+  position: absolute;
+  inset: auto 3% 88%;
+  span {
+    --board: var(--track-action);
+    position: relative;
+    display: grid;
+    place-content: center;
+    width: min(27%, 160px);
+    padding: $spacing-4 $spacing-8;
+    min-height: clamp(42px, 7vw, 62px);
+    border: 3px solid var(--guide-post);
+    border-radius: $border-radius-sm;
+    box-shadow:
+      inset 0 0 0 2px var(--stripe),
+      0 4px var(--guide-post);
+    font: 700 clamp(12px, 2.5vw, 20px)/1 $font-display;
+    color: var(--guide-post);
+    background: var(--board);
+    text-align: center;
+    text-wrap: balance;
+    transform: rotate(-5deg);
+    &:last-child {
+      --board: var(--track-green);
+      transform: rotate(5deg);
+    }
+    &::after {
+      content: "";
+      position: absolute;
+      width: 55%;
+      height: clamp(16px, 3vw, 26px);
+      top: 100%;
+      left: 22.5%;
+      border-inline: 6px solid var(--guide-post);
+    }
+  }
+}
+
+// Framed, front-facing race browser illustration. Keep feet on the same
+// cross-section as the four lane centers regardless of the panel width.
+.scene.compact {
+  container-type: inline-size;
+  position: relative;
+  min-height: 0;
+  .city {
+    transform: scaleY(0.54);
+  }
+  .sun {
+    width: clamp(44px, 16cqw, 72px);
+    bottom: 25%;
+    right: 13%;
+  }
+  .clouds::before {
+    width: 24%;
+    left: 8%;
+  }
+  .clouds::after {
+    display: none;
+  }
+  .ground {
+    --track-height: clamp(60px, 21cqw, 100px);
+    padding: 0;
+    border-width: 2px;
+    &::after {
+      height: 2px;
+      top: 90%;
+    }
+  }
+  .runners {
+    inset-inline: 9.25%;
+    bottom: 23%;
+  }
+  .lane .runner {
+    --runner-size: 20cqw;
+    transform: translateY(30%) scale(1.35);
+  }
+}
