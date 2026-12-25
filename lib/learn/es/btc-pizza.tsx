@@ -13,7 +13,7 @@ export default {
   hook: "¿Cómo hicieron para pagar si la pizzería cobraba en dólares?",
   title: "Las dos pizzas que hicieron historia",
   description:
-    "Cómo Laszlo Hanyecz pagó 10.000 bitcoins por dos pizzas en 2010 y qué nos enseña ese intercambio sobre el valor de aceptar bitcoin como pago.",
+    "Cómo Laszlo Hanyecz consiguió dos pizzas por 10.000 bitcoins en 2010 y por qué se recuerda el intercambio cada 22 de mayo.",
   intro:
     "Tres días después de ofrecer 10.000 bitcoins por dos pizzas, Laszlo Hanyecz volvió al foro con una duda. ¿Se habría quedado corto?",
   content: (
@@ -56,34 +56,12 @@ export default {
         La pizzería podía cobrar en dólares como cualquier otro día. El
         intercambio en bitcoin ocurrió entre los dos usuarios del foro.
       </p>
-      <h2>¿Qué les daba valor a esos bitcoins?</h2>
-      <p>
-        Ponete en el lugar de Jeremy. Acabás de pagar dos pizzas para otra
-        persona y ahora tenés 10.000 bitcoins. ¿Qué podés hacer con ellos?
-      </p>
-      <p>
-        Imaginá que al día siguiente querés comprar un libro. Si le ofrecés a la
-        librera dos pizzas a cambio, el trato depende de que justo ese día tenga
-        ganas de comer pizza.
-      </p>
-      <p>
-        Si la librera acepta bitcoin, podés pagarle con parte de lo que
-        recibiste de Laszlo. Un mes después, ella podría usar esos mismos
-        bitcoins para encargar más libros a una editorial que también los
-        acepte.
-      </p>
-      <p>
-        <strong>
-          En este ejemplo, bitcoin funciona como medio de intercambio.
-        </strong>{" "}
-        Esa es una de las funciones del dinero. Parte de su valor está en que
-        quien lo recibe puede volver a usarlo.
-      </p>
       <h2>¿Por qué se celebra todos los años?</h2>
       <p>
-        Volvé por un momento a 2010. Laszlo no sabía si alguien iba a aceptar su
-        oferta. Cuando Jeremy dijo que sí, ambos pudieron ponerle un precio en
-        bitcoin a algo tan cotidiano como una cena.
+        Es tentador multiplicar esos 10.000 bitcoins por el precio de hoy. Pero
+        en 2010, para usar bitcoin como dinero, primero había que encontrar a
+        alguien que lo aceptara. Si hubieras estado en el lugar de Jeremy, ¿qué
+        habrías podido comprar con esos bitcoins al día siguiente?
       </p>
       <p>
         <strong>
@@ -104,7 +82,7 @@ export default {
           target="_blank"
           rel="noopener noreferrer"
         >
-          número 11
+          11
         </a>
         , ya tiene la cena en casa.
       </p>
