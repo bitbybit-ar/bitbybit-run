@@ -43,6 +43,11 @@ On mobile it stacks above the fake-ads sticky banner instead of overlapping it:
 the banner publishes a `--app-bottom-inset` CSS variable (see
 `fake-ads.module.scss`) that the install bar reads to offset its `bottom`.
 
+During a race, the presence of `[data-race-track]` hides the bar, including
+after phone rotation. Focusing a text field also hides it. The component
+stays mounted so the browser's deferred install event survives both cases.
+The install and dismiss controls have a minimum height of 44 CSS pixels.
+
 ### Platform differences
 
 - **Android / Chromium** — the browser fires `beforeinstallprompt`. We capture

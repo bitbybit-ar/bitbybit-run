@@ -107,6 +107,7 @@ interface SignerContextValue {
   signOut: () => Promise<void>;
   /** Re-fetch the session from /api/auth/session. */
   refresh: () => Promise<void>;
+  syncProfile: () => Promise<void>;
   /**
    * Open the re-sign modal and resolve with the new signer once the
    * user re-attaches. Rejects if the modal is closed without a
@@ -189,6 +190,16 @@ export function SignerProvider({
   const signerRef = useRef<SignerHandle | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const pendingPromptRef = useRef<PendingPrompt | null>(null);
+
+  const syncProfile = useCallback(async () => {
+    if (!session) throw new Error("Missing session");
+    const response = await fetch("/api/auth/sync-profile", { method: "POST" });
+    if (!response.ok) throw new Error("Profile sync failed");
+    const { user } = (await response.json()) as { user: SessionUserSummary };
+    setSession((current) =>
+      current?.pubkey === session.pubkey ? { ...current, user } : current
+    );
+  }, [session]);
 
   const refresh = useCallback(async () => {
     try {
@@ -426,6 +437,7 @@ export function SignerProvider({
       completeLoginWithSigner,
       signOut,
       refresh,
+      syncProfile,
       requestReSignIn,
       signWithPrompt,
     }),
@@ -438,6 +450,7 @@ export function SignerProvider({
       completeLoginWithSigner,
       signOut,
       refresh,
+      syncProfile,
       requestReSignIn,
       signWithPrompt,
     ]
