@@ -6,7 +6,7 @@ export default {
   name: "Recovery phrase",
   category: "wallet",
   updated: "2026-12-25",
-  status: "draft",
+  status: "verified",
   headline: "That backup offer was a trap",
   reveal:
     "The ad offered to store your recovery phrase. Someone else could use those words to open your wallet.",

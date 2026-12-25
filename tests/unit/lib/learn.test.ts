@@ -17,23 +17,42 @@ import sitemap from "@/app/sitemap";
 afterEach(() => vi.unstubAllEnvs());
 
 describe("Learn editorial gates", () => {
-  it("requires all 18 distinct IDs in both languages, each approved", () => {
-    const complete = FAKE_AD_IDS.map(
-      (id): Article => ({ ...catalog.es[0], id, status: "approved" })
+  it("requires all 18 Spanish approvals and matching verified translations", () => {
+    const es = FAKE_AD_IDS.map(
+      (id): Article => ({
+        ...catalog.es[0],
+        id,
+        category: "wallet",
+        status: "approved",
+      })
     );
-    expect(readyForRelease({ es: complete, en: complete })).toBe(true);
-    expect(readyForRelease({ es: complete, en: [] })).toBe(false);
+    const en = es.map((item): Article => ({ ...item, status: "verified" }));
+    expect(readyForRelease({ es, en })).toBe(true);
+    expect(readyForRelease({ es, en: [] })).toBe(false);
+    expect(readyForRelease({ es: [es[1], ...es.slice(1)], en })).toBe(false);
+    expect(readyForRelease({ es, en: [en[1], ...en.slice(1)] })).toBe(false);
+    expect(readyForRelease({ es, en: es })).toBe(false);
+    expect(readyForRelease({ es: en, en })).toBe(false);
     expect(
-      readyForRelease({ es: [complete[1], ...complete.slice(1)], en: complete })
+      readyForRelease({
+        es: [{ ...es[0], status: "draft" }, ...es.slice(1)],
+        en,
+      })
     ).toBe(false);
     expect(
       readyForRelease({
-        es: complete,
-        en: [{ ...complete[0], status: "draft" }, ...complete.slice(1)],
+        es,
+        en: [{ ...en[0], status: "draft" }, ...en.slice(1)],
+      })
+    ).toBe(false);
+    expect(
+      readyForRelease({
+        es,
+        en: [{ ...en[0], category: "history" }, ...en.slice(1)],
       })
     ).toBe(false);
   });
-  it("pairs each English draft with an approved Spanish original", () => {
+  it("pairs each English translation with an approved Spanish original", () => {
     for (const translation of catalog.en) {
       const original = catalog.es.find(
         (article) => article.id === translation.id
@@ -54,6 +73,7 @@ describe("Learn editorial gates", () => {
     vi.stubEnv("NODE_ENV", "production");
     if (!isPublished) {
       expect(articlesFor("es")).toEqual([]);
+      expect(articlesFor("en")).toEqual([]);
       expect(sitemap().some((row) => row.url.includes("/learn"))).toBe(false);
     }
   });
@@ -73,8 +93,11 @@ describe("Learn editorial gates", () => {
         expect(existsSync("public/learn/" + article.category + ".webp")).toBe(
           true
         );
-        for (const link of article.links)
-          if (link.photo) expect(existsSync("public" + link.photo)).toBe(true);
+        for (const link of article.links) {
+          for (const asset of [link.photo, link.illustration]) {
+            if (asset) expect(existsSync("public" + asset)).toBe(true);
+          }
+        }
         const metadata = articleMetadata(locale, article);
         expect(metadata.title).toBe(article.title);
         expect(metadata.openGraph).toMatchObject({

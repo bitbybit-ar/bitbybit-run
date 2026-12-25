@@ -11,6 +11,7 @@ type Source = {
   title: string;
   lang: string;
   url: `https://${string}`;
+  illustration?: `/ads/${string}.png` | `/learn/${string}.webp`;
   photo?: `/learn/${string}`;
 };
 
@@ -27,7 +28,7 @@ export type Article = {
   content: ReactNode;
   links: Source[];
   updated: string;
-  status: "draft" | "approved";
+  status: "draft" | "approved" | "verified";
 };
 
 type Catalog = Record<"es" | "en", Article[]>;
@@ -36,16 +37,20 @@ export const catalog: Catalog = {
   en: [walletEn],
 };
 
-// Review each original before adding its translation. Publish both locales together.
-export function readyForRelease(articles: Catalog) {
-  return Object.values(articles).every(
-    (list) =>
-      list.length === FAKE_AD_IDS.length &&
-      FAKE_AD_IDS.every((id) =>
-        list.some(
-          (article) => article.id === id && article.status === "approved"
-        )
-      )
+// Editorial approval applies to the original. Verify the translation separately.
+export function readyForRelease({ es, en }: Catalog) {
+  return (
+    es.length === FAKE_AD_IDS.length &&
+    en.length === FAKE_AD_IDS.length &&
+    FAKE_AD_IDS.every((id) => {
+      const original = es.find((article) => article.id === id);
+      const translation = en.find((article) => article.id === id);
+      return (
+        original?.status === "approved" &&
+        translation?.status === "verified" &&
+        translation.category === original.category
+      );
+    })
   );
 }
 

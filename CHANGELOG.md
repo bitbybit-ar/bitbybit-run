@@ -12,7 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Add a Learn reader, topic navigation, illustrated references and per-article share images. Four Spanish drafts are available for local review.
+- Add a Learn reader, topic navigation, illustrated references and per-article share images. Spanish originals go through individual editorial approval before English translation and verification.
 
 ### Changed
 

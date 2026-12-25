@@ -24,7 +24,7 @@ you're playing to win quietly builds **healthier eating instincts**, teaches
 through a playful "scam museum" of fake ads where the only thing you can lose is
 a click. Learning through play, one bit at a time.
 
-The [Learn release guide](docs/RELEASE-1.3.0.md) lists the Spanish drafts available for local review and the publication checks.
+The [Learn release guide](docs/RELEASE-1.3.0.md) tracks individual Spanish approvals, English translation checks and publication requirements.
 
 → Read the full [`docs/MISSION.md`](docs/MISSION.md).
 

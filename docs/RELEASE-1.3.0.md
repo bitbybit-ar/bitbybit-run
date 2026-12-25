@@ -14,14 +14,16 @@ The Learn landing page introduces the topics and links to articles. Inline artic
 
 Run `npm run dev` and open the Spanish index at `/learn`. Review one complete Spanish draft and its sources before translating it. The same slug opens the reveal under `/gotcha/` and the share image under `/es/learn/<slug>/share.png`. Draft routes are available only in development. The public build omits Learn links, pages, social images and sitemap entries until the release gate passes.
 
-| Article           | Spanish                                                                           | English                                                      |
-| ----------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Recovery phrase   | [Approved](http://localhost:3000/learn/cloud-seed) · Ani · 2026-12-25 · `3ed9bbc` | [Awaiting review](http://localhost:3000/en/learn/cloud-seed) |
-| Bitcoin Pizza Day | [Awaiting review](http://localhost:3000/learn/btc-pizza)                          | Pending Spanish approval                                     |
-| NIP-05            | [Awaiting review](http://localhost:3000/learn/nostr-verify)                       | Pending Spanish approval                                     |
-| Fake prizes       | [Awaiting review](http://localhost:3000/learn/free-bitcoin)                       | Pending Spanish approval                                     |
+| Article           | Spanish                                                                           | English                                                                                       |
+| ----------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Recovery phrase   | [Approved](http://localhost:3000/learn/cloud-seed) · Ani · 2026-12-25 · `3ed9bbc` | [Translation verified](http://localhost:3000/en/learn/cloud-seed) · 2026-12-25 · ES `3ed9bbc` |
+| Bitcoin Pizza Day | [Awaiting review](http://localhost:3000/learn/btc-pizza)                          | Pending Spanish approval                                                                      |
+| NIP-05            | [Awaiting review](http://localhost:3000/learn/nostr-verify)                       | Pending Spanish approval                                                                      |
+| Fake prizes       | [Awaiting review](http://localhost:3000/learn/free-bitcoin)                       | Pending Spanish approval                                                                      |
 
-The catalog in `lib/learn/catalog.ts` pairs each article with its existing ad ID. Each locale has a separate file per article. Record approval in the review table with the reviewed revision, date and locale. Change only that locale's status to `approved`. Mark changed content as a draft again during review. Set the first publication date in the release commit once the 18 pairs are approved. Check the update dates against the actual publication date. The release check requires an approved original and translation for every ID.
+The catalog in `lib/learn/catalog.ts` pairs each article with its existing ad ID. Each locale has a separate file per article. Record Ani’s approval of each Spanish original with its revision and date. Set the Spanish status to `approved`. After checking the English translation against that revision, mark the English status `verified`. Ani reviews Spanish only. If the Spanish meaning changes, return both versions to `draft` until the new original is approved and the translation is checked again. An English-only correction requires a new translation check. Set the publication date in the release commit once all 18 pairs are ready and check the update dates.
+
+For Bitcoin Pizza Day, the CriptoNoticias card links to the full story with the photograph credited to Laszlo Hanyecz. The card uses the project’s pizza illustration because we could not verify permission to reproduce that photograph. The links to forum messages 8 and 11, the photo credit, and the Bitcoin.org discussion of value were checked on 2026-12-25.
 
 The current illustrations use original pixel art. The two local source thumbnails show the Nostr.how Snort profile example and the Trezor multi-share illustration from their linked guides. Confirm publication rights during review or remove the optional photo to use category art.
 
@@ -55,7 +57,7 @@ Each row is an editorial brief. All articles start as drafts.
 1. Agree on the beginner's question, lesson and sources for each ad. Start with Cloud Seed, Nostr Verify and Bitcoin Pizza to test the template on three different kinds of articles.
 2. Draft the Spanish original. Use plain language, define terms on first use, give a concrete example and offer a practical takeaway. Check each factual claim against a primary or authoritative source. Include friendly-project links to specific relevant articles, after checking that they support the topic. Track Vaca Inteligente, QuantaKrypto, Mapping Bitcoin, WeAreBitcoin.org, Liberture, Obelisk, Wapu, La Crypta, LaWallet and Nostr WoT as candidates.
 3. Use a lead image and as many in-body figures as the explanation warrants. Use original illustration for the concept, annotated mockups for what a reader may see, and exact HTML diagrams for steps or relationships. Use clearly labeled mockups with fictional details. Keep important labels and takeaways available as text. Record asset credit or provenance, verify the right to publish it, and write meaningful localized alt text and captions. Deliver appropriately sized responsive sources and reserve their layout space.
-4. Ani reviews each Spanish article, its claims, sources and figures one at a time. Translate into English after Spanish approval. Review the English copy, link labels, image text and alt text for fidelity before approving the article for release. Track case ID, the revision reviewed, source checks, image checks, approvals for both locales and the review date. Re-review the affected locale or assets after material changes.
+4. Ani reviews each Spanish article, its claims, sources and figures one at a time. After approval, translate it and check each section against the approved revision. Preserve the meaning of examples, quantities, warnings, qualifications and bold takeaways. Check the Gotcha text, links, image labels, alt text, metadata and reading time. Record the English fidelity check in the table and proceed to the next Spanish draft without requesting English sign-off.
 5. Store first publication and last substantive update separately. Keep the displayed date, metadata dates and sitemap dates consistent with the published locale. A copy edit or rebuild does not reset the substantive update date.
 
 ### Reading time and article structure
@@ -71,7 +73,7 @@ Use image cards with the publisher, article title, language and direct link. Dur
 ## SEO and social previews
 
 - Give every article a stable, crawlable URL and a single visible headline. Use the existing Next.js metadata and next-intl locale routing conventions. Serve Spanish without a prefix and English under `/en/`. If a published slug changes, permanently redirect its previous URL.
-- Generate a unique localized title and description, self-referencing absolute canonical and reciprocal `hreflang` for approved ES and EN versions. Point `x-default` at Spanish. Ensure translated URLs display the matching locale.
+- Generate a unique localized title and description, self-referencing absolute canonical and reciprocal `hreflang` for approved Spanish originals and verified English translations. Point `x-default` at Spanish. Ensure translated URLs display the matching locale.
 - Set article Open Graph metadata with distinct localized title, description, URL, locale, publication and update dates. Render a distinct article-specific OG image at 1200 × 630 with localized title if artwork contains text. Use publicly accessible absolute image URLs, dimensions, MIME type and localized alt text. Add Twitter/X `summary_large_image` metadata for the corresponding card.
 - Generate `BlogPosting` JSON-LD from the content record. Include headline, description, representative image, credited author or organization, publication and modification dates, language and canonical URL. Match visible dates and bylines. Add `BreadcrumbList` where the page shows breadcrumbs.
 - List the Learn landing pages and approved localized articles in the XML sitemap. Use the actual modification date for article entries and keep their alternates aligned with page metadata. Keep drafts and Gotcha pages non-indexable and outside the sitemap. Restrict access to review builds so crawlers cannot discover draft copy.
@@ -82,7 +84,7 @@ References: [Next.js metadata and OG images](https://nextjs.org/docs/app/getting
 ## Release gates
 
 - Review the implemented Pista layouts on desktop and mobile before release.
-- All 18 ad IDs have exactly one approved article with reviewed ES and EN versions. Each Gotcha CTA opens the right article in the current locale.
+- Each of the 18 ad IDs has one approved Spanish original and a verified English translation in the same category. Each Gotcha CTA opens the right article in the current locale.
 - Desktop ads, mobile banner, interstitial and Gotcha work through their normal entry points. Keyboard navigation, focus, contrast and the mobile article index are checked. Published article images and previews load independently.
 - Document the published ad-to-article flow and editorial workflow. Update the relevant README and project tour entries, and add the shipped changes to the changelog.
 - Use the v1.2.1 baseline and the compact zap dialog fix on the 1.3 branch.

@@ -108,7 +108,7 @@ export default async function ArticlePage({ params }: Props) {
               <span
                 className={styles.thumbnail}
                 style={{
-                  backgroundImage: `url("/learn/${article.category}.webp")`,
+                  backgroundImage: `url("${link.illustration ?? `/learn/${article.category}.webp`}")`,
                 }}
               >
                 {link.photo && <SourceImage src={link.photo} />}
