@@ -52,9 +52,12 @@ export default {
       </h2>
       <p>
         Algunas billeteras te permiten elegir una contraseña adicional llamada{" "}
-        <em>passphrase</em>. Es opcional. Al combinarla con las palabras de tu
-        frase de recuperación, obtenés una billetera distinta, con sus propias
-        claves y su propio saldo.
+        <em>passphrase</em>. Es opcional.{" "}
+        <strong>
+          La misma <em>seed</em> genera dos billeteras distintas según uses o no
+          una <em>passphrase</em>.
+        </strong>{" "}
+        Cada una tiene sus propias claves y su propio saldo.
       </p>
       <p>
         Volvamos al celular nuevo. Si usabas una <em>passphrase</em> y al
@@ -72,14 +75,23 @@ export default {
       </p>
       <h2>¿Y si tengo un PIN?</h2>
       <p>
-        El PIN que usás para abrir la app protege el acceso en ese celular. Si
-        cambiás de equipo, el PIN de la app anterior no reemplaza la{" "}
-        <em>passphrase</em> ni las palabras de recuperación.
+        <strong>
+          El PIN de la app solo protege el acceso a tu billetera en ese
+          dispositivo.
+        </strong>
       </p>
       <p>
-        Imaginá que alguien encuentra una foto de tus palabras. Si usabas la
-        billetera sin <em>passphrase</em>, esa persona podría restaurarla en su
-        propio celular sin conocer tu PIN.
+        Imaginá que alguien encuentra una foto de tu frase de recuperación. Si
+        guardaste tus bitcoins en la billetera sin <em>passphrase</em>, esa
+        persona podría restaurarla en su celular y{" "}
+        <strong>acceder a tus fondos sin conocer tu PIN</strong>.
+      </p>
+      <p>
+        Si los guardaste en la billetera con <em>passphrase</em>,{" "}
+        <strong>
+          también necesitaría esa <em>passphrase</em> exacta
+        </strong>
+        .
       </p>
       <h2>Cómo guardar una copia que te sirva</h2>
       <p>
