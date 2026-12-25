@@ -1,0 +1,61 @@
+# Release 1.3.0 — Fake Ads and Learn
+
+## Experience
+
+An ad opens its existing `/gotcha/<id>` page. Gotcha shows the reveal, a short explanation, and a primary **Learn more** action that opens the article for that ad. It also gives players a way back to the game. Use link copy that promises a concrete answer, with enough context around the CTA that people know what they will learn.
+
+Prototype and review three visual directions before production implementation. Arcade Posters keeps the game's arcade personality. Scam Museum treats the ad as an exhibit. Field Guide brings the warning signs forward with an editorial layout. Review desktop margin ads, the mobile sticky banner, the interstitial, Gotcha and the article template. Confirm that the reveal, primary action and return action are easy to find at each viewport. Respect motion preferences.
+
+The Learn landing page introduces the topics and links to articles. Inline article pages use a left topic index on desktop and an expandable index on mobile. Mark the active article and link related articles. Keep the reading section free of fake ads, including the mobile sticky banner. Show a localized **Last updated** date near the headline.
+
+## Article inventory
+
+Each row is an editorial brief. All articles start as drafts.
+
+| Ad ID              | Proposed article angle                                                                      |
+| ------------------ | ------------------------------------------------------------------------------------------- |
+| `free-bitcoin`     | How to recognize a fake prize and check whether a giveaway exists                           |
+| `hot-zaps`         | How zaps work and how to spot profiles using them as bait                                   |
+| `cloud-seed`       | What a recovery phrase does and why a service asking for it is a warning sign               |
+| `lambo-90-days`    | How investment ads use luxury imagery and fast timelines to make promises feel credible     |
+| `browser-miner`    | What Bitcoin mining does and how that differs from a browser ad promising easy rewards      |
+| `sat-faucet`       | What a sat is and how to assess a site offering small rewards for clicks                    |
+| `double-btc`       | How a send-first giveaway works and how to recognize the payment request                    |
+| `scarcity-21m`     | What Bitcoin's supply limit means and how ads turn scarcity into pressure                   |
+| `elon-giveaway`    | How impersonators borrow celebrity credibility and how to verify the source of a livestream |
+| `shitcoin-1000x`   | How to evaluate a claim of extraordinary returns and recognize promotional hype             |
+| `nft-rare`         | What a token purchase may include and how to assess a scarcity claim                        |
+| `wallet-airdrop`   | What a wallet connection and signature request mean and how to assess an unsolicited offer  |
+| `telegram-signals` | How to assess evidence for a paid or private trading group                                  |
+| `lightning-yield`  | What a Lightning channel does and what questions to ask about purported yield               |
+| `nostr-verify`     | How Nostr identity and domain verification differ from a prompt asking for a private key    |
+| `mining-rig`       | How to evaluate a mining-hardware offer and check the seller                                |
+| `quantum-safe`     | How to respond to pressure to move funds to someone else's wallet                           |
+| `btc-pizza`        | Bitcoin Pizza Day and what makes it a milestone                                             |
+
+## Content and image review
+
+1. Agree on the beginner's question, lesson and sources for each ad. Start with Cloud Seed, Nostr Verify and Bitcoin Pizza to test the template on three different kinds of articles.
+2. Draft the Spanish original. Use plain language, define terms on first use, give a concrete example and offer a practical takeaway. Check each factual claim against a primary or authoritative source. Include friendly-project links to specific relevant articles, after checking that they support the topic. Track Vaca Inteligente, QuantaKrypto, Mapping Bitcoin, WeAreBitcoin.org, Liberture, Obelisk, Wapu, La Crypta, LaWallet and Nostr WoT as candidates.
+3. Use a lead image and as many in-body figures as the explanation warrants. Use original illustration for the concept, annotated mockups for what a reader may see, and exact HTML diagrams for steps or relationships. Use clearly labeled mockups with fictional details. Keep important labels and takeaways available as text. Record asset credit or provenance, verify the right to publish it, and write meaningful localized alt text and captions. Deliver appropriately sized responsive sources and reserve their layout space.
+4. Ani reviews each Spanish article, its claims, sources and figures one at a time. Translate into English after Spanish approval. Review the English copy, link labels, image text and alt text for fidelity before approving the article for release. Track case ID, the revision reviewed, source checks, image checks, approvals for both locales and the review date. Re-review the affected locale or assets after material changes.
+5. Store first publication and last substantive update separately. Keep the displayed date, metadata dates and sitemap dates consistent with the published locale. A copy edit or rebuild does not reset the substantive update date.
+
+## SEO and social previews
+
+- Give every article a stable, crawlable URL and a single visible headline. Use the existing Next.js metadata and next-intl locale routing conventions. Serve Spanish without a prefix and English under `/en/`. If a published slug changes, permanently redirect its previous URL.
+- Generate a unique localized title and description, self-referencing absolute canonical and reciprocal `hreflang` for approved ES and EN versions. Point `x-default` at Spanish. Ensure translated URLs display the matching locale.
+- Set article Open Graph metadata with distinct localized title, description, URL, locale, publication and update dates. Render a distinct article-specific OG image at 1200 × 630 with localized title if artwork contains text. Use publicly accessible absolute image URLs, dimensions, MIME type and localized alt text. Add Twitter/X `summary_large_image` metadata for the corresponding card.
+- Generate `BlogPosting` JSON-LD from the content record. Include headline, description, representative image, credited author or organization, publication and modification dates, language and canonical URL. Match visible dates and bylines. Add `BreadcrumbList` where the page shows breadcrumbs.
+- List the Learn landing pages and approved localized articles in the XML sitemap. Use the actual modification date for article entries and keep their alternates aligned with page metadata. Keep drafts and Gotcha pages non-indexable and outside the sitemap. Restrict access to review builds so crawlers cannot discover draft copy.
+- Before launch, inspect the generated HTML for every article and locale. Verify unique metadata, canonical and alternate URLs, reciprocal links, sitemap inclusion and status codes. Fetch each OG image directly, check its dimensions and language, and spot-check share previews. Validate representative structured data with Google's Rich Results Test and inspect production URLs in Search Console once deployed.
+
+References: [Next.js metadata and OG images](https://nextjs.org/docs/app/getting-started/metadata-and-og-images) · [Google Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article) · [Google localized pages](https://developers.google.com/search/docs/specialty/international/localized-versions)
+
+## Release gates
+
+- Ani reviews the clickable prototype and selects a visual direction before production implementation.
+- All 18 ad IDs have exactly one approved article with reviewed ES and EN versions. Each Gotcha CTA opens the right article in the current locale.
+- Desktop ads, mobile banner, interstitial and Gotcha work through their normal entry points. Keyboard navigation, focus, contrast and the mobile article index are checked. Published article images and previews load independently.
+- Update the README and project tour for player-facing navigation, keep this document current for contributor and editorial workflows, and add release changes to the changelog when implemented.
+- Prepare 1.3 on `codex/release-1.3.0`. Bring in 1.2.1 once it lands so release verification uses the final design baseline.
