@@ -1,17 +1,17 @@
+@use "@/styles/race";
 @use "@/styles/colors" as *;
 @use "@/styles/typography" as *;
 
 .results {
   width: min(100%, 910px);
   min-width: 0;
-  margin: auto;
+  margin: 0 auto;
+  align-self: flex-start;
   padding: 20px 4px 32px;
   container-type: inline-size;
 }
 .heading,
-.actions,
-.stats,
-.winner {
+.actions {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -37,99 +37,169 @@
     font: 700 16px $font-display;
   }
 }
-.results:not(:has(aside)) {
-  max-width: 598px;
-}
 .postcard {
   display: grid;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(325px, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 18px 22px;
   align-items: start;
-  grid-template-columns: minmax(0, 1fr);
-  max-width: 590px;
-  margin: auto;
+  aside {
+    grid-area: 1/2/3/3;
+    animation: enter 0.32s ease-out;
+  }
 }
-.winner {
-  background:
-    repeating-linear-gradient(-45deg, #ffffff2b 0 6px, transparent 6px 16px),
-    var(--track-green);
-  color: $static-navy;
+.scene {
+  @include race.day;
+  position: relative;
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  align-items: center;
+  overflow: hidden;
+  min-height: 154px;
+  padding: 12px 4% 12px 0;
   border: 2px solid $arcade-edge;
   border-radius: 16px;
   box-shadow: 3px 4px $arcade-edge;
-  padding: 14px 16px 14px 6px;
-  min-height: 134px;
-  overflow: hidden;
-}
-.portrait {
-  width: 28%;
-  height: 98px;
-  display: grid;
-  place-content: center;
-  flex: none;
-  --runner-size: 190px;
-}
-.portrait > div {
-  transform: none;
-}
-.summary {
-  min-width: 0;
-  overflow-wrap: anywhere;
-  h2 {
-    font: 700 clamp(28px, 5cqw, 40px)/1.12 $font-display;
-    margin: 0 0 8px;
+  background: linear-gradient(#76ccff, #fff5cd 73%, var(--track) 73%);
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 26%;
+    height: 16px;
+    background: repeating-conic-gradient(#271a3f 0 25%, white 0 50%) 0 0/16px
+      16px;
+    z-index: 1;
   }
 }
-.stats {
-  font-weight: 800;
-  gap: 8px;
-  --avatar-size: 30px;
+:global([data-theme="dark"]) .scene {
+  @include race.night;
+  background: linear-gradient(#372568, #ff9f99 73%, var(--track) 73%);
+}
+.city {
+  position: absolute;
+  bottom: 26%;
+  width: 100%;
+  height: 95px;
+}
+.portrait {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-content: center;
+  height: 120px;
+  --runner-size: 198px;
+  > div {
+    transform: none;
+    animation-duration: 0.65s;
+  }
+}
+.sign {
+  position: relative;
+  z-index: 3;
+  color: white;
+  background: #231835;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  h2 {
+    color: #ffda76;
+    font: 700 clamp(24px, 3.8cqw, 34px)/1.1 $font-display;
+    margin: 0 0 7px;
+  }
+}
+.victory {
+  text-align: center;
+  background: $color-surface;
+  border: 2px solid $arcade-edge;
+  border-radius: 16px;
+  box-shadow: 3px 4px $arcade-edge;
+  padding: 22px 12px;
+  --runner-size: 190px;
+  > div:first-child:not(.actions) {
+    margin: -34px auto;
+    transform: none;
+  }
+  h2 {
+    font: 700 27px $font-display;
+  }
+  strong {
+    font: 700 34px $font-display;
+    color: var(--ranking-accent);
+  }
 }
 .timedOut {
-  margin: 14px 0 0;
+  margin: 12px 0 0;
   overflow-wrap: anywhere;
   color: $color-text-secondary;
 }
 .actions {
-  margin-top: 26px;
-  justify-content: center;
+  margin-top: 24px;
   flex-wrap: wrap;
+  justify-content: center;
 }
-@container (min-width:730px) {
-  .postcard:has(aside) {
-    max-width: none;
-    grid-template-columns: minmax(0, 1.25fr) minmax(325px, 1fr);
-    grid-template-rows: auto 1fr;
-    gap: 20px 24px;
-    aside {
-      grid-area: 1/2/3/3;
-    }
+.actions > * {
+  padding-inline: 12px;
+  font-size: 16px;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sign h2 {
+    animation: enter 0.32s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .postcard aside {
+    animation: none;
   }
 }
 @container (max-width:729px) {
-  .standings {
-    order: 1;
+  .postcard {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    max-width: 520px;
+    margin: auto;
+    aside {
+      grid-area: auto;
+    }
   }
-  .winner {
-    min-height: 104px;
+  .scene {
+    min-height: 126px;
   }
   .portrait {
-    height: 78px;
-    --runner-size: 155px;
+    --runner-size: 160px;
+    height: 100px;
   }
-}
-@container (max-width:450px) {
-  .heading span {
-    display: none;
+  .sign {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .victory {
+    > :not(.actions) {
+      display: none;
+    }
+    .actions {
+      margin-top: 0;
+    }
+  }
+  .heading {
+    max-width: 520px;
+    margin-inline: auto;
   }
   .actions > * {
     padding-inline: 9px;
     font-size: 15px;
   }
-  .stats {
-    font-size: 14px;
-    --avatar-size: 24px;
-  }
-  .postcard {
-    gap: 16px;
+}
+@container (max-width:450px) {
+  .heading span {
+    display: none;
   }
 }

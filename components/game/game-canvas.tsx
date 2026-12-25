@@ -23,8 +23,10 @@ export function GameCanvas({
   raceNet,
   matchId,
   practice = false,
+  raceHeader,
 }: {
   character?: Character;
+  raceHeader?: React.ReactNode;
   onFinish?: (result: { time: number; points: number }) => void;
   /** Multiplayer port (from the lobby). Absent → the canvas is single-player. */
   raceNet?: RaceNet;
@@ -36,6 +38,7 @@ export function GameCanvas({
 }) {
   const t = useTranslations("game");
   const locale = useLocale();
+  const frameRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const startedRef = useRef(false);
   // Keep the latest callback without re-running the game-creation effect.
@@ -61,7 +64,7 @@ export function GameCanvas({
   // Keep both thumb controls visible on entry and rotation. Observe the
   // wrapper, not the Phaser canvas that resizes in response to it.
   useEffect(() => {
-    const track = containerRef.current;
+    const track = frameRef.current;
     if (!track) return;
     const observer = new ResizeObserver(() => {
       const bounds = track.getBoundingClientRect();
@@ -142,6 +145,9 @@ export function GameCanvas({
   }, [locale, character.id]);
 
   return (
-    <div ref={containerRef} data-race-track="" className={styles.canvas} />
+    <div ref={frameRef} className={styles.frame}>
+      {raceHeader}
+      <div ref={containerRef} data-race-track="" className={styles.canvas} />
+    </div>
   );
 }

@@ -8,7 +8,7 @@ export interface RankingColumn {
   label: string;
   shortLabel?: string;
   /** When set, the header becomes a link that re-sorts the table by this
-   *  column (used by the global leaderboard; the results screen leaves it off). */
+   *  column. */
   sortHref?: ComponentProps<typeof Link>["href"];
   /** True when the table is currently sorted by this column. */
   active?: boolean;
@@ -23,25 +23,17 @@ export interface RankingRow {
   avatarUrl?: string | null;
   /** Trailing numeric cells, aligned 1:1 with `columns`. */
   values: Array<string | number>;
-  /** Highlight this row as the viewer's own (results screen). */
+  /** Highlight this row as the viewer's own. */
   isCurrentUser?: boolean;
 }
 
-/**
- * Presentational ranking table — the shared visual behind both the global
- * leaderboard and the end-of-match results screen: a rank badge (podium colors
- * for the top three), a player chip (avatar or initial + name), and a
- * configurable set of right-aligned numeric columns. No data fetching or i18n
- * here so it works in both server and client trees; callers pass translated
- * labels + ready-made rows.
- */
+/** Paginated ranking with optional sort links and animated player avatars. */
 export function RankingTable({
   rankLabel,
   playerLabel,
   columns,
   rows,
   rankOffset = 0,
-  compact = false,
   animatePlayers = false,
 }: {
   rankLabel: string;
@@ -51,11 +43,10 @@ export function RankingTable({
   /** Rank of the first row minus one — so paginated pages show global ranks
    *  (page 2 → 11, 12, …) and podium colors stay on the true top three. */
   rankOffset?: number;
-  compact?: boolean;
   animatePlayers?: boolean;
 }) {
   return (
-    <div className={cn(styles.tableWrap, compact && styles.compact)}>
+    <div className={styles.tableWrap}>
       <table className={styles.table}>
         <thead>
           <tr>

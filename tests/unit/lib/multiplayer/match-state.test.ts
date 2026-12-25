@@ -1,3 +1,4 @@
+import { finishRows } from "@/lib/multiplayer/finish-view";
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
 import type { ParsedEvent } from "@/lib/multiplayer/events";
@@ -404,5 +405,41 @@ describe("match-state status adoption from presence", () => {
     // Never moves backward: a stale "waiting" presence can't un-start it.
     s = applyEvent(s, presence(B, 1));
     expect(s.status).toBe("playing");
+  });
+});
+
+describe("finish screen", () => {
+  it("uses live standings until the final snapshot, keeping the time and last progress", () => {
+    const s = applyEvent(
+      { ...base(), startAt: 1000 },
+      finishEvent(A, { finishTime: 25800 })
+    );
+    s.runners[B] = runner(B, { progress: 0.82 });
+    expect(finishRows(s)).toMatchObject([
+      { pubkey: A, state: "crossed", seconds: 24.8, percent: 100 },
+      { pubkey: B, state: "racing", percent: 82 },
+    ]);
+    const standings = resolveStandings(s);
+    expect(
+      finishRows({ ...s, status: "finished", standings })[1]
+    ).toMatchObject({ state: "dnf", percent: 82, points: standings[1].points });
+  });
+  it("shows early finish frames without inventing a finish time", () => {
+    const s = base();
+    s.runners[B] = runner(B, { progress: 1, status: "finished" });
+    expect(finishRows(s).find((r) => r.pubkey === B)).toMatchObject({
+      state: "crossed",
+      percent: 100,
+      seconds: null,
+    });
+  });
+  it("keeps abandoned runners at their last position", () => {
+    const s = base();
+    s.players[1].left = true;
+    s.runners[B] = runner(B, { progress: 0.52 });
+    expect(finishRows(s).find((r) => r.pubkey === B)).toMatchObject({
+      state: "left",
+      percent: 52,
+    });
   });
 });

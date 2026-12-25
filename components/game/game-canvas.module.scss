@@ -36,3 +36,13 @@
 :global([data-theme="dark"]) .canvas {
   @include race.night;
 }
+
+.frame {
+  width: min(100%, 960px);
+  --race-header-height: 44px;
+  // Reserve the header from the start. Never move a running player's targets.
+  .canvas:not(:first-child) {
+    min-height: min(320px, calc(100svh - var(--race-header-height)));
+    max-height: min(80svh, calc(100svh - var(--race-header-height)));
+  }
+}

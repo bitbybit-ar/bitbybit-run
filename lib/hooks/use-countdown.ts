@@ -1,5 +1,6 @@
 "use client";
 
+import { FINISH_GRACE_MS } from "@/lib/multiplayer/types";
 import { useEffect, useState } from "react";
 
 /**
@@ -18,5 +19,5 @@ export function useCountdown(until: number | null): number | null {
   }, [until]);
 
   if (until == null) return null;
-  return Math.max(0, Math.ceil((until - now) / 1000));
+  return Math.max(0, Math.ceil(Math.min(FINISH_GRACE_MS, until - now) / 1000));
 }

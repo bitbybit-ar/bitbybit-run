@@ -162,25 +162,26 @@
       "touchRestart": "tap to restart"
     },
     "waiting": {
-      "leading": "🏆 You are in the lead!",
-      "finished": "🏁 You finished!",
-      "subtitle": "Stay to see the final podium — the race ends when everyone crosses.",
+      "leading": "You're leading!",
+      "finished": "You finished!",
+      "subtitle": "The race ends sooner if everyone finishes or leaves.",
       "racing": "Racing…",
       "crossed": "Finished",
       "resultsIn": "Final results in {seconds}s",
       "left": "Left",
       "cheers": [
-        "Hold the crown! 👑",
-        "They're chasing you… 👀",
         "Don't leave — the podium is almost set 🏁",
         "Eyes on the track 🔥",
         "Cheering for a photo finish 📸",
         "Stay for the standings ⚡"
-      ]
+      ],
+      "live": "Live",
+      "title": "Waiting for the others",
+      "leaderCheers": ["Hold the crown! 👑", "They're chasing you… 👀"]
     },
     "race": {
-      "firstFinisher": "🏁 {name} crossed! {seconds}s to reach the line",
-      "lastCall": "⏱ {seconds}s left — sprint to the finish!"
+      "firstFinisher": "crossed the line",
+      "lastCall": "finished · Sprint!"
     },
     "loading": "Loading…",
     "leaveConfirm": "Leave the race? You'll drop out of the match and the others will keep going without you.",

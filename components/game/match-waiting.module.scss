@@ -1,133 +1,44 @@
 @use "@/styles/colors" as *;
-@use "@/styles/spacing" as *;
 @use "@/styles/typography" as *;
-@use "@/styles/media-mixins" as *;
-
 .waiting {
-  position: relative; // anchors the confetti overlay
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $spacing-16;
-  width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: $spacing-24 $spacing-16 $spacing-32;
-}
-
-.heading {
-  margin: 0;
-  text-align: center;
-  font-family: $font-display;
-  font-size: $font-size-2xl;
-  font-weight: $font-weight-bold;
-  color: $color-text-primary;
-  text-shadow: 3px 3px 0 $title-shadow;
-}
-
-.subtitle {
-  margin: 0;
-  text-align: center;
-  font-size: $font-size-body;
-  color: $color-text-secondary;
-}
-
-.countdown {
-  margin: 0;
-  font-family: $font-display;
-  font-size: $font-size-lg;
-  font-weight: $font-weight-bold;
-  color: $color-primary;
-}
-
-.spectator {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-8;
-  width: 100%;
-  margin: $spacing-8 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.row {
   display: grid;
-  grid-template-columns: 1.5rem minmax(5rem, 8rem) 1fr auto;
-  align-items: center;
-  gap: $spacing-12;
-  padding: $spacing-8 $spacing-12;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  min-height: 365px;
+  padding: 24px;
+  text-align: center;
   background: $color-surface;
-  border: 2px solid $color-border;
-  border-radius: $border-radius-lg;
-  box-shadow: 4px 4px 0 0 $arcade-edge;
-
-  // On narrow phones the fixed rank + name columns starve the progress bar;
-  // tighten the name column and gap so the bar keeps usable width.
-  @include mobile {
-    grid-template-columns: 1.25rem minmax(3.5rem, 5rem) 1fr auto;
-    gap: $spacing-8;
+  border: 2px solid $arcade-edge;
+  border-top: 10px solid var(--track-action);
+  border-radius: 16px;
+  box-shadow: 3px 4px $arcade-edge;
+  h2 {
+    margin: 0;
+    font: 700 24px $font-display;
   }
-}
-
-.me {
-  border-color: $color-primary;
-}
-
-.leftRow {
-  opacity: 0.6;
-}
-
-.rank {
-  font-family: $font-display;
-  font-weight: $font-weight-bold;
-  color: $color-text-secondary;
-  text-align: center;
-}
-
-.name {
-  font-weight: $font-weight-bold;
-  color: $color-text-primary;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.track {
-  position: relative;
-  height: 10px;
-  border-radius: 999px;
-  background: $color-border;
-  overflow: hidden;
-}
-
-.fill {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: $color-primary;
-  transition: width 0.4s ease-out;
-}
-
-.fillDone {
-  background: $color-success;
-}
-
-.fillLeft {
-  background: $color-text-secondary;
-}
-
-.status {
-  font-size: $font-size-sm;
-  color: $color-text-secondary;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.cheer {
-  margin: $spacing-4 0 0;
-  min-height: 1.4em;
-  text-align: center;
-  font-family: $font-display;
-  font-size: $font-size-md;
-  color: $color-text-secondary;
+  strong {
+    color: var(--ranking-accent);
+    font: 700 52px $font-display;
+  }
+  progress {
+    width: 100%;
+    height: 10px;
+    accent-color: var(--ranking-accent);
+  }
+  p {
+    margin: 0;
+    color: $color-text-secondary;
+  }
+  span {
+    font: 700 17px $font-display;
+  }
+  @container (max-width:729px) {
+    min-height: 0;
+    padding: 16px;
+    gap: 9px;
+    strong {
+      font-size: 34px;
+    }
+  }
 }

@@ -17,7 +17,6 @@ import { GameControls } from "./game-controls";
 import { RunnerLobby, LobbyAlreadyStarted } from "./runner-lobby";
 import { MatchBrowser } from "./match-browser";
 import { MatchResults } from "./match-results";
-import { MatchWaiting } from "./match-waiting";
 import { RaceFinishBanner } from "./race-finish-banner";
 import { MatchProvider, useMatchContext } from "./match-provider";
 import { InterstitialAd } from "./interstitial-ad";
@@ -370,36 +369,30 @@ function LobbyAndRace({
     );
   }
 
-  // The match ends only once every runner has crossed (or the grace timeout
-  // fires) → everyone sees the standings (multiplayer only). A reconnecting
-  // player lands here too.
-  if (status === "finished" && multiplayer && snap && selfPubkey) {
+  // Keep the same finish scene and keyed rows as live standings become final.
+  if (
+    multiplayer &&
+    snap &&
+    selfPubkey &&
+    (selfFinished || status === "finished")
+  ) {
     return (
       <MatchResults
-        selfAvatar={currentUser.avatarUrl}
         snapshot={snap}
         selfPubkey={selfPubkey}
+        selfAvatar={currentUser.avatarUrl}
         onPlayAgain={onLeave}
       />
     );
   }
 
-  // I've crossed but others are still racing → wait on a live-ranking screen
-  // (my own scene is frozen at the line) until the match resolves.
-  if (selfFinished && multiplayer && snap && selfPubkey) {
-    return <MatchWaiting snapshot={snap} selfPubkey={selfPubkey} />;
-  }
-
   return (
     <div className={styles.wrap}>
-      {/* I'm still racing but a rival already crossed → warn me, with a live
-          countdown, that the match force-ends soon (so the switch to results
-          isn't a surprise). */}
-      {multiplayer && snap && Object.keys(snap.finishes).length > 0 && (
-        <RaceFinishBanner snapshot={snap} />
-      )}
       <GameCanvas
         key={character.id}
+        raceHeader={
+          multiplayer && snap ? <RaceFinishBanner snapshot={snap} /> : undefined
+        }
         character={character}
         raceNet={multiplayer ? (match.raceNet ?? undefined) : undefined}
         matchId={match.matchId ?? undefined}
