@@ -14,12 +14,12 @@ The Learn landing page introduces the topics and links to articles. Inline artic
 
 Run `npm run dev` and open the Spanish index at `/learn`. Review one complete Spanish draft and its sources before translating it. The same slug opens the reveal under `/gotcha/` and the share image under `/es/learn/<slug>/share.png`. Draft routes are available only in development. The public build omits Learn links, pages, social images and sitemap entries until the release gate passes.
 
-| Spanish draft     | Review URL                                           | Status          |
-| ----------------- | ---------------------------------------------------- | --------------- |
-| Recovery phrase   | [Cloud Seed](http://localhost:3000/learn/cloud-seed) | Awaiting review |
-| Bitcoin Pizza Day | [Pizza](http://localhost:3000/learn/btc-pizza)       | Awaiting review |
-| NIP-05            | [Nostr](http://localhost:3000/learn/nostr-verify)    | Awaiting review |
-| Fake prizes       | [Giveaway](http://localhost:3000/learn/free-bitcoin) | Awaiting review |
+| Article           | Spanish                                                                           | English                                                      |
+| ----------------- | --------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Recovery phrase   | [Approved](http://localhost:3000/learn/cloud-seed) · Ani · 2026-12-25 · `3ed9bbc` | [Awaiting review](http://localhost:3000/en/learn/cloud-seed) |
+| Bitcoin Pizza Day | [Awaiting review](http://localhost:3000/learn/btc-pizza)                          | Pending Spanish approval                                     |
+| NIP-05            | [Awaiting review](http://localhost:3000/learn/nostr-verify)                       | Pending Spanish approval                                     |
+| Fake prizes       | [Awaiting review](http://localhost:3000/learn/free-bitcoin)                       | Pending Spanish approval                                     |
 
 The catalog in `lib/learn/catalog.ts` pairs each article with its existing ad ID. Each locale has a separate file per article. Record approval in the review table with the reviewed revision, date and locale. Change only that locale's status to `approved`. Mark changed content as a draft again during review. Set the first publication date in the release commit once the 18 pairs are approved. Check the update dates against the actual publication date. The release check requires an approved original and translation for every ID.
 
@@ -59,6 +59,8 @@ Each row is an editorial brief. All articles start as drafts.
 5. Store first publication and last substantive update separately. Keep the displayed date, metadata dates and sitemap dates consistent with the published locale. A copy edit or rebuild does not reset the substantive update date.
 
 ### Reading time and article structure
+
+Use semantic bold emphasis (`<strong>`) for the main lessons of every article in both languages. Read just the headings and bold passages during review. They should convey the takeaway and preserve any condition that changes its meaning. Keep the examples and supporting details in regular text.
 
 Aim for two minutes and cap the estimated reading time at three minutes in each language. Estimate from the rendered title, introduction, body, figure labels, captions and optional explanations at 180 words per minute. Include visual inspection time in the editorial read-through. Trim material that distracts from the main question and link to deeper sources. Use the layout that fits each lesson, such as a profile comparison, annotated message, historical account or two recovery choices. Reserve numbered steps for an actual sequence.
 

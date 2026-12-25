@@ -27,10 +27,12 @@ export default {
         copiar. Para distinguir los perfiles, mirá sus claves.
       </p>
       <p>
-        <strong>NIP-05</strong> es una regla que permite asociar una clave
-        pública con un nombre fácil de recordar. Aunque la dirección se parece a
-        un correo electrónico, acá sirve para consultar qué clave reconoce un
-        sitio para ese nombre.
+        <strong>
+          NIP-05 permite asociar una clave pública con un nombre fácil de
+          recordar.
+        </strong>{" "}
+        Aunque la dirección se parece a un correo electrónico, acá sirve para
+        consultar qué clave reconoce un sitio para ese nombre.
       </p>
       <h2>Qué comprueba la aplicación</h2>
       <p>
@@ -78,11 +80,14 @@ export default {
       </details>
       <h2>Qué podés revisar vos</h2>
       <p>
-        Abrí el perfil y buscá la dirección NIP-05. Leé lo que aparece después
-        de la arroba. ¿Es exactamente el dominio que el club publicó en su sitio
-        oficial? <strong>club.example</strong> y{" "}
-        <strong>club-running.example</strong> son sitios distintos. Ambos
-        podrían mostrar una tilde para su propia «ana».
+        Abrí el perfil y buscá la dirección NIP-05.{" "}
+        <strong>
+          Comprobá que el dominio después de la arroba coincida con el que
+          publicó el club en su sitio oficial.
+        </strong>{" "}
+        Por ejemplo, <code>club.example</code> y{" "}
+        <code>club-running.example</code> son sitios distintos. Ambos podrían
+        mostrar una tilde para su propia «ana».
       </p>
       <p>
         Si tu aplicación permite buscar por dirección, pegá la dirección
@@ -94,13 +99,18 @@ export default {
         <strong>¿Y si falta la tilde?</strong>
         <p>
           Ana podría no haber configurado NIP-05 o el sitio podría estar caído.
-          Una coincidencia confirma el vínculo con ese dominio. Para decidir si
-          confiás en la persona, también importa quién administra el sitio.
+          <strong>
+            Una coincidencia confirma el vínculo con ese dominio.
+          </strong>{" "}
+          Para decidir si confiás en la persona, también importa quién
+          administra el sitio.
         </p>
       </aside>
       <p>
-        Para comprobar el perfil de otra persona alcanza con datos públicos. Si
-        un anuncio te pide tu clave privada, que puede empezar con{" "}
+        <strong>
+          Para comprobar el perfil de otra persona alcanza con datos públicos.
+        </strong>{" "}
+        Si un anuncio te pide tu clave privada, que puede empezar con{" "}
         <code>nsec</code>, cerralo.
       </p>
     </>

@@ -439,6 +439,7 @@
     "minutes": "{count} min read",
     "reading": "Further reading",
     "back": "See the ad explained",
+    "approved": "Copy approved · Unpublished",
     "draft": "Draft",
     "categories": {
       "wallet": "Wallets",

@@ -6,7 +6,7 @@ export default {
   name: "Frase de recuperación",
   category: "wallet",
   updated: "2026-12-25",
-  status: "draft",
+  status: "approved",
   headline: "El respaldo tenía trampa",
   reveal:
     "Te ofrecían guardar tu frase de recuperación. Con esas palabras, alguien más podría abrir tu billetera.",

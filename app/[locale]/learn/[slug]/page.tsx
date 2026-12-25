@@ -81,7 +81,7 @@ export default async function ArticlePage({ params }: Props) {
         <small>
           {t("updated")} · <time dateTime={article.updated}>{updated}</time> ·{" "}
           {t("minutes", { count: readingMinutes(article) })}
-          {!isPublished && " · " + t("draft")}
+          {!isPublished && " · " + t(article.status)}
         </small>
         <div className={styles.lead}>
           <Image

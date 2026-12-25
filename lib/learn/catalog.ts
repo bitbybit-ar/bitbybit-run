@@ -1,5 +1,6 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import { FAKE_AD_IDS, type FakeAd } from "@/lib/fake-ads/ads";
+import walletEn from "./en/cloud-seed";
 import wallet from "./es/cloud-seed";
 import pizza from "./es/btc-pizza";
 import nostr from "./es/nostr-verify";
@@ -30,7 +31,10 @@ export type Article = {
 };
 
 type Catalog = Record<"es" | "en", Article[]>;
-export const catalog: Catalog = { es: [wallet, pizza, nostr, prizes], en: [] };
+export const catalog: Catalog = {
+  es: [wallet, pizza, nostr, prizes],
+  en: [walletEn],
+};
 
 // Review each original before adding its translation. Publish both locales together.
 export function readyForRelease(articles: Catalog) {

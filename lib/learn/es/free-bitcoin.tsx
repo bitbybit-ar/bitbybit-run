@@ -30,7 +30,8 @@ export default {
       <p>
         Un bitcoin (BTC) equivale a 100 millones de satoshis, también llamados
         sats. Frente a un premio de ese tamaño, pagar 5.000 sats puede parecer
-        un riesgo mínimo. Justamente por eso la comparación funciona. Al
+        un riesgo mínimo. Justamente por eso la comparación funciona.{" "}
+        <strong>Si te piden que pagues para cobrar el premio, frená.</strong> Al
         confirmar el envío, sos vos quien está pagando. El premio sigue siendo
         una promesa.
       </p>
@@ -41,7 +42,9 @@ export default {
       </p>
       <h2>Volvé al anuncio original por tu cuenta</h2>
       <p>
-        Salí del mensaje y abrí la publicación desde la cuenta que ya seguías.
+        <strong>
+          Salí del mensaje y abrí la publicación desde la cuenta que ya seguías.
+        </strong>
         Buscá las bases. ¿Cuándo anuncian a la persona ganadora? ¿En qué canal?
         Si el sorteo cierra el viernes y te dicen el miércoles que ganaste, ya
         encontraste una contradicción.
@@ -64,16 +67,17 @@ export default {
         </div>
       </figure>
       <p>
-        El guion bajo cambia la cuenta. Quien ve tu comentario público puede
-        saber en qué sorteo participaste y usar ese dato para hacer creíble el
-        mensaje.
+        <strong>El guion bajo cambia la cuenta.</strong> Quien ve tu comentario
+        público puede saber en qué sorteo participaste y usar ese dato para
+        hacer creíble el mensaje.
       </p>
       <h2>¿Y si te piden un código en vez de plata?</h2>
       <p>
         Un código de inicio de sesión puede permitir que otra persona entre a tu
-        cuenta. Guardalo para vos. Si querés confirmar el resultado, contactá a
-        la organización por un medio que conozcas. Evitá el enlace y el teléfono
-        que vinieron con el supuesto premio.
+        cuenta. <strong>No compartas tu código de inicio de sesión.</strong> Si
+        querés confirmar el resultado, contactá a la organización por un medio
+        que conozcas. Evitá el enlace y el teléfono que vinieron con el supuesto
+        premio.
       </p>
       <aside className={styles["note"]}>
         <strong>Si ya respondiste</strong>

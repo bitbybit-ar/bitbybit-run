@@ -15,20 +15,21 @@ export default {
   description:
     "Cómo Laszlo Hanyecz consiguió dos pizzas por 10.000 bitcoins en 2010 y por qué se recuerda el intercambio cada 22 de mayo.",
   intro:
-    "Laszlo Hanyecz quería dos pizzas grandes. Quería que le sobrara pizza para el día siguiente.",
+    "Tres días después de ofrecer 10.000 bitcoins por dos pizzas, Laszlo Hanyecz volvió al foro con una duda. ¿Se habría quedado corto?",
   content: (
     <>
       <h2>Un pedido bastante particular</h2>
       <p>
         El 18 de mayo de 2010, Laszlo publicó un mensaje en Bitcointalk, un foro
-        donde se reunían los primeros usuarios de Bitcoin. Ofreció 10.000
-        bitcoins a cambio de que alguien le hiciera llegar la cena.
+        donde se reunían los primeros usuarios de Bitcoin. Quería dos pizzas
+        grandes para que le sobraran unas porciones para el día siguiente.
       </p>
       <p>
-        Le daba igual si la otra persona amasaba la pizza o la pedía por
-        teléfono. Lo que quería probar era algo muy concreto. ¿Podía pagar con
-        bitcoin y recibir comida en su casa sin tener que organizar el pedido él
-        mismo?
+        Le daba igual si alguien amasaba la pizza o la pedía por teléfono.{" "}
+        <strong>
+          Quería probar si podía pagar con bitcoin y recibir comida en su casa
+        </strong>{" "}
+        sin tener que organizar el pedido él mismo.
       </p>
       <figure className={styles["dispatch"]}>
         <span className={styles.pizzeria} aria-hidden="true" />
@@ -44,27 +45,31 @@ export default {
       </figure>
       <h2>¿Quién recibió los bitcoins?</h2>
       <p>
-        El otro participante del foro, Jeremy Sturdivant, usaba el apodo
-        «jercos». Aceptó los bitcoins de Laszlo y encargó las pizzas a una
-        pizzería. El local recibió el pago habitual por la comida. El acuerdo en
-        bitcoin ocurrió entre los dos usuarios.
+        Detrás del apodo «jercos» estaba Jeremy Sturdivant, otro usuario del
+        foro.{" "}
+        <strong>
+          Jeremy recibió los bitcoins de Laszlo y se encargó de pedir y pagar
+          las pizzas.
+        </strong>
       </p>
       <p>
-        Ese detalle cambia la historia. La pizzería podía participar sin saber
-        qué era Bitcoin. Alcanzaba con que otra persona aceptara los bitcoins a
-        cambio de resolver el pedido.
+        La pizzería podía cobrar en dólares como cualquier otro día. El
+        intercambio en bitcoin ocurrió entre los dos usuarios del foro.
       </p>
       <h2>¿Por qué se celebra todos los años?</h2>
       <p>
         Es tentador multiplicar esos 10.000 bitcoins por el precio de hoy. Pero
-        probá hacer la cuenta al revés. Si hubieras recibido los bitcoins en
-        2010, ¿qué habrías podido comprar con ellos al día siguiente?
+        en 2010, para usar bitcoin como dinero, primero había que encontrar a
+        alguien que lo aceptara. Si hubieras estado en el lugar de Jeremy, ¿qué
+        habrías podido comprar con esos bitcoins al día siguiente?
       </p>
       <p>
-        Cada 22 de mayo, el <strong>Bitcoin Pizza Day</strong> recuerda una de
-        las primeras compras de bienes físicos documentadas con bitcoin. El foro
-        sigue abierto para leerlo. Buscá la publicación número 11 y vas a
-        encontrar la respuesta de Laszlo, con la cena ya resuelta.
+        <strong>
+          Cada 22 de mayo, el Bitcoin Pizza Day recuerda una de las primeras
+          compras de bienes físicos documentadas con bitcoin.
+        </strong>{" "}
+        Todavía podés leer el intercambio. En el mensaje número 8, Laszlo se
+        pregunta si está ofreciendo poco. En el 11, ya tiene la cena en casa.
       </p>
     </>
   ),

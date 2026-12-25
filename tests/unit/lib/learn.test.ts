@@ -1,3 +1,4 @@
+import { renderToStaticMarkup } from "react-dom/server";
 import { existsSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { FAKE_AD_IDS } from "@/lib/fake-ads/ads";
@@ -32,6 +33,15 @@ describe("Learn editorial gates", () => {
       })
     ).toBe(false);
   });
+  it("pairs each English draft with an approved Spanish original", () => {
+    for (const translation of catalog.en) {
+      const original = catalog.es.find(
+        (article) => article.id === translation.id
+      );
+      expect(original?.status).toBe("approved");
+      expect(original?.category).toBe(translation.category);
+    }
+  });
   it("keeps ad IDs unique and backed by art", () => {
     expect(new Set(FAKE_AD_IDS).size).toBe(FAKE_AD_IDS.length);
     for (const id of FAKE_AD_IDS)
@@ -51,6 +61,13 @@ describe("Learn editorial gates", () => {
     it(`keeps ${locale} articles within three minutes and gives each a distinct share image`, () => {
       const images = new Set<string>();
       for (const article of catalog[locale]) {
+        const paragraphs =
+          renderToStaticMarkup(article.content).match(/<p>[\s\S]*?<\/p>/g) ??
+          [];
+        expect(
+          paragraphs.some((p) => p.includes("<strong>")),
+          article.id
+        ).toBe(true);
         expect(readingMinutes(article)).toBeLessThanOrEqual(3);
         expect(article.links.length).toBeGreaterThan(0);
         expect(existsSync("public/learn/" + article.category + ".webp")).toBe(

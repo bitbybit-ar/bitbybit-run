@@ -27,7 +27,7 @@
 .story .note {
   border-left: 5px solid var(--track-green);
 }
-.story .note strong,
+.story .note > strong,
 .story .dispatch strong {
   display: block;
   font: 700 1.25rem/1.25 var(--font-display);
