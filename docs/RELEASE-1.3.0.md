@@ -1,10 +1,12 @@
 # Release 1.3.0 — Fake Ads and Learn
 
-## Experience
+## Scope and experience
+
+Pista is the existing visual direction for BitByBit RUN. This release work covers the fake ad surfaces, their Gotcha routes and the new Learn section. Reuse Pista theme tokens, Pixelify Sans, Nunito Sans, existing buttons, card treatments and game assets in those surfaces. Keep the home page, shared navigation, footer, gameplay and unrelated pages outside this work.
 
 An ad opens its existing `/gotcha/<id>` page. Gotcha shows the reveal, a short explanation, and a primary **Learn more** action that opens the article for that ad. It also gives players a way back to the game. Use link copy that promises a concrete answer, with enough context around the CTA that people know what they will learn.
 
-Prototype and review three visual directions before production implementation. Arcade Posters keeps the game's arcade personality. Scam Museum treats the ad as an exhibit. Field Guide brings the warning signs forward with an editorial layout. Review desktop margin ads, the mobile sticky banner, the interstitial, Gotcha and the article template. Confirm that the reveal, primary action and return action are easy to find at each viewport. Respect motion preferences.
+Review two Gotcha layouts within Pista before production implementation. The compact card puts the ad art beside the reveal and CTA. The illustrated card stacks the same elements so the image has more space. Both use the same palette, type, controls and copy. Review the ad creative in desktop margins, the mobile sticky banner and the existing demo interstitial. Preserve each placement, its interaction rules and the interstitial skip behavior. Check that the reveal and choices are easy to find at each viewport. Respect motion preferences.
 
 The Learn landing page introduces the topics and links to articles. Inline article pages use a left topic index on desktop and an expandable index on mobile. Mark the active article and link related articles. Keep the reading section free of fake ads, including the mobile sticky banner. Show a localized **Last updated** date near the headline.
 
@@ -54,8 +56,8 @@ References: [Next.js metadata and OG images](https://nextjs.org/docs/app/getting
 
 ## Release gates
 
-- Ani reviews the clickable prototype and selects a visual direction before production implementation.
+- Ani reviews the Pista prototype and approves the affected layouts before production implementation.
 - All 18 ad IDs have exactly one approved article with reviewed ES and EN versions. Each Gotcha CTA opens the right article in the current locale.
 - Desktop ads, mobile banner, interstitial and Gotcha work through their normal entry points. Keyboard navigation, focus, contrast and the mobile article index are checked. Published article images and previews load independently.
-- Update the README and project tour for player-facing navigation, keep this document current for contributor and editorial workflows, and add release changes to the changelog when implemented.
+- Document the published ad-to-article flow and editorial workflow. Update the relevant README and project tour entries, and add the shipped changes to the changelog.
 - Prepare 1.3 on `codex/release-1.3.0`. Bring in 1.2.1 once it lands so release verification uses the final design baseline.
