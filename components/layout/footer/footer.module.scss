@@ -9,25 +9,23 @@
   max-width: $container-max-width;
   padding: 10px $container-padding;
   margin: auto;
-  display: flex;
+  display: grid;
+  grid-template-areas: "credit links zap";
+  grid-template-columns: 1fr auto auto;
+  reading-flow: grid-rows;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   font-size: 0.9rem;
   color: $color-text-secondary;
 }
 .credit {
-  display: flex;
-  align-items: center;
-  white-space: pre;
-  &::before {
-    content: "";
-    width: 24px;
-    height: 16px;
-    margin-right: 10px;
-    background: repeating-conic-gradient(currentColor 0 25%, transparent 0 50%)
-      0 0/8px 8px;
-    transform: skew(-10deg);
+  grid-area: credit;
+  line-height: 20px;
+
+  .link {
+    display: inline-block;
+    min-height: 0;
+    white-space: nowrap;
   }
 }
 .link {
@@ -43,9 +41,36 @@
   }
 }
 .links {
+  grid-area: links;
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: clamp(12px, 2.25vw, 24px);
+}
+.zap {
+  grid-area: zap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 40px;
+  padding: 0 8px;
+  border: 1px solid $color-border;
+  border-radius: $border-radius-sm;
+  background: transparent;
+  color: $color-text-primary;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+
+  svg {
+    display: block;
+  }
+
+  &:hover {
+    border-color: $color-primary;
+    color: $color-primary;
+  }
 }
 .bit {
   width: 7px;
@@ -58,10 +83,50 @@
 .link:nth-child(3) .bit {
   background: $color-highlight;
 }
+
+.zapDialog {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.zapQr {
+  max-width: 100%;
+  height: auto;
+  border-radius: $border-radius-xs;
+}
+
+.addressRow {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid $color-border;
+    border-radius: $border-radius-xs;
+    background: $color-bg;
+    color: $color-text-primary;
+    font: inherit;
+  }
+
+  button {
+    flex-shrink: 0;
+  }
+}
+
 @media (max-width: 700px) {
   .inner {
-    flex-direction: column;
-    gap: 0;
+    grid-template-areas:
+      "credit zap"
+      "links links";
+    grid-template-columns: minmax(0, auto) auto;
+    justify-content: center;
+    gap: 0 8px;
     padding: 8px 10px;
     font-size: 0.85rem;
   }
