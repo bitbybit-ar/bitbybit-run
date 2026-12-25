@@ -17,7 +17,7 @@ Run `npm run dev` and open the Spanish index at `/learn`. Review one complete Sp
 | Article           | Spanish                                                                           | English                                                                                       |
 | ----------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Recovery phrase   | [Approved](http://localhost:3000/learn/cloud-seed) · Ani · 2026-12-25 · `3ed9bbc` | [Translation verified](http://localhost:3000/en/learn/cloud-seed) · 2026-12-25 · ES `3ed9bbc` |
-| Bitcoin Pizza Day | [Awaiting review](http://localhost:3000/learn/btc-pizza)                          | Pending Spanish approval                                                                      |
+| Bitcoin Pizza Day | [Approved](http://localhost:3000/learn/btc-pizza) · Ani · 2026-12-25 · `1453fd0`  | [Translation verified](http://localhost:3000/en/learn/btc-pizza) · 2026-12-25 · ES `1453fd0`  |
 | NIP-05            | [Awaiting review](http://localhost:3000/learn/nostr-verify)                       | Pending Spanish approval                                                                      |
 | Fake prizes       | [Awaiting review](http://localhost:3000/learn/free-bitcoin)                       | Pending Spanish approval                                                                      |
 

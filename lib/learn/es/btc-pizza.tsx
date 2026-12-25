@@ -6,7 +6,7 @@ export default {
   name: "Bitcoin Pizza Day",
   category: "history",
   updated: "2026-12-25",
-  status: "draft",
+  status: "approved",
   headline: "Esa pizza salió carísima",
   reveal:
     "El anuncio era una broma. El intercambio de 10.000 bitcoins por dos pizzas ocurrió de verdad en 2010.",
