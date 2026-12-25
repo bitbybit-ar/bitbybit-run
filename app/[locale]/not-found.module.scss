@@ -1,3 +1,4 @@
+@use "@/styles/race";
 @use "@/styles/colors" as *;
 @use "@/styles/spacing" as *;
 @use "@/styles/typography" as *;
@@ -32,10 +33,40 @@
   text-shadow: 4px 4px 0 $pixel-shadow;
 }
 
-.runner {
-  font-size: clamp(2.5rem, 9vw, 4rem);
-  line-height: 1;
-  animation: dash 1.6s ease-in-out infinite;
+.scene {
+  @include race.day;
+  position: relative;
+  width: min(100%, 340px);
+  height: 152px;
+  overflow: hidden;
+  background: linear-gradient(#76ccff, #fff5cd 56%, var(--grass) 56%);
+  border: 3px solid $arcade-edge;
+  border-radius: $border-radius-md;
+  box-shadow: $card-shadow;
+}
+
+.track {
+  position: absolute;
+  inset: 56% 55% 0 0;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--stripe) 0 4%,
+    var(--track) 4% 32%
+  );
+  transform: skewX(-35deg);
+}
+
+.lost {
+  --runner-size: 88px;
+  position: absolute;
+  right: 12%;
+  bottom: 10px;
+  span {
+    display: block;
+    transform: translateX(30%) rotate(12deg);
+    color: #1a1230;
+    font: bold 32px/1 $font-display;
+  }
 }
 
 .title {
@@ -56,16 +87,4 @@
 
 .actions {
   margin-top: $spacing-12;
-}
-
-@keyframes dash {
-  50% {
-    transform: translateX(8px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .runner {
-    animation: none;
-  }
 }

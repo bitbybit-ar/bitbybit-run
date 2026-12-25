@@ -13,6 +13,8 @@
     "signOut": "Cerrar sesión",
     "account": "Cuenta",
     "syncProfile": "Sincronizar perfil de Nostr",
+    "synced": "Perfil actualizado.",
+    "syncFailed": "No se pudo sincronizar el perfil. Volvé a intentar.",
     "syncing": "Sincronizando…",
     "leaderboard": "Ranking"
   },

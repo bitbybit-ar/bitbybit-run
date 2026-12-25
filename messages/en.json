@@ -13,6 +13,8 @@
     "signOut": "Sign out",
     "account": "Account",
     "syncProfile": "Sync profile from Nostr",
+    "synced": "Profile updated.",
+    "syncFailed": "Couldn’t sync your profile. Try again.",
     "syncing": "Syncing…",
     "leaderboard": "Leaderboard"
   },

@@ -10,8 +10,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] — 2026-12-25
+
+### Fixed
+
+- Preserve saved Nostr profile fields when relays return no usable data.
+  Report synchronization failures and refresh the account menu on success.
+- Hide the install prompt while racing or editing text on mobile.
+- Restore the developer tip encoder and localized footer labels.
+- Correct Sass font declarations in How to play and retire the unused Polaroid.
+
 ### Changed
 
+- Use the shared Nostr avatar for the account menu and Pista reconnect card.
+- Show a lost T-Rex on the 404 page and all four runners in localized social previews.
 - Credit BitByBit and La Crypta in the compact footer, with links to both
   teams and a Lightning tip button for the developer.
 - Show the demo finish in the same postcard scene as multiplayer, with

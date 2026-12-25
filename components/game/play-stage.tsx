@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
+import { PlayerAvatar } from "@/components/common/player-avatar/player-avatar";
 import { GameHeader } from "./game-header/game-header";
 import { GameCanvas } from "./game-canvas";
 import { GameControls } from "./game-controls";
@@ -175,7 +176,11 @@ function ReconnectStage({ currentUser }: { currentUser: CurrentUser }) {
 
   return (
     <div className={styles.reconnect}>
-      <p className={styles.reconnectTitle}>{t("reconnect.title")}</p>
+      <div className={styles.identity}>
+        <PlayerAvatar name={currentUser.name} url={currentUser.avatarUrl} />
+        <strong>{currentUser.name}</strong>
+      </div>
+      <h2 className={styles.reconnectTitle}>{t("reconnect.title")}</h2>
       <p className={styles.reconnectText}>{t("reconnect.text")}</p>
       <div className={styles.reconnectActions}>
         <Button type="button" size="lg" onClick={reconnect} disabled={busy}>
@@ -185,6 +190,7 @@ function ReconnectStage({ currentUser }: { currentUser: CurrentUser }) {
           type="button"
           variant="outline"
           size="lg"
+          disabled={busy}
           onClick={() => setPractice(true)}
         >
           {t("reconnect.practice")}
