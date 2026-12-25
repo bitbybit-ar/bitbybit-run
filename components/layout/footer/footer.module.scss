@@ -86,6 +86,7 @@
 
 .zapDialog {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: 12px;
   text-align: center;
@@ -137,5 +138,12 @@
   }
   .link {
     gap: 5px;
+  }
+}
+
+@media (max-width: 370px) {
+  .addressRow {
+    flex-direction: column;
+    align-items: stretch;
   }
 }
