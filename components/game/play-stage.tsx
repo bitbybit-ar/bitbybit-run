@@ -20,7 +20,7 @@ import { MatchResults } from "./match-results";
 import { RaceFinishBanner } from "./race-finish-banner";
 import { MatchProvider, useMatchContext } from "./match-provider";
 import { InterstitialAd } from "./interstitial-ad";
-import { Modal } from "@/components/ui/modal";
+import { FinishScene, useRaceTime } from "./finish-scene";
 import { Button } from "@/components/ui/button/button";
 import { useSignerContext } from "@/lib/contexts/signer-context";
 import { useActiveMatch } from "@/lib/contexts/active-match-context";
@@ -481,70 +481,84 @@ function LocalStage({
   );
 }
 
-/** Free single-player demo: no match, finish invites sign-in. */
+/** Unmount Phaser at the finish so neither taps nor R can restart behind the ad. */
 function DemoStage() {
-  const tDemo = useTranslations("demo");
-  const [finish, setFinish] = useState<FinishResult | null>(null);
-  const [showAd, setShowAd] = useState(false);
-  // Bumped to remount GameCanvas (Phaser builds on mount) for a fresh round.
-  const [runId, setRunId] = useState(0);
+  const t = useTranslations("demo");
+  const formatTime = useRaceTime();
+  const character = getCharacter("default");
+  const [stage, setStage] = useState<"race" | FinishResult | "ad">("race");
+  const panel = useRef<HTMLDivElement>(null);
+  const previous = useRef(stage);
+
+  useEffect(() => {
+    if (stage !== previous.current) panel.current?.focus();
+    previous.current = stage;
+  }, [stage]);
+
+  if (stage === "ad") {
+    return <InterstitialAd onDone={() => setStage("race")} />;
+  }
+
+  if (stage === "race") {
+    return (
+      <div
+        ref={panel}
+        className={styles.wrap}
+        tabIndex={-1}
+        role="region"
+        aria-label={t("phase")}
+      >
+        <GameCanvas character={character} onFinish={setStage} />
+        <GameControls />
+      </div>
+    );
+  }
 
   return (
-    <div className={styles.wrap}>
-      <GameCanvas
-        key={runId}
-        character={getCharacter("default")}
-        onFinish={setFinish}
+    <div
+      ref={panel}
+      className={styles.demo}
+      role="region"
+      aria-label={t("finishTitle")}
+      tabIndex={-1}
+      onKeyDown={(event) => {
+        if (
+          event.key.toLowerCase() === "r" &&
+          !event.repeat &&
+          !event.ctrlKey &&
+          !event.metaKey &&
+          !event.altKey
+        ) {
+          setStage("ad");
+        }
+      }}
+    >
+      <FinishScene
+        title={t("finishTitle")}
+        character={character}
+        time={formatTime(stage.time)}
+        points={stage.points}
+        celebrate
       />
-      <GameControls />
-
-      {finish && (
-        <Modal
-          onClose={() => setFinish(null)}
-          title={tDemo("finishTitle")}
-          ariaLabel={tDemo("finishTitle")}
-          size="sm"
-        >
-          <div className={styles.invite}>
-            <p className={styles.inviteStats}>
-              {finish.time.toFixed(1)}s · {finish.points} pts
-            </p>
-            <p className={styles.inviteText}>{tDemo("finishText")}</p>
-            <div className={styles.inviteActions}>
-              <Button
-                href={{ pathname: "/sign-in", query: { next: "/play" } }}
-                size="lg"
-              >
-                {tDemo("login")}
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="lg"
-                onClick={() => {
-                  // Swap the finish modal for the ad so they don't stack.
-                  setFinish(null);
-                  setShowAd(true);
-                }}
-              >
-                {tDemo("keepPlaying")}
-              </Button>
-            </div>
-          </div>
-        </Modal>
-      )}
-
-      {showAd && (
-        <InterstitialAd
-          onDone={() => {
-            // Dismissing the ad ends the round: close everything and remount
-            // the canvas so a brand-new race starts from the line.
-            setShowAd(false);
-            setFinish(null);
-            setRunId((n) => n + 1);
-          }}
-        />
-      )}
+      <div className={styles.invite}>
+        <p className={styles.inviteText}>{t("finishText")}</p>
+        <div className={styles.inviteActions}>
+          <Button
+            href={{ pathname: "/sign-in", query: { next: "/play" } }}
+            size="lg"
+          >
+            {t("login")}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="lg"
+            onClick={() => setStage("ad")}
+          >
+            {t("keepPlaying")}
+          </Button>
+        </div>
+      </div>
     </div>
   );
 }

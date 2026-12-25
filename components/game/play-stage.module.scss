@@ -63,32 +63,40 @@
   justify-content: center;
 }
 
-// Demo finish → login-invite modal body.
-.invite {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: $spacing-16;
-  text-align: center;
+.demo {
+  width: min(100%, 540px);
+  min-width: 0;
+  container-type: inline-size;
+  padding: 16px 4px 24px;
+  display: grid;
+  gap: 18px;
+  border-radius: 16px;
 }
 
-.inviteStats {
-  margin: 0;
-  font-family: $font-display;
-  font-size: $font-size-lg;
-  color: $color-text-primary;
+.invite {
+  padding: 20px 16px;
+  text-align: center;
+  border-radius: 16px;
+  border: 2px solid $arcade-edge;
+  box-shadow: 3px 4px $arcade-edge;
+  background: $color-surface;
 }
 
 .inviteText {
-  margin: 0;
-  font-size: $font-size-base;
-  color: $color-text-secondary;
-  line-height: $line-height-base;
+  margin: 0 auto 16px;
+  max-width: 34ch;
+  font-weight: 700;
+  text-wrap: balance;
 }
 
 .inviteActions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
   gap: $spacing-12;
-  justify-content: center;
+}
+
+@container (max-width: 420px) {
+  .inviteActions {
+    grid-template-columns: 1fr;
+  }
 }

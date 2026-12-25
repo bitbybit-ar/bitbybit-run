@@ -14,6 +14,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Credit BitByBit and La Crypta in the compact footer, with links to both
   teams and a Lightning tip button for the developer.
+- Show the demo finish in the same postcard scene as multiplayer, with
+  Sprinter, a checkered flag, localized time and points.
+- Route demo replays through the five-second parody ad, including the R
+  shortcut. Keep focus inside the ad and allow Escape once the timer ends.
 
 ## [1.2.0] — 2026-12-24
 
