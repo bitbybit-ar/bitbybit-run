@@ -13,7 +13,7 @@ export default {
   hook: "¿Cómo recuperás el acceso si perdés el celular?",
   title: "Para qué sirve la frase de recuperación",
   description:
-    "Qué diferencia hay entre crear y restaurar una billetera de Bitcoin, qué protege el PIN y cómo cuidar tu frase de recuperación.",
+    "Cómo restaurar una billetera de Bitcoin, cuándo necesitás la passphrase, qué protege el PIN y cómo cuidar tu frase de recuperación.",
   intro:
     "Se te rompe el celular. Comprás otro, instalás la misma billetera y ves un saldo de cero. Antes de pensar que perdiste tus bitcoins, fijate si abriste la misma billetera.",
   content: (
@@ -28,8 +28,8 @@ export default {
       <p>
         Muchas billeteras te muestran una lista de palabras cuando las
         configurás. Esa lista se llama <strong>frase de recuperación</strong>,
-        frase semilla o <em>seed</em>. Las palabras y su orden permiten volver a
-        generar las claves de la billetera original.
+        frase semilla o <em>seed</em>. Para recuperar tus claves, importa tanto
+        qué palabras anotás como el orden en que las anotás.
       </p>
       <figure className={styles["two-paths"]}>
         <div>
@@ -47,26 +47,47 @@ export default {
           El nombre de cada opción varía.
         </figcaption>
       </figure>
-      <h2>¿Y si tengo un PIN?</h2>
+      <h2>
+        ¿Qué es una <em>passphrase</em>?
+      </h2>
       <p>
-        Imaginá que alguien encuentra una foto de tu frase. Aunque desconozca el
-        PIN que usás para abrir la app en tu celular, podría restaurar una
-        billetera básica en otro dispositivo. El PIN protege el acceso a la app
-        en ese dispositivo. Para restaurar la billetera en otro, lo que cuenta
-        es el respaldo.
+        Algunas billeteras te permiten elegir una contraseña adicional llamada{" "}
+        <em>passphrase</em>. Es opcional. Al combinarla con las palabras de tu
+        frase de recuperación, obtenés una billetera distinta, con sus propias
+        claves y su propio saldo.
       </p>
       <p>
-        Algunas configuraciones requieren algo más. Si elegiste una contraseña
-        adicional para la recuperación, llamada <em>passphrase</em>, también vas
-        a necesitarla. Si dividiste el respaldo en varias partes, revisá cuántas
-        te pide tu configuración.
+        Volvamos al celular nuevo. Si usabas una <em>passphrase</em> y al
+        restaurar ingresás solo las palabras, vas a abrir otra billetera. Eso
+        puede explicar por qué ves un saldo de cero.
+      </p>
+      <p>
+        Para volver a la que usabas, necesitás{" "}
+        <strong>
+          las palabras y la <em>passphrase</em> exacta
+        </strong>
+        . Una mayúscula o un espacio de más pueden llevarte a otra billetera sin
+        que aparezca un mensaje de error. Si la olvidás, las palabras solas no
+        alcanzan para recuperar el acceso.
+      </p>
+      <h2>¿Y si tengo un PIN?</h2>
+      <p>
+        El PIN que usás para abrir la app protege el acceso en ese celular. Si
+        cambiás de equipo, el PIN de la app anterior no reemplaza la{" "}
+        <em>passphrase</em> ni las palabras de recuperación.
+      </p>
+      <p>
+        Imaginá que alguien encuentra una foto de tus palabras. Si usabas la
+        billetera sin <em>passphrase</em>, esa persona podría restaurarla en su
+        propio celular sin conocer tu PIN.
       </p>
       <h2>Cómo guardar una copia que te sirva</h2>
       <p>
         Seguí las instrucciones de tu billetera. Si te indica anotar las
         palabras, copialas en orden y guardalas en un lugar privado, protegido
         del agua y del fuego. Si la app ofrece una prueba de respaldo, usala
-        mientras todavía tenés acceso.
+        mientras todavía tenés acceso. Si dividiste el respaldo en varias
+        partes, revisá cuántas te pide tu configuración.
       </p>
       <aside className={styles["note"]}>
         <strong>La pista del anuncio</strong>
@@ -86,6 +107,12 @@ export default {
       lang: "EN",
       url: "https://trezor.io/learn/security-privacy/personal-security-standards/understanding-trezor-wallet-backups-12-20-or-24-words",
       photo: "/learn/trezor-source.webp",
+    },
+    {
+      site: "Trezor",
+      title: "Qué es una passphrase",
+      lang: "EN",
+      url: "https://trezor.io/guides/backups-recovery/advanced-wallets/what-is-a-passphrase",
     },
     {
       site: "Bitcoin.org",
