@@ -1,6 +1,12 @@
 // @vitest-environment node
 import { describe, it, expect } from "vitest";
-import { lnurlpUrl, callbackWithAmount, ZAP_SATS } from "@/lib/lightning/zap";
+import { bech32 } from "@scure/base";
+import {
+  callbackWithAmount,
+  encodeLnurlPay,
+  lnurlpUrl,
+  ZAP_SATS,
+} from "@/lib/lightning/zap";
 
 describe("lightning/zap lnurlpUrl", () => {
   it("maps a Lightning address to its well-known LNURL-pay URL", () => {
@@ -26,6 +32,18 @@ describe("lightning/zap lnurlpUrl", () => {
     ]) {
       expect(() => lnurlpUrl(bad)).toThrow("invalid_lud16");
     }
+  });
+});
+
+describe("lightning/zap encodeLnurlPay", () => {
+  it("encodes the payment endpoint for wallets, including URLs over 90 characters", () => {
+    const code = encodeLnurlPay("runner@payments.example.com");
+    expect(code.length).toBeGreaterThan(90);
+    expect(code).toMatch(/^LNURL1[0-9A-Z]+$/);
+    const { bytes } = bech32.decodeToBytes(code, false);
+    expect(new TextDecoder().decode(bytes)).toBe(
+      "https://payments.example.com/.well-known/lnurlp/runner"
+    );
   });
 });
 
