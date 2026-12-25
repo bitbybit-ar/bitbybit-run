@@ -10,6 +10,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Credit BitByBit and La Crypta in the compact footer, with links to both
+  teams and a Lightning tip button for the developer.
+
 ## [1.2.0] — 2026-12-24
 
 ### Added
