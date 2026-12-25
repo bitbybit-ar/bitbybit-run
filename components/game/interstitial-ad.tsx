@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { track } from "@/lib/analytics";
 
 import { useEffect, useRef, useState } from "react";
@@ -87,9 +88,14 @@ export function InterstitialAd({ onDone }: { onDone: () => void }) {
           className={styles.creative}
           aria-label={t(`ads.${ad.id}.title`)}
         >
-          <span className={styles.emoji} aria-hidden="true">
-            {ad.emoji}
-          </span>
+          <Image
+            src={"/ads/" + ad.id + ".png"}
+            alt=""
+            className={styles.art}
+            unoptimized
+            width={240}
+            height={240}
+          />
           <span className={styles.title}>{t(`ads.${ad.id}.title`)}</span>
         </Link>
 

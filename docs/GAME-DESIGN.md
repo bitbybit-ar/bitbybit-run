@@ -291,24 +291,13 @@ any of them and we'll happily tell you so.
 
 ### How they work
 
-- **Where they live:** rendered once from the shared layout
-  (`components/layout/fake-ads`) so the spam follows you everywhere. On desktop
-  they pin to the left/right margins; on a narrow screen they collapse to one
-  classic sticky bottom banner. The visual catalog of ~18 ads lives in
-  `lib/fake-ads/ads.ts` (emoji "creative", corner sticker, accent color); all the
-  copy is i18n (`fakeAds` namespace, EN + ES), so the jokes are localized.
+- The desktop rails and mobile banner share a pool of 18 ads. Each ID maps to pixel artwork under `public/ads` and localized copy in `fakeAds`. Gotcha and Learn hide the ads while the player reads.
 - **The interstitial:** when you tap "keep playing" in the demo, a fake
   full-screen ad drops in with a bogus **"Skip in 5…4…3…"** countdown that gates
   the ✕ — the exact dark pattern mobile games use to make you watch ads. The
   close button only unlocks when the timer hits zero
   (`components/game/interstitial-ad.tsx`). It's annoying _on purpose_.
-- **Click anything → the "Gotcha" page:** every banner links to `/gotcha/<slug>`,
-  a pre-rendered gag page (`app/[locale]/gotcha/[slug]/page.tsx`). It throws up a
-  🎣, a punchline tailored to that scam ("Spoiler: nobody doubles your BTC 💸",
-  "Elon doesn't know you 🚀", "The JPG is still free with right-click 🖱️"), and a
-  gentle disclaimer: _"This was a fake ad. No sats were harmed."_ Then it points
-  you back home or to the rules. These pages are `robots: noindex` so the gags
-  never leak into real search results.
+- Every ad links to `/gotcha/<slug>` for the fish reveal, punchline and disclaimer. A matching article adds **Learn more**. Unmatched cases offer the existing game guide. Gotcha pages stay out of search results.
 - **They respawn (because spam always does):** closing a banner plays a slide-out,
   and after a beat a fresh ad from the pool slides into the empty slot. Dismissals
   are remembered per session (`sessionStorage`). The spam only truly dies once

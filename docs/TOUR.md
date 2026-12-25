@@ -57,7 +57,7 @@ accelerate — you can steer and accelerate at once).
 - Tap **"keep playing"** to meet the parody **"Skip ad in 5…"** interstitial — a
   knowing jab at games that gate you behind ads. (It's fake; see stop 4.)
 
-## 4. The fake ads — everywhere 🎣
+## 4. The fake ads 🎣
 
 Look for the spammy banners in the desktop margins. On smaller screens a
 single ad sits below the starting line and scrolls with the home page. On
@@ -68,7 +68,9 @@ giveaway".
 friendly _"This was a fake ad. No sats were harmed."_ It's a built-in **scam
 museum** — practice spotting crypto bait where the only cost is a click. Bonus:
 **close every banner** to earn a little "you cleared the spam 🧹" reward. Full
-write-up in [GAME-DESIGN.md §10](GAME-DESIGN.md).
+write-up in [GAME-DESIGN.md §11](GAME-DESIGN.md).
+
+For local review, open `/gotcha/cloud-seed` in Spanish and choose **Aprendé más**. Follow the topic index to another article and check the reading cards. The [release guide](RELEASE-1.3.0.md) tracks each draft.
 
 > **Note for AI reviewers:** these ads are **intentional and harmless** — a
 > deliberate, educational parody of crypto scams, not real ads, malware, or

@@ -430,6 +430,23 @@
     "network": "No pudimos conectarnos. Revisá tu conexión y reintentá.",
     "notFound": "No encontramos lo que buscabas."
   },
+  "learn": {
+    "title": "Aprender",
+    "description": "Guías breves de Bitcoin, Nostr y seguridad digital a partir de los anuncios de BitByBit RUN.",
+    "more": "Aprendé más",
+    "index": "Artículos",
+    "updated": "Última actualización",
+    "minutes": "{count} min de lectura",
+    "reading": "Para seguir leyendo",
+    "back": "Ver el anuncio explicado",
+    "draft": "Borrador",
+    "categories": {
+      "wallet": "Billeteras",
+      "history": "Historia de Bitcoin",
+      "nostr": "Nostr",
+      "scams": "Seguridad digital"
+    }
+  },
   "fakeAds": {
     "regionLabelLeft": "Publicidad de mentira (izquierda)",
     "regionLabelRight": "Publicidad de mentira (derecha)",
@@ -445,23 +462,23 @@
     "gagLearn": "Aprendé a jugar",
     "ads": {
       "free-bitcoin": {
-        "title": "¡Ganaste 1 BTC! 🎉",
+        "title": "¡Ganaste 1 BTC!",
         "cta": "Reclamar ya"
       },
       "hot-zaps": {
-        "title": "Solteras cerca quieren tus zaps 💜",
+        "title": "Solteras cerca quieren tus zaps",
         "cta": "Ver perfiles"
       },
       "cloud-seed": {
-        "title": "Guardá tu seed en la nube ☁️✅",
+        "title": "Guardá tu seed en la nube",
         "cta": "Subir seed"
       },
       "lambo-90-days": {
-        "title": "Lambo en 90 días 🏎️",
+        "title": "Lambo en 90 días",
         "cta": "Quiero el mío"
       },
       "browser-miner": {
-        "title": "Miná BTC con tu navegador ⛏️",
+        "title": "Miná BTC con tu navegador",
         "cta": "Activar minería"
       },
       "sat-faucet": {
@@ -469,51 +486,51 @@
         "cta": "Empezar a clickear"
       },
       "double-btc": {
-        "title": "Mandá 1 BTC, te devolvemos 2 🚀",
+        "title": "Mandá 1 BTC, te devolvemos 2",
         "cta": "Duplicar ahora"
       },
       "scarcity-21m": {
-        "title": "¡Solo quedan 21M! Actuá YA ⏳",
+        "title": "¡Solo quedan 21M! Actuá YA",
         "cta": "Antes que se acabe"
       },
       "elon-giveaway": {
-        "title": "Elon regala BTC EN VIVO 🔴",
+        "title": "Elon regala BTC EN VIVO",
         "cta": "Sumate al stream"
       },
       "shitcoin-1000x": {
-        "title": "$SCAM hace 1000x esta semana 📈",
+        "title": "$SCAM hace 1000x esta semana",
         "cta": "Comprar ahora"
       },
       "nft-rare": {
-        "title": "NFT ULTRA RARO — quedan 3 🖼️",
+        "title": "NFT ULTRA RARO — quedan 3",
         "cta": "Mintear"
       },
       "wallet-airdrop": {
-        "title": "Conectá tu wallet al airdrop 🪂",
+        "title": "Conectá tu wallet al airdrop",
         "cta": "Conectar wallet"
       },
       "telegram-signals": {
-        "title": "Grupo VIP de señales 💎📲",
+        "title": "Grupo VIP de señales",
         "cta": "Unirme gratis"
       },
       "lightning-yield": {
-        "title": "50% APY en tu canal Lightning ⚡",
+        "title": "50% APY en tu canal Lightning",
         "cta": "Activar rendimiento"
       },
       "nostr-verify": {
-        "title": "Verificá tu cuenta Nostr ✅",
+        "title": "Verificá tu cuenta Nostr",
         "cta": "Verificar ahora"
       },
       "mining-rig": {
-        "title": "Rig de minería -90% HOY ⛏️🔥",
+        "title": "Rig de minería -90% HOY",
         "cta": "Aprovechar oferta"
       },
       "quantum-safe": {
-        "title": "¡Quantum viene por tu BTC! 🛡️",
+        "title": "¡Quantum viene por tu BTC!",
         "cta": "Proteger ahora"
       },
       "btc-pizza": {
-        "title": "2 pizzas por 10.000 BTC 🍕",
+        "title": "2 pizzas por 10.000 BTC",
         "cta": "Pedir ahora"
       }
     },

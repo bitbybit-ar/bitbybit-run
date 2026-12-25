@@ -10,6 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Add a Learn reader, topic navigation, illustrated references and per-article share images. Four Spanish drafts are available for local review.
+
+### Changed
+
+- Update the 18 fake ads with pixel illustrations and use an animated fish reveal on Gotcha pages.
+
 ## [1.2.1] — 2026-12-25
 
 ### Fixed

@@ -6,9 +6,24 @@ Pista is the existing visual direction for BitByBit RUN. This release work cover
 
 An ad opens its existing `/gotcha/<id>` page. Gotcha shows the reveal, a short explanation, and a primary **Learn more** action that opens the article for that ad. It also gives players a way back to the game. Use link copy that promises a concrete answer, with enough context around the CTA that people know what they will learn.
 
-Review two Gotcha layouts within Pista before production implementation. The compact card puts the fish and hook illustration beside the reveal and CTA. The illustrated card stacks the same elements so the image has more space. Both use the same palette, type, controls and copy. Review the ad creative in desktop margins, the mobile sticky banner and the existing demo interstitial. Preserve each placement, its interaction rules and the interstitial skip behavior. Check that the reveal and choices are easy to find at each viewport. Use a separate fish illustration for the reveal. Animate the splash and the glint on the hook briefly, keeping the explanation and actions immediately available. Show the still frame when reduced motion is enabled.
+Gotcha places the fish next to the explanation on desktop and above it on narrow screens. A short splash and hook glint play on entry when motion is enabled. Keep the desktop margins, mobile banner and timed demo interstitial accessible by keyboard.
 
 The Learn landing page introduces the topics and links to articles. Inline article pages use a left topic index on desktop and an expandable index on mobile. Mark the active article and link related articles. Keep the reading section free of fake ads, including the mobile sticky banner. Show a localized **Last updated** date near the headline.
+
+## Reviewing the first articles
+
+Run `npm run dev` and open the Spanish index at `/learn`. Review one complete Spanish draft and its sources before translating it. The same slug opens the reveal under `/gotcha/` and the share image under `/es/learn/<slug>/share.png`. Draft routes are available only in development. The public build omits Learn links, pages, social images and sitemap entries until the release gate passes.
+
+| Spanish draft     | Review URL                                           | Status          |
+| ----------------- | ---------------------------------------------------- | --------------- |
+| Recovery phrase   | [Cloud Seed](http://localhost:3000/learn/cloud-seed) | Awaiting review |
+| Bitcoin Pizza Day | [Pizza](http://localhost:3000/learn/btc-pizza)       | Awaiting review |
+| NIP-05            | [Nostr](http://localhost:3000/learn/nostr-verify)    | Awaiting review |
+| Fake prizes       | [Giveaway](http://localhost:3000/learn/free-bitcoin) | Awaiting review |
+
+The catalog in `lib/learn/catalog.ts` pairs each article with its existing ad ID. Each locale has a separate file per article. Record approval in the review table with the reviewed revision, date and locale. Change only that locale's status to `approved`. Mark changed content as a draft again during review. Set the first publication date in the release commit once the 18 pairs are approved. Check the update dates against the actual publication date. The release check requires an approved original and translation for every ID.
+
+The current illustrations use original pixel art. The two local source thumbnails show the Nostr.how Snort profile example and the Trezor multi-share illustration from their linked guides. Confirm publication rights during review or remove the optional photo to use category art.
 
 ## Article inventory
 
@@ -64,8 +79,8 @@ References: [Next.js metadata and OG images](https://nextjs.org/docs/app/getting
 
 ## Release gates
 
-- Ani reviews the Pista prototype and approves the affected layouts before production implementation.
+- Review the implemented Pista layouts on desktop and mobile before release.
 - All 18 ad IDs have exactly one approved article with reviewed ES and EN versions. Each Gotcha CTA opens the right article in the current locale.
 - Desktop ads, mobile banner, interstitial and Gotcha work through their normal entry points. Keyboard navigation, focus, contrast and the mobile article index are checked. Published article images and previews load independently.
 - Document the published ad-to-article flow and editorial workflow. Update the relevant README and project tour entries, and add the shipped changes to the changelog.
-- Prepare 1.3 on `codex/release-1.3.0`. Bring in 1.2.1 once it lands so release verification uses the final design baseline.
+- Use the v1.2.1 baseline and the compact zap dialog fix on the 1.3 branch.
