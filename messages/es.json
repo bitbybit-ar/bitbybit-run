@@ -213,7 +213,14 @@
     "arena": "BitByBit Arena",
     "github": "GitHub",
     "githubAria": "Ver el código en GitHub",
-    "credit": "Un proyecto de <studio>BitByBit</studio>"
+    "credit": "Hecho por <studio>BitByBit</studio> y <crypta>La Crypta</crypta>",
+    "zap": "Zapeá a la dev",
+    "zapHint": "Escaneá el QR con una billetera Lightning y elegí cuántos sats enviar.",
+    "zapQr": "Código QR de pago Lightning para {address}",
+    "zapAddress": "Dirección Lightning",
+    "zapCopy": "Copiar",
+    "zapCopied": "¡Copiado!",
+    "zapOpenWallet": "Abrir billetera Lightning"
   },
   "game": {
     "go": "¡YA!",
