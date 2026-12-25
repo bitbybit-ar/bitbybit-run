@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] — 2026-12-24
+
 ### Added
 
 - Search open races by name or host, refresh the list from Nostr and see
@@ -35,6 +37,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   when the server is unreachable.
 
 ### Changed
+
+- Keep the same finish scene, Nostr avatars and runner progress bars as live
+  standings become final. Show the first finisher above the track.
 
 - Celebrate the winning runner in Postal, with Nostr avatars in the standings
   and an inline Lightning tip form for the other players.
@@ -263,5 +268,6 @@ ships in 1.0.0.
   below the overhead crowd signs and wraps long lines onto a second line, so both
   stay fully readable (desktop is unchanged).
 
+[1.2.0]: https://github.com/bitbybit-ar/bitbybit-run/releases/tag/v1.2.0
 [1.1.0]: https://github.com/bitbybit-ar/bitbybit-run/releases/tag/v1.1.0
 [1.0.0]: https://github.com/bitbybit-ar/bitbybit-run/releases/tag/v1.0.0
