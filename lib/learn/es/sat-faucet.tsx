@@ -6,7 +6,7 @@ export default {
   name: "La trampa de los sats gratis",
   category: "scams",
   updated: "2026-12-28",
-  status: "draft",
+  status: "approved",
   headline: "Te ahorramos 4.586 clics",
   reveal:
     "Este anuncio era una simulación. En una estafa de tareas, primero te piden clics. Después te piden plata.",
