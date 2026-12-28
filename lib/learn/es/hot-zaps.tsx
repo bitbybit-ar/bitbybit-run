@@ -13,7 +13,7 @@ export default {
   hook: "¿Qué pasa con tus bitcoins cuando mandás un zap?",
   title: "¿Qué pasa cuando mandás un zap en Nostr?",
   description:
-    "Aprendé cómo se envían las propinas en bitcoin por Nostr, qué puede quedar a la vista y cómo reconocer un perfil que te presiona para que pagues.",
+    "Aprendé cómo se envían las propinas en bitcoin por Nostr, quién puede leer el mensaje de tu zap y cómo reconocer un perfil que te presiona para que pagues.",
   intro:
     "Alguien del club publicó un mapa con los bebederos que hay a lo largo de tu recorrido. Querés agradecerle. Al lado del corazón ves un rayito. ¿Qué pasa si lo tocás?",
   content: (
@@ -52,28 +52,32 @@ export default {
           Antes de tocar el rayo, revisá el monto y a quién le vas a pagar.
         </strong>
       </p>
-      <h2>¿Quién puede ver tu zap?</h2>
+      <h2>¿Quién puede leer el mensaje de tu zap?</h2>
       <p>
-        Cuando se completa el pago, el servicio que lo recibe puede publicar un
-        recibo en Nostr. Así, otras personas pueden ver que el mapa recibió una
-        propina.{" "}
-        <strong>
-          Si el zap es público, también pueden ver tu perfil, el monto y el
-          comentario que agregaste.
-        </strong>
+        Cuando mandás un zap público,{" "}
+        <strong>el mensaje también es público.</strong> Aunque se lo escribas a
+        una sola persona, cualquiera puede leerlo. También puede ver tu perfil y
+        el monto que enviaste.
       </p>
+      <aside className={styles.note}>
+        <p>
+          <strong>No incluyas datos personales en el mensaje de un zap.</strong>{" "}
+          Evitá compartir tu teléfono, tu dirección, tus horarios o los lugares
+          que frecuentás.
+        </p>
+      </aside>
       <p>
-        Por eso, si querés agradecerle a quien hizo el mapa, pensá qué datos
-        dejás a la vista. Con «¡Gracias por el mapa!» alcanza. Si agregás «Paso
-        por ahí todos los martes a las siete», también estás contando tu rutina.
+        Para agradecerle a quien hizo el mapa, con «¡Gracias por el mapa!»
+        alcanza. Si agregás «Paso por ese bebedero todos los martes a las
+        siete», le estás diciendo a cualquiera dónde y cuándo encontrarte.
       </p>
       <h2>¿Y si alguien te pide un zap para conocerte?</h2>
       <p>
-        Después de comentar en el mapa, te escribe un perfil con la foto de
-        alguien corriendo.
+        Después de que mandás el zap con el mensaje «¡Gracias por el mapa!»,
+        recibís un mensaje privado de alguien que no conocés.
       </p>
       <figure className={styles.inbox}>
-        <figcaption>Mensaje ficticio</figcaption>
+        <figcaption>Mensaje privado ficticio</figcaption>
         <blockquote>
           ¡Yo también corro por ahí! Mandame <mark>500 sats</mark> para saber
           que no sos un bot y te paso mi WhatsApp.
