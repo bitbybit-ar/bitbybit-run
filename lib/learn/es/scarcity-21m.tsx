@@ -10,7 +10,7 @@ export default {
   headline: "¿Cómo que «quedan»?",
   reveal:
     "El anuncio usó un límite real de Bitcoin para apurarte. La cifra de 21 millones no te dice cuántos bitcoins están a la venta.",
-  hook: "¿Qué tiene que ver el límite de 21 millones con que pagues en cinco minutos?",
+  hook: "¿Qué tienen en común este anuncio y una entrada para un recital?",
   title: "¿De verdad solo quedan 21 millones de bitcoins?",
   description:
     "Por qué Bitcoin tiene un límite de 21 millones y cómo detectar una estafa que usa esa cifra para apurarte a transferir plata.",
@@ -60,13 +60,16 @@ export default {
           de manos.
         </strong>
       </p>
-      <h2>¿De dónde salieron los cinco minutos?</h2>
-      <p>Imaginá que, después de ver el anuncio, te llega este mensaje.</p>
+      <h2>¿Y si te dan solo cinco minutos?</h2>
+      <p>
+        Ahora imaginá que esa misma banda anuncia un recital. Estás buscando una
+        entrada y alguien te escribe por privado.
+      </p>
       <figure className={styles.inbox}>
         <figcaption>Mensaje ficticio</figcaption>
         <blockquote>
-          ¡Últimos 3 lugares! Tenés <mark>5 minutos</mark> para transferir la
-          seña y reservar tus bitcoins. Si no, le damos tu lugar al siguiente.
+          Me quedan 3 entradas. Te guardo una por <mark>5 minutos</mark>. Si no
+          me llega la seña, se la vendo a otra persona.
         </blockquote>
       </figure>
       <p>
@@ -75,20 +78,24 @@ export default {
         <strong>Ese cambio de pregunta es lo que busca el estafador.</strong>
       </p>
       <p>
-        Probá leer el mensaje sin la cuenta regresiva. ¿A quién le estarías
-        mandando plata? ¿Qué te garantiza que te va a entregar los bitcoins? El
-        reloj sigue corriendo y vos seguís sin saberlo.
+        Que el recital exista no te garantiza que esa persona tenga una entrada
+        para venderte. Dejá pasar los cinco minutos y buscá los puntos de venta
+        en el sitio oficial de la banda.
       </p>
       <p>
-        Quien armó el anuncio usó una cifra real para inventar una urgencia. El
-        límite de 21 millones tampoco garantiza que el precio vaya a subir. Si
-        cae la demanda, el precio puede bajar.
+        Volvé al anuncio de Bitcoin. El «Actuá YA» cumple la misma función que
+        esos cinco minutos. Quiere que transfieras por miedo a quedarte afuera,
+        antes de averiguar quién está detrás de la oferta.
+      </p>
+      <p>
+        El límite de 21 millones tampoco garantiza que el precio vaya a subir.
+        Si cae la demanda, el precio puede bajar.
       </p>
       <aside className={styles.note}>
         <p>
           <strong>
-            El límite lo ponen las reglas de Bitcoin. Los cinco minutos los puso
-            quien te pide la plata.
+            El límite de 21 millones es real. El apuro lo pone quien te pide la
+            plata.
           </strong>{" "}
           Cerrá la página y no mandes nada. Si el mensaje dice venir de una
           empresa conocida, contactala por un canal oficial que hayas buscado
