@@ -6,7 +6,7 @@ export default {
   name: "El límite de 21 millones",
   category: "scams",
   updated: "2026-12-28",
-  status: "draft",
+  status: "approved",
   headline: "¿Cómo que «quedan»?",
   reveal:
     "El anuncio usó un límite real de Bitcoin para apurarte. La cifra de 21 millones no te dice cuántos bitcoins están a la venta.",
