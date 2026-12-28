@@ -23,6 +23,7 @@ import scarcity from "./es/scarcity-21m";
 import giveaway from "./es/elon-giveaway";
 import pump from "./es/shitcoin-1000x";
 import nft from "./es/nft-rare";
+import signals from "./es/telegram-signals";
 
 type Source = {
   site: string;
@@ -65,6 +66,7 @@ export const catalog: Catalog = {
     giveaway,
     pump,
     nft,
+    signals,
   ],
   en: [
     walletEn,
