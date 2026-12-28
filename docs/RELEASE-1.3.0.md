@@ -8,7 +8,7 @@ An ad opens its existing `/gotcha/<id>` page. Gotcha shows the reveal, a short e
 
 Gotcha places the fish next to the explanation on desktop and above it on narrow screens. A short splash and hook glint play on entry when motion is enabled. Keep the desktop margins, mobile banner and timed demo interstitial accessible by keyboard.
 
-The Learn landing page introduces the topics and links to articles. Inline article pages use a left topic index on desktop and an expandable index on mobile. Mark the active article and link related articles. Keep the reading section free of fake ads, including the mobile sticky banner. Show a localized **Last updated** date near the headline.
+The Learn landing page introduces the topics and links to articles. Use Nunito Sans throughout the directory and reader, including article titles, headings, topic navigation, figures and notes. Keep the existing pixel artwork and the display type on ads, Gotcha and the rest of the app. Inline article pages use a left topic index on desktop and an expandable index on mobile. Mark the active article and link related articles. Keep the reading section free of fake ads, including the mobile sticky banner. Show a localized **Last updated** date near the headline.
 
 ## Reviewing the first articles
 
