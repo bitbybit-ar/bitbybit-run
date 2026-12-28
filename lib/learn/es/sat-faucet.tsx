@@ -15,38 +15,50 @@ export default {
   description:
     "La historia del faucet que regalaba 5 BTC y cómo los estafadores usan tareas repetitivas, saldos falsos y pagos chicos para ganarse tu confianza.",
   intro:
-    "«SATS GRATIS 💧 clickeá 4587 veces». Suena absurdo. Pero si el anuncio te pidiera un solo clic y al rato recibieras unos sats en tu billetera, ¿confiarías un poco más en quien te los mandó?",
+    "«SATS GRATIS 💧 clickeá 4587 veces». ¿Quién regalaría bitcoin por internet? En 2010, un programador lo hizo para que más gente pudiera probarlo.",
   content: (
     <>
+      <h2>¿Por qué una página regalaba 5 BTC por persona?</h2>
       <p>
+        Por entonces, comprar bitcoin era complicado. Si intentabas minar con tu
+        compu, podías esperar mucho tiempo hasta conseguir tus primeros
+        bitcoins.
+      </p>
+      <p>
+        El 11 de junio de 2010, el programador Gavin Andresen anunció en el foro
+        BitcoinTalk que había creado una página para resolver ese problema.
+        Empezó con un fondo de 1.100 BTC y ofreció{" "}
+        <strong>5 BTC por persona</strong> para que cualquiera pudiera hacer sus
+        primeras transacciones.
+      </p>
+      <p>
+        A estas páginas se las llama <em>faucets</em>. En inglés,{" "}
+        <em>faucet</em> significa «canilla». La idea era repartir bitcoin gota a
+        gota.
+      </p>
+      <p>
+        Ese día, un usuario del foro contó que había donado 50 BTC después de
+        probar la página. Fijate en el orden.{" "}
+        <strong>Primero recibió los 5 BTC. Después eligió donar.</strong>
+      </p>
+      <p>
+        Que Gavin haya regalado bitcoin en 2010 no te da ninguna garantía sobre
+        el anuncio que acabás de ver.{" "}
         <strong>
-          Si un anuncio te promete bitcoin gratis a cambio de hacer clic, tratá
-          la oferta como una estafa y cerrá la página.
-        </strong>{" "}
-        Hasta un primer pago real puede ser parte del engaño.
+          Si hoy te ofrecen bitcoin a cambio de hacer clic, tratá la oferta como
+          una estafa y cerrá la página.
+        </strong>
       </p>
-      <h2>La página que regalaba 5 BTC por persona</h2>
+      <h2>¿Dónde aparece la trampa de los 4.587 clics?</h2>
       <p>
-        El 11 de junio de 2010, el programador Gavin Andresen contó en el foro
-        BitcoinTalk que había creado una página para regalar bitcoin. Empezó con
-        un fondo de 1.100 BTC. En esa época, comprar bitcoin era complicado y
-        Gavin quería que cualquiera pudiera probar cómo funcionaba.
-      </p>
-      <p>
-        A esas páginas se las conoce como <em>faucets</em>. En inglés,{" "}
-        <em>faucet</em> significa «canilla». La idea es repartir pequeñas
-        cantidades de bitcoin, gota a gota.
+        Imaginá que la página del anuncio te promete 100 sats por completar los
+        4.587 clics. Un bitcoin (BTC) se divide en{" "}
+        <strong>100 millones de satoshis</strong>, o sats. Esos 100 sats
+        equivalen a 0,000001 BTC.
       </p>
       <p>
-        ¿Y los sats del anuncio? Un bitcoin (BTC) se divide en{" "}
-        <strong>100 millones de satoshis</strong>, o sats. Por eso, 100 sats y
-        0,000001 BTC son dos formas de escribir la misma cantidad.
-      </p>
-      <h2>¿Qué ganan con tenerte horas haciendo clic?</h2>
-      <p>
-        Imaginá que después de 4.587 clics la página te muestra un saldo de 100
-        sats. Cuando tocás «Retirar», aparece una condición que nadie te había
-        mencionado. Tenés que llegar a 1.000 sats.
+        Terminás la ronda y ves los 100 sats en pantalla. Tocás «Retirar» y
+        recién ahí te avisan que necesitás juntar 1.000 sats.
       </p>
       <figure className={styles["two-paths"]}>
         <div>
@@ -75,10 +87,10 @@ export default {
         </blockquote>
       </figure>
       <p>
-        Si te hubieran pedido esos 500 sats al principio, ¿los habrías mandado?
-        Después de tantas horas es fácil pensar «¿Cómo voy a dejar ahora, justo
-        cuando estoy por cobrar?». El estafador cuenta con que te cueste
-        abandonar después de todo el tiempo que le dedicaste.
+        ¿Te acordás de la donación en el foro? Acá te exigen que mandes plata
+        antes de cobrar. Después de tantas horas es fácil pensar «¿Cómo voy a
+        dejar ahora, justo cuando estoy por cobrar?». Con eso cuenta el
+        estafador.
       </p>
       <p>
         <strong>
@@ -86,20 +98,23 @@ export default {
         </strong>{" "}
         Si le mandás los 500 sats, esos sí salen de tu billetera.
       </p>
-      <h2>¿Y si el primer pago llegó de verdad?</h2>
+      <h2>¿Y si los primeros 100 sats llegaron a tu billetera?</h2>
+      <p>
+        Un pago chico puede servir para ganarse tu confianza antes de pedirte
+        una suma mayor.
+      </p>
       <p>
         En Argentina, la Unidad Fiscal Especializada en Ciberdelincuencia
         (UFECI) documentó casos en los que los estafadores pagaban por dar «me
-        gusta» a publicaciones. Una vez que se ganaban la confianza de la
-        víctima, le pedían que pusiera su propia plata para acceder a tareas que
-        supuestamente pagaban más.
+        gusta» a publicaciones. Después les pedían a las víctimas que pusieran
+        su propia plata para acceder a tareas que supuestamente pagaban más.
       </p>
       <aside className={styles.note}>
         <p>
-          <strong>Podés parar aunque te falte un solo clic.</strong> Cerrá la
-          página. Si ya mandaste plata, no hagas otro pago para recuperarla.
-          Guardá los mensajes, la dirección del sitio y los comprobantes para
-          hacer la denuncia.
+          <strong>Nunca mandes plata para desbloquear una recompensa.</strong>{" "}
+          Cerrá la página. Si ya mandaste plata, no hagas otro pago para
+          recuperarla. Guardá los mensajes, la dirección del sitio y los
+          comprobantes para hacer la denuncia.
         </p>
       </aside>
     </>
@@ -125,6 +140,13 @@ export default {
       lang: "EN",
       illustration: "/learn/history.webp",
       url: "https://bitcointalk.org/index.php?topic=183.0",
+    },
+    {
+      site: "BitcoinTalk · lachesis",
+      title: "El usuario que contó que recibió 5 BTC y donó 50",
+      lang: "EN",
+      illustration: "/ads/double-btc.png",
+      url: "https://bitcointalk.org/index.php?topic=183.msg1501#msg1501",
     },
     {
       site: "Mapping Bitcoin",
