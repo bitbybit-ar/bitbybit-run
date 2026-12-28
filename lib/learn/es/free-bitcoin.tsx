@@ -5,7 +5,7 @@ export default {
   id: "free-bitcoin",
   name: "Premios falsos",
   category: "scams",
-  updated: "2026-12-25",
+  updated: "2026-12-28",
   status: "draft",
   headline: "El premio era el anzuelo",
   reveal:
@@ -92,14 +92,30 @@ export default {
   ),
   links: [
     {
+      site: "QuantaKrypto",
+      title: "Cómo detectar un correo de phishing en diez segundos",
+      lang: "EN",
+      url: "https://www.quantakrypto.com/knowledge/spot-a-phishing-email-in-ten-seconds",
+    },
+    {
+      site: "QuantaKrypto",
+      title:
+        "Cómo reconocer la ingeniería social y verificar solicitudes sospechosas",
+      lang: "EN",
+      illustration: "/learn/nostr.webp",
+      url: "https://www.quantakrypto.com/knowledge/recognizing-social-engineering-and-verifying",
+    },
+    {
       site: "FTC",
       title: "Cómo detectar un sorteo falso",
+      illustration: "/ads/free-bitcoin.png",
       lang: "ES",
       url: "https://consumidor.ftc.gov/articulos/estafas-de-premios-sorteos-y-loterias-falsas",
     },
     {
       site: "FTC",
       title: "Cómo reconocer mensajes de phishing",
+      illustration: "/ads/telegram-signals.png",
       lang: "ES",
       url: "https://consumidor.ftc.gov/articulos/como-reconocer-y-evitar-las-estafas-de-phishing",
     },
