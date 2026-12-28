@@ -7,6 +7,7 @@ import minerEn from "./en/browser-miner";
 import faucetEn from "./en/sat-faucet";
 import doubleBtcEn from "./en/double-btc";
 import scarcityEn from "./en/scarcity-21m";
+import giveawayEn from "./en/elon-giveaway";
 import wallet from "./es/cloud-seed";
 import pizza from "./es/btc-pizza";
 import nostr from "./es/nostr-verify";
@@ -18,6 +19,7 @@ import faucet from "./es/sat-faucet";
 import doubleBtc from "./es/double-btc";
 import scarcity from "./es/scarcity-21m";
 import giveaway from "./es/elon-giveaway";
+import pump from "./es/shitcoin-1000x";
 
 type Source = {
   site: string;
@@ -58,8 +60,18 @@ export const catalog: Catalog = {
     doubleBtc,
     scarcity,
     giveaway,
+    pump,
   ],
-  en: [walletEn, pizzaEn, lamboEn, minerEn, faucetEn, doubleBtcEn, scarcityEn],
+  en: [
+    walletEn,
+    pizzaEn,
+    lamboEn,
+    minerEn,
+    faucetEn,
+    doubleBtcEn,
+    scarcityEn,
+    giveawayEn,
+  ],
 };
 
 // Editorial approval applies to the original. Verify the translation separately.

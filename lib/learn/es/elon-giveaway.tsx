@@ -6,7 +6,7 @@ export default {
   name: "Sorteos falsos en vivo",
   category: "scams",
   updated: "2026-12-28",
-  status: "draft",
+  status: "approved",
   headline: "¿Quién está en vivo?",
   reveal:
     "Este anuncio era una simulación. Cualquiera puede transmitir una grabación y agregarle un pedido de plata.",

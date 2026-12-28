@@ -26,7 +26,8 @@ Run `npm run dev` and open the Spanish index at `/learn`. Review one complete Sp
 | Sat faucets       | [Approved](http://localhost:3000/learn/sat-faucet) · Ani · 2026-12-28 · `ff7f0db`    | [Translation verified](http://localhost:3000/en/learn/sat-faucet) · 2026-12-28 · ES `ff7f0db`    |
 | Double your BTC   | [Approved](http://localhost:3000/learn/double-btc) · Ani · 2026-12-28 · `c0ba9c1`    | [Translation verified](http://localhost:3000/en/learn/double-btc) · 2026-12-28 · ES `c0ba9c1`    |
 | Bitcoin supply    | [Approved](http://localhost:3000/learn/scarcity-21m) · Ani · 2026-12-28 · `1156e25`  | [Translation verified](http://localhost:3000/en/learn/scarcity-21m) · 2026-12-28 · ES `1156e25`  |
-| Fake livestream   | [Awaiting review](http://localhost:3000/learn/elon-giveaway)                         | Pending Spanish approval                                                                         |
+| Fake livestream   | [Approved](http://localhost:3000/learn/elon-giveaway) · Ani · 2026-12-28 · `3d8fc8a` | [Translation verified](http://localhost:3000/en/learn/elon-giveaway) · 2026-12-28 · ES `3d8fc8a` |
+| 1000x promise     | [Awaiting review](http://localhost:3000/learn/shitcoin-1000x)                        | Pending Spanish approval                                                                         |
 
 The catalog in `lib/learn/catalog.ts` pairs each article with its existing ad ID. Each locale has a separate file per article. Record Ani’s approval of each Spanish original with its revision and date. Set the Spanish status to `approved`. After checking the English translation against that revision, mark the English status `verified`. Ani reviews Spanish only. If the Spanish meaning changes, return both versions to `draft` until the new original is approved and the translation is checked again. An English-only correction requires a new translation check. Set the publication date in the release commit once all 18 pairs are ready and check the update dates.
 
@@ -44,7 +45,9 @@ The double-your-bitcoin article opens with the July 2020 Twitter incident docume
 
 The supply article shows how a real supply cap can lend credibility to an invented deadline. The vinyl edition and the five-minute demand for a concert ticket deposit are fictional. Satoshi’s 2009 correspondence explains the choice of 21 million. We Are Bitcoin and Bitcoin.org cover verification, supply and prices. QuantaKrypto and Argentina’s CNV cover urgency and fraudulent offers. Links checked on 2026-12-28.
 
-The livestream draft draws on DFRLab’s investigation of the June 18, 2024 YouTube broadcast. The comparison uses the reported stream length and the duration of the repeated clip. It includes no working QR codes or scam links. QuantaKrypto and the FTC cover QR risks and independent verification. Links checked on 2026-12-28.
+The livestream article draws on DFRLab’s investigation of the June 18, 2024 YouTube broadcast. The comparison uses the reported stream length and the duration of the repeated clip. It includes no working QR codes or scam links. QuantaKrypto and the FTC cover QR risks and independent verification. Links checked on 2026-12-28.
+
+The 1000x draft uses a fictional last trade and a single remaining bid, before fees. The app values all 1,000 coins at the last price. Only 100 have a buyer at one cent each. Kraken and Coinbase explain prices and liquidity. The CNMV and CFTC cover pump-and-dump schemes. The under-eight-minute cycle comes from the CFTC example. QuantaKrypto covers urgency. Links checked on 2026-12-28.
 
 The current illustrations use original pixel art. The two local source thumbnails show the Nostr.how Snort profile example and the Trezor multi-share illustration from their linked guides. Confirm publication rights during review or remove the optional photo to use category art.
 
