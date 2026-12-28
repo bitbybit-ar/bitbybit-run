@@ -5,7 +5,7 @@ export default {
   id: "nostr-verify",
   name: "Identidad en Nostr",
   category: "nostr",
-  updated: "2026-12-25",
+  updated: "2026-12-28",
   status: "draft",
   headline: "¿Qué te dice esa tilde?",
   reveal:
@@ -64,20 +64,6 @@ export default {
           con el registro del club.
         </p>
       </figure>
-      <details className={styles["lookup"]}>
-        <summary>Ver la consulta que hace la app</summary>
-        <p>
-          Para este ejemplo, la app busca el archivo público del dominio en esta
-          dirección ficticia.
-        </p>
-        <code>https://club.example/.well-known/nostr.json?name=ana</code>
-        <p>
-          Lee el valor de <code>ana</code> dentro de <code>names</code>. El
-          archivo expresa la clave en hexadecimal. Tu app puede mostrar la misma
-          clave en formato <code>npub</code>. Para compararlas, la app usa una
-          representación común.
-        </p>
-      </details>
       <h2>Qué podés revisar vos</h2>
       <p>
         Abrí el perfil y buscá la dirección NIP-05.{" "}
@@ -95,17 +81,13 @@ export default {
         pública por un canal que ya uses con ella y compará el dato completo con
         el del perfil.
       </p>
-      <aside className={styles["note"]}>
-        <strong>¿Y si falta la tilde?</strong>
-        <p>
-          Ana podría no haber configurado NIP-05 o el sitio podría estar caído.
-          <strong>
-            Una coincidencia confirma el vínculo con ese dominio.
-          </strong>{" "}
-          Para decidir si confiás en la persona, también importa quién
-          administra el sitio.
-        </p>
-      </aside>
+      <h2>¿Y si falta la tilde?</h2>
+      <p>
+        Ana podría no haber configurado NIP-05 o el sitio podría estar caído.{" "}
+        <strong>Una coincidencia confirma el vínculo con ese dominio.</strong>{" "}
+        Para decidir si confiás en la persona, también importa quién administra
+        el sitio.
+      </p>
       <p>
         <strong>
           Para comprobar el perfil de otra persona alcanza con datos públicos.
@@ -113,6 +95,14 @@ export default {
         Si un anuncio te pide tu clave privada, que puede empezar con{" "}
         <code>nsec</code>, cerralo.
       </p>
+      <aside className={styles["note"]}>
+        <p>
+          <strong>
+            NIP-05 permite identificar una cuenta, pero no garantiza la
+            identidad de una persona.
+          </strong>
+        </p>
+      </aside>
     </>
   ),
   links: [

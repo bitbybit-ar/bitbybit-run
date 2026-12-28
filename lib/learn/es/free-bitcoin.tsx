@@ -44,7 +44,7 @@ export default {
       <p>
         <strong>
           Salí del mensaje y abrí la publicación desde la cuenta que ya seguías.
-        </strong>
+        </strong>{" "}
         Buscá las bases. ¿Cuándo anuncian a la persona ganadora? ¿En qué canal?
         Si el sorteo cierra el viernes y te dicen el miércoles que ganaste, ya
         encontraste una contradicción.

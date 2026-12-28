@@ -3,16 +3,14 @@
   margin-top: 14px;
 }
 .story figure,
-.story .note,
-.lookup {
+.story .note {
   margin: 22px 0;
 }
 .story strong {
   color: var(--color-text-primary);
 }
 .story figure:not(.two-paths),
-.story .note,
-.lookup {
+.story .note {
   background: var(--color-surface);
   padding: clamp(14px, 2.5vw, 22px);
   border-radius: 12px;
@@ -35,7 +33,6 @@
 }
 .story .note p,
 .story .dispatch p,
-.story .lookup p,
 .story .key-check p {
   font-size: 1rem;
 }
@@ -86,14 +83,6 @@
   display: block;
   margin-bottom: 6px;
 }
-.lookup summary {
-  color: var(--ranking-accent);
-  cursor: pointer;
-  font-weight: 800;
-}
-.lookup > p {
-  margin-top: 12px;
-}
 .story code,
 .story mark {
   border-radius: 4px;
@@ -108,11 +97,6 @@
 .story code {
   color: var(--zap-ink);
   background: var(--zap-panel);
-}
-.lookup > code {
-  display: block;
-  margin: 10px 0;
-  padding: 10px;
 }
 .profiles > div,
 .handles > div {
