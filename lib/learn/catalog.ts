@@ -9,6 +9,7 @@ import doubleBtcEn from "./en/double-btc";
 import scarcityEn from "./en/scarcity-21m";
 import giveawayEn from "./en/elon-giveaway";
 import pumpEn from "./en/shitcoin-1000x";
+import nftEn from "./en/nft-rare";
 import wallet from "./es/cloud-seed";
 import pizza from "./es/btc-pizza";
 import nostr from "./es/nostr-verify";
@@ -22,6 +23,7 @@ import scarcity from "./es/scarcity-21m";
 import giveaway from "./es/elon-giveaway";
 import pump from "./es/shitcoin-1000x";
 import nft from "./es/nft-rare";
+import airdrop from "./es/wallet-airdrop";
 
 type Source = {
   site: string;
@@ -64,6 +66,7 @@ export const catalog: Catalog = {
     giveaway,
     pump,
     nft,
+    airdrop,
   ],
   en: [
     walletEn,
@@ -75,6 +78,7 @@ export const catalog: Catalog = {
     scarcityEn,
     giveawayEn,
     pumpEn,
+    nftEn,
   ],
 };
 

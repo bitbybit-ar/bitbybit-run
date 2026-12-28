@@ -7,7 +7,7 @@ export default {
   name: "NFT y arte digital",
   category: "scams",
   updated: "2026-12-28",
-  status: "draft",
+  status: "approved",
   headline: "¿Quedan tres de qué?",
   reveal:
     "El anuncio te apuraba para que compraras un NFT. Dos NFT distintos pueden mostrar exactamente la misma imagen.",
