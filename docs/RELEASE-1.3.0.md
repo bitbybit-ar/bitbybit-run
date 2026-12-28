@@ -41,7 +41,7 @@ The sat faucet article warns readers to leave unsolicited click-for-bitcoin offe
 
 The double-your-bitcoin article opens with the July 2020 Twitter incident documented in the US Department of Justice filing, paragraphs 19–23. The transaction attributed to a participant is a separate fictional example. We Are Bitcoin, Mapping Bitcoin and Bitcoin.org explain what public records show. The FTC and Argentina’s government cover recovery scams and evidence preservation. Links checked on 2026-12-28.
 
-The supply draft distinguishes the 21 million limit from coins offered for sale. Its comparison of blocks 839,999 and 840,000 shows the maximum new bitcoin per block, excluding fees. We Are Bitcoin and Mapping Bitcoin cover the halving. Bitcoin.org explains supply, divisibility and prices. QuantaKrypto and Argentina’s CNV cover pressure tactics and fraudulent offers. Links checked on 2026-12-28.
+The supply draft shows how a real supply cap can lend credibility to an invented deadline. The vinyl edition and five-minute deposit request are fictional. Satoshi’s 2009 correspondence explains the choice of 21 million. We Are Bitcoin and Bitcoin.org cover verification, supply and prices. QuantaKrypto and Argentina’s CNV cover urgency and fraudulent offers. Links checked on 2026-12-28.
 
 The current illustrations use original pixel art. The two local source thumbnails show the Nostr.how Snort profile example and the Trezor multi-share illustration from their linked guides. Confirm publication rights during review or remove the optional photo to use category art.
 

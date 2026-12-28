@@ -10,10 +10,10 @@ export default {
   headline: "¿Cómo que «quedan»?",
   reveal:
     "El anuncio usó un límite real de Bitcoin para apurarte. La cifra de 21 millones no te dice cuántos bitcoins están a la venta.",
-  hook: "¿Qué pasará cuando se emita el último bitcoin?",
+  hook: "¿Qué tiene que ver el límite de 21 millones con que pagues en cinco minutos?",
   title: "¿De verdad solo quedan 21 millones de bitcoins?",
   description:
-    "De dónde sale el límite de 21 millones de bitcoins, qué cambia con cada halving y cómo un anuncio usa un dato real para apurarte.",
+    "Por qué Bitcoin tiene un límite de 21 millones y cómo detectar una estafa que usa esa cifra para apurarte a transferir plata.",
   intro:
     "Tu banda favorita anuncia que va a sacar una edición de 1.000 discos de vinilo. Al día siguiente, una disquería publica «¡Últimas unidades!». ¿Podés saber cuántos discos le quedan a la disquería con solo leer el anuncio de la banda?",
   content: (
@@ -36,102 +36,85 @@ export default {
         Esa cifra no te dice cuántos faltan por emitir ni cuántos están a la
         venta hoy.
       </p>
-      <h2>¿De dónde salen los 21 millones?</h2>
+      <h2>¿Por qué 21 millones?</h2>
       <p>
-        Los mineros agrupan transacciones en bloques. Las reglas de Bitcoin
-        establecen cuántos bitcoins nuevos puede recibir el minero que consigue
-        agregar un bloque al historial de la red.
+        En 2009, alguien le hizo esa misma pregunta a Satoshi Nakamoto, el
+        creador de Bitcoin. En un correo, Satoshi explicó que eligió la cifra
+        haciendo una estimación. Quería que los precios en bitcoin se parecieran
+        a los que la gente ya conocía, pero era difícil anticipar cuántas
+        personas iban a usarlo.
       </p>
       <p>
-        Al principio, el máximo era de 50 bitcoins (BTC) por bloque. Cada
-        210.000 bloques, aproximadamente cada cuatro años, esa cantidad se
-        reduce a la mitad. Primero bajó a 25, después a 12,5 y más tarde a 6,25.
-        Cada una de esas reducciones se llama <strong>halving</strong>.
+        ¿Y qué impide que alguien cree más? Los mineros agrupan las
+        transacciones en bloques. Las reglas de Bitcoin fijan de antemano
+        cuántos bitcoins nuevos se pueden crear en cada bloque. La suma de esos
+        máximos se acerca a 21 millones sin superarlos. Las computadoras que
+        verifican esas reglas, llamadas <strong>nodos</strong>, rechazan
+        cualquier bloque que intente superar el máximo permitido.
       </p>
       <p>
-        En abril de 2024 ocurrió el cuarto halving. Así cambió el máximo de un
-        bloque al siguiente.
+        Volvamos a los vinilos. Aunque la banda deje de fabricar discos, alguien
+        que tiene uno puede venderlo. Con los bitcoins pasa lo mismo.{" "}
+        <strong>
+          Cuando termine la emisión, los que ya existen podrán seguir cambiando
+          de manos.
+        </strong>
       </p>
-      <figure className={styles["two-paths"]}>
-        <div>
-          <b>Bloque 839.999</b>
-          <span>Hasta</span>
-          <strong>6,25 BTC nuevos</strong>
-        </div>
-        <div>
-          <b>Bloque 840.000</b>
-          <span>Hasta</span>
-          <strong>3,125 BTC nuevos</strong>
-        </div>
-        <figcaption>
-          El minero también puede cobrar comisiones. Esas se pagan con bitcoins
-          que ya existían.
-        </figcaption>
+      <h2>¿De dónde salieron los cinco minutos?</h2>
+      <p>Imaginá que, después de ver el anuncio, te llega este mensaje.</p>
+      <figure className={styles.inbox}>
+        <figcaption>Mensaje ficticio</figcaption>
+        <blockquote>
+          ¡Últimos 3 lugares! Tenés <mark>5 minutos</mark> para transferir la
+          seña y reservar tus bitcoins. Si no, le damos tu lugar al siguiente.
+        </blockquote>
       </figure>
       <p>
-        ¿Cuánto suma todo eso? En los primeros 210.000 bloques se podían crear
-        hasta 10,5 millones de BTC. En los siguientes, hasta 5,25 millones. Cada
-        período agrega la mitad que el anterior y el total se acerca a 21
-        millones de BTC sin superarlos.
+        Hace un momento te preguntabas «¿Puedo confiar en esta persona?». Ahora
+        estás pensando «¿Llego a transferir en cinco minutos?».{" "}
+        <strong>Ese cambio de pregunta es lo que busca el estafador.</strong>
       </p>
       <p>
-        ¿Y si tenías 1 BTC en tu billetera cuando se agregó el bloque 840.000?
-        Seguías teniendo 1 BTC.{" "}
-        <strong>
-          El halving reduce a la mitad la emisión de nuevos bitcoins. Tu saldo
-          queda intacto.
-        </strong>
-      </p>
-      <h2>¿Qué pasará cuando se emita el último bitcoin?</h2>
-      <p>
-        Volvamos a los vinilos. Aunque la banda deje de fabricar discos, quien
-        tenga uno puede vendérselo a otra persona.
+        Probá leer el mensaje sin la cuenta regresiva. ¿A quién le estarías
+        mandando plata? ¿Qué te garantiza que te va a entregar los bitcoins? El
+        reloj sigue corriendo y vos seguís sin saberlo.
       </p>
       <p>
-        Los bitcoins que ya existen también van a poder seguir cambiando de
-        manos. Y, a diferencia de un disco, un bitcoin se puede transferir en
-        partes.{" "}
-        <strong>
-          Un BTC se divide en 100 millones de satoshis, también llamados sats.
-        </strong>
-      </p>
-      <h2>Entonces, ¿por qué «Actuá YA»?</h2>
-      <p>
-        El anuncio quiere que sientas que, si esperás, te vas a quedar afuera.
-        Pero el límite de 21 millones tampoco te dice cuánto va a valer bitcoin
-        mañana. Si hay menos gente dispuesta a comprar al precio de hoy, el
-        precio puede bajar aunque el límite siga siendo el mismo.
+        Quien armó el anuncio usó una cifra real para inventar una urgencia. El
+        límite de 21 millones tampoco garantiza que el precio vaya a subir. Si
+        cae la demanda, el precio puede bajar.
       </p>
       <aside className={styles.note}>
         <p>
           <strong>
-            El límite lo ponen las reglas de Bitcoin. El apuro lo pone quien
-            quiere que le mandes plata.
+            El límite lo ponen las reglas de Bitcoin. Los cinco minutos los puso
+            quien te pide la plata.
           </strong>{" "}
-          Si te prometen ganancias seguras y te presionan para transferir en el
-          momento, cerrá la página y no mandes nada.
+          Cerrá la página y no mandes nada. Si el mensaje dice venir de una
+          empresa conocida, contactala por un canal oficial que hayas buscado
+          por tu cuenta.
         </p>
       </aside>
     </>
   ),
   links: [
     {
-      site: "We Are Bitcoin",
-      title: "Qué cambió en el bloque 840.000",
-      lang: "ES",
-      illustration: "/ads/mining-rig.png",
-      url: "https://www.wearebitcoin.org/es/news/2024/04/20/fourth-halving",
+      site: "Satoshi Nakamoto · Archivo de Martti Malmi",
+      title: "El correo de 2009 sobre la elección de los 21 millones",
+      lang: "EN",
+      illustration: "/learn/history.webp",
+      url: "https://mmalmi.github.io/satoshi/#:~:text=My%20choice%20for%20the%20number%20of%20coins",
     },
     {
-      site: "Mapping Bitcoin",
-      title: "Qué es el halving y cómo limita la emisión",
+      site: "We Are Bitcoin",
+      title: "Cómo verifican los nodos que se cumplan las reglas",
       lang: "ES",
       illustration: "/ads/scarcity-21m.png",
-      url: "https://mappingbitcoin.com/es/wiki/glossary/halving",
+      url: "https://www.wearebitcoin.org/es/learn/bitcoin-nodes",
     },
     {
       site: "Bitcoin.org",
-      title: "Cuántos bitcoin pueden existir y cómo se forma el precio",
+      title: "Cuántos bitcoins pueden existir y cómo se forma el precio",
       lang: "ES",
       illustration: "/learn/wallet.webp",
       url: "https://bitcoin.org/es/faq#:~:text=%C2%BFC%C3%B3mo%20se%20crean%20los%20bitcoins%3F",
