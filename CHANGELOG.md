@@ -16,7 +16,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Update the 18 fake ads with pixel illustrations and use an animated fish reveal on Gotcha pages.
+- Update the 17 remaining fake ads with pixel illustrations and use an animated fish reveal on Gotcha pages.
+
+### Removed
+
+- Retire the wallet connection ad and its Gotcha page to keep the lessons focused on Bitcoin culture.
 
 ## [1.2.1] — 2026-12-25
 

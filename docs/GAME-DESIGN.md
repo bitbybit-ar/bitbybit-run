@@ -291,7 +291,7 @@ any of them and we'll happily tell you so.
 
 ### How they work
 
-- The desktop rails and mobile banner share a pool of 18 ads. Each ID maps to pixel artwork under `public/ads` and localized copy in `fakeAds`. Gotcha and Learn hide the ads while the player reads.
+- The desktop rails and mobile banner share a pool of 17 ads. Each ID maps to pixel artwork under `public/ads` and localized copy in `fakeAds`. Gotcha and Learn hide the ads while the player reads.
 - **The interstitial:** when you tap "keep playing" in the demo, a fake
   full-screen ad drops in with a bogus **"Skip in 5…4…3…"** countdown that gates
   the ✕ — the exact dark pattern mobile games use to make you watch ads. The

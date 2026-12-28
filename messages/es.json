@@ -507,10 +507,6 @@
         "title": "NFT ULTRA RARO — quedan 3",
         "cta": "Mintear"
       },
-      "wallet-airdrop": {
-        "title": "Conectá tu wallet al airdrop",
-        "cta": "Conectar wallet"
-      },
       "telegram-signals": {
         "title": "Grupo VIP de señales",
         "cta": "Unirme gratis"
@@ -580,10 +576,6 @@
       "nft-rare": {
         "headline": "El JPG sigue siendo gratis con click derecho 🖱️",
         "body": "Pagaste por el 'derecho' a un link que puede morir mañana. El arte está bueno; el apuro, no."
-      },
-      "wallet-airdrop": {
-        "headline": "Conectaste tu wallet a la nada 🕳️",
-        "body": "Esos 'airdrops' que te piden conectar y firmar son drenadores de wallet. Nunca firmes algo que no entendés."
       },
       "telegram-signals": {
         "headline": "La única señal era 'corré' 🏃",

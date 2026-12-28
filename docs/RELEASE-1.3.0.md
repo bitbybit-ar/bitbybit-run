@@ -29,9 +29,8 @@ Run `npm run dev` and open the Spanish index at `/learn`. Review one complete Sp
 | Fake livestream   | [Approved](http://localhost:3000/learn/elon-giveaway) · Ani · 2026-12-28 · `3d8fc8a`  | [Translation verified](http://localhost:3000/en/learn/elon-giveaway) · 2026-12-28 · ES `3d8fc8a`  |
 | 1000x promise     | [Approved](http://localhost:3000/learn/shitcoin-1000x) · Ani · 2026-12-28 · `7452c88` | [Translation verified](http://localhost:3000/en/learn/shitcoin-1000x) · 2026-12-28 · ES `7452c88` |
 | Rare NFT          | [Approved](http://localhost:3000/learn/nft-rare) · Ani · 2026-12-28 · `fb2d3a6`       | [Translation verified](http://localhost:3000/en/learn/nft-rare) · 2026-12-28 · ES `fb2d3a6`       |
-| Wallet airdrop    | [Awaiting review](http://localhost:3000/learn/wallet-airdrop)                         | Pending Spanish approval                                                                          |
 
-The catalog in `lib/learn/catalog.ts` pairs each article with its existing ad ID. Each locale has a separate file per article. Record Ani’s approval of each Spanish original with its revision and date. Set the Spanish status to `approved`. After checking the English translation against that revision, mark the English status `verified`. Ani reviews Spanish only. If the Spanish meaning changes, return both versions to `draft` until the new original is approved and the translation is checked again. An English-only correction requires a new translation check. Set the publication date in the release commit once all 18 pairs are ready and check the update dates.
+The catalog in `lib/learn/catalog.ts` pairs each article with its existing ad ID. Each locale has a separate file per article. Record Ani’s approval of each Spanish original with its revision and date. Set the Spanish status to `approved`. After checking the English translation against that revision, mark the English status `verified`. Ani reviews Spanish only. If the Spanish meaning changes, return both versions to `draft` until the new original is approved and the translation is checked again. An English-only correction requires a new translation check. Set the publication date in the release commit once all 17 pairs are ready and check the update dates.
 
 For Bitcoin Pizza Day, the CriptoNoticias card links to the full story with the photograph credited to Laszlo Hanyecz. The card uses the project’s pizza illustration because we could not verify permission to reproduce that photograph. The links to forum messages 8 and 11, the photo credit, and the Bitcoin.org discussion of value were checked on 2026-12-25.
 
@@ -53,8 +52,6 @@ The 1000x article uses a fictional last trade and a single remaining bid, before
 
 The rare NFT article uses the ad’s original landscape twice to show that two numbered tokens can point to one file. The collection sizes are fictional. Ethereum.org and WIPO explain token identifiers and copyright. Elliptic and The Guardian document the 2021 auction, the artist’s denial and the refund. QuantaKrypto covers independent verification. Links checked on 2026-12-28.
 
-The airdrop draft compares an invented anniversary gift of 50 stars with a request to spend 80 gems. Both panels are static text. MetaMask explains the difference between connecting, approving spending and signing a message that can be used later. Ethereum.org covers revocation and We Are Bitcoin covers receiving a Bitcoin payment. Links checked on 2026-12-28.
-
 The current illustrations use original pixel art. The two local source thumbnails show the Nostr.how Snort profile example and the Trezor multi-share illustration from their linked guides. Confirm publication rights during review or remove the optional photo to use category art.
 
 ## Article inventory
@@ -74,7 +71,6 @@ Each row is an editorial brief. All articles start as drafts.
 | `elon-giveaway`    | How impersonators borrow celebrity credibility and how to verify the source of a livestream |
 | `shitcoin-1000x`   | How to evaluate a claim of extraordinary returns and recognize promotional hype             |
 | `nft-rare`         | What a token purchase may include and how to assess a scarcity claim                        |
-| `wallet-airdrop`   | What a wallet connection and signature request mean and how to assess an unsolicited offer  |
 | `telegram-signals` | How to assess evidence for a paid or private trading group                                  |
 | `lightning-yield`  | What a Lightning channel does and what questions to ask about purported yield               |
 | `nostr-verify`     | How Nostr identity and domain verification differ from a prompt asking for a private key    |
@@ -114,7 +110,7 @@ References: [Next.js metadata and OG images](https://nextjs.org/docs/app/getting
 ## Release gates
 
 - Review the implemented Pista layouts on desktop and mobile before release.
-- Each of the 18 ad IDs has one approved Spanish original and a verified English translation in the same category. Each Gotcha CTA opens the right article in the current locale.
+- Each of the 17 ad IDs has one approved Spanish original and a verified English translation in the same category. Each Gotcha CTA opens the right article in the current locale.
 - Desktop ads, mobile banner, interstitial and Gotcha work through their normal entry points. Keyboard navigation, focus, contrast and the mobile article index are checked. Published article images and previews load independently.
 - Document the published ad-to-article flow and editorial workflow. Update the relevant README and project tour entries, and add the shipped changes to the changelog.
 - Use the v1.2.1 baseline and the compact zap dialog fix on the 1.3 branch.

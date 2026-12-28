@@ -13,11 +13,13 @@ import {
 } from "@/lib/learn/catalog";
 import { articleMetadata, articleJsonLd } from "@/lib/learn/metadata";
 import sitemap from "@/app/sitemap";
+import esMessages from "@/messages/es.json";
+import enMessages from "@/messages/en.json";
 
 afterEach(() => vi.unstubAllEnvs());
 
 describe("Learn editorial gates", () => {
-  it("requires all 18 Spanish approvals and matching verified translations", () => {
+  it("requires an approved Spanish article and a verified translation for every ad", () => {
     const es = FAKE_AD_IDS.map(
       (id): Article => ({
         ...catalog.es[0],
@@ -59,6 +61,17 @@ describe("Learn editorial gates", () => {
       );
       expect(original?.status).toBe("approved");
       expect(original?.category).toBe(translation.category);
+    }
+  });
+  it("keeps localized ads, Gotchas and Learn articles aligned with the ad pool", () => {
+    for (const { fakeAds } of [esMessages, enMessages]) {
+      expect(Object.keys(fakeAds.ads).sort()).toEqual([...FAKE_AD_IDS].sort());
+      expect(Object.keys(fakeAds.gag).sort()).toEqual(
+        [...FAKE_AD_IDS, "fallback"].sort()
+      );
+    }
+    for (const article of [...catalog.es, ...catalog.en]) {
+      expect(FAKE_AD_IDS).toContain(article.id);
     }
   });
   it("keeps ad IDs unique and backed by art", () => {

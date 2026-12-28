@@ -11,7 +11,6 @@ export const FAKE_ADS = [
   { id: "elon-giveaway", variant: "primary" },
   { id: "shitcoin-1000x", variant: "error" },
   { id: "nft-rare", variant: "nostr" },
-  { id: "wallet-airdrop", variant: "warning" },
   { id: "telegram-signals", variant: "secondary" },
   { id: "lightning-yield", variant: "warning" },
   { id: "nostr-verify", variant: "nostr" },
