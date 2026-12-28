@@ -21,12 +21,15 @@ Run `npm run dev` and open the Spanish index at `/learn`. Review one complete Sp
 | NIP-05            | [Awaiting review](http://localhost:3000/learn/nostr-verify)                       | Pending Spanish approval                                                                      |
 | Fake prizes       | [Awaiting review](http://localhost:3000/learn/free-bitcoin)                       | Pending Spanish approval                                                                      |
 | Zaps on Nostr     | [Awaiting review](http://localhost:3000/learn/hot-zaps)                           | Pending Spanish approval                                                                      |
+| Fast returns      | [Awaiting review](http://localhost:3000/learn/lambo-90-days)                      | Pending Spanish approval                                                                      |
 
 The catalog in `lib/learn/catalog.ts` pairs each article with its existing ad ID. Each locale has a separate file per article. Record Ani’s approval of each Spanish original with its revision and date. Set the Spanish status to `approved`. After checking the English translation against that revision, mark the English status `verified`. Ani reviews Spanish only. If the Spanish meaning changes, return both versions to `draft` until the new original is approved and the translation is checked again. An English-only correction requires a new translation check. Set the publication date in the release commit once all 18 pairs are ready and check the update dates.
 
 For Bitcoin Pizza Day, the CriptoNoticias card links to the full story with the photograph credited to Laszlo Hanyecz. The card uses the project’s pizza illustration because we could not verify permission to reproduce that photograph. The links to forum messages 8 and 11, the photo credit, and the Bitcoin.org discussion of value were checked on 2026-12-25.
 
 On 2026-12-28, the fake prize draft added two English QuantaKrypto guides alongside the Spanish FTC references. The Zaps draft uses Nostr.how, We Are Bitcoin, FTC and NIP-57. The club map, messages and example amounts are fictional. The reading cards use project illustrations.
+
+For the “Lambo en 90 días” draft, the fictional ad, amounts and payment comparison illustrate patterns described by the Argentine CNV, the FTC and the SEC. The QuantaKrypto guide covers checking requests through a separate channel. Links checked on 2026-12-28. The article uses the existing car artwork and reference illustrations.
 
 The current illustrations use original pixel art. The two local source thumbnails show the Nostr.how Snort profile example and the Trezor multi-share illustration from their linked guides. Confirm publication rights during review or remove the optional photo to use category art.
 

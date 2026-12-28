@@ -7,6 +7,7 @@ import pizza from "./es/btc-pizza";
 import nostr from "./es/nostr-verify";
 import prizes from "./es/free-bitcoin";
 import zaps from "./es/hot-zaps";
+import lambo from "./es/lambo-90-days";
 
 type Source = {
   site: string;
@@ -35,7 +36,7 @@ export type Article = {
 
 type Catalog = Record<"es" | "en", Article[]>;
 export const catalog: Catalog = {
-  es: [wallet, pizza, nostr, prizes, zaps],
+  es: [wallet, pizza, nostr, prizes, zaps, lambo],
   en: [walletEn, pizzaEn],
 };
 
