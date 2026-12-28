@@ -14,20 +14,21 @@ The Learn landing page introduces the topics and links to articles. Use Nunito S
 
 Run `npm run dev` and open the Spanish index at `/learn`. Review one complete Spanish draft and its sources before translating it. The same slug opens the reveal under `/gotcha/` and the share image under `/es/learn/<slug>/share.png`. Draft routes are available only in development. The public build omits Learn links, pages, social images and sitemap entries until the release gate passes.
 
-| Article           | Spanish                                                                              | English                                                                                          |
-| ----------------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
-| Recovery phrase   | [Approved](http://localhost:3000/learn/cloud-seed) · Ani · 2026-12-25 · `3ed9bbc`    | [Translation verified](http://localhost:3000/en/learn/cloud-seed) · 2026-12-25 · ES `3ed9bbc`    |
-| Bitcoin Pizza Day | [Approved](http://localhost:3000/learn/btc-pizza) · Ani · 2026-12-25 · `1453fd0`     | [Translation verified](http://localhost:3000/en/learn/btc-pizza) · 2026-12-25 · ES `1453fd0`     |
-| NIP-05            | [Awaiting review](http://localhost:3000/learn/nostr-verify)                          | Pending Spanish approval                                                                         |
-| Fake prizes       | [Awaiting review](http://localhost:3000/learn/free-bitcoin)                          | Pending Spanish approval                                                                         |
-| Zaps on Nostr     | [Awaiting review](http://localhost:3000/learn/hot-zaps)                              | Pending Spanish approval                                                                         |
-| Fast returns      | [Approved](http://localhost:3000/learn/lambo-90-days) · Ani · 2026-12-28 · `ba391ea` | [Translation verified](http://localhost:3000/en/learn/lambo-90-days) · 2026-12-28 · ES `ba391ea` |
-| Browser mining    | [Approved](http://localhost:3000/learn/browser-miner) · Ani · 2026-12-28 · `e1f340c` | [Translation verified](http://localhost:3000/en/learn/browser-miner) · 2026-12-28 · ES `e1f340c` |
-| Sat faucets       | [Approved](http://localhost:3000/learn/sat-faucet) · Ani · 2026-12-28 · `ff7f0db`    | [Translation verified](http://localhost:3000/en/learn/sat-faucet) · 2026-12-28 · ES `ff7f0db`    |
-| Double your BTC   | [Approved](http://localhost:3000/learn/double-btc) · Ani · 2026-12-28 · `c0ba9c1`    | [Translation verified](http://localhost:3000/en/learn/double-btc) · 2026-12-28 · ES `c0ba9c1`    |
-| Bitcoin supply    | [Approved](http://localhost:3000/learn/scarcity-21m) · Ani · 2026-12-28 · `1156e25`  | [Translation verified](http://localhost:3000/en/learn/scarcity-21m) · 2026-12-28 · ES `1156e25`  |
-| Fake livestream   | [Approved](http://localhost:3000/learn/elon-giveaway) · Ani · 2026-12-28 · `3d8fc8a` | [Translation verified](http://localhost:3000/en/learn/elon-giveaway) · 2026-12-28 · ES `3d8fc8a` |
-| 1000x promise     | [Awaiting review](http://localhost:3000/learn/shitcoin-1000x)                        | Pending Spanish approval                                                                         |
+| Article           | Spanish                                                                               | English                                                                                           |
+| ----------------- | ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Recovery phrase   | [Approved](http://localhost:3000/learn/cloud-seed) · Ani · 2026-12-25 · `3ed9bbc`     | [Translation verified](http://localhost:3000/en/learn/cloud-seed) · 2026-12-25 · ES `3ed9bbc`     |
+| Bitcoin Pizza Day | [Approved](http://localhost:3000/learn/btc-pizza) · Ani · 2026-12-25 · `1453fd0`      | [Translation verified](http://localhost:3000/en/learn/btc-pizza) · 2026-12-25 · ES `1453fd0`      |
+| NIP-05            | [Awaiting review](http://localhost:3000/learn/nostr-verify)                           | Pending Spanish approval                                                                          |
+| Fake prizes       | [Awaiting review](http://localhost:3000/learn/free-bitcoin)                           | Pending Spanish approval                                                                          |
+| Zaps on Nostr     | [Awaiting review](http://localhost:3000/learn/hot-zaps)                               | Pending Spanish approval                                                                          |
+| Fast returns      | [Approved](http://localhost:3000/learn/lambo-90-days) · Ani · 2026-12-28 · `ba391ea`  | [Translation verified](http://localhost:3000/en/learn/lambo-90-days) · 2026-12-28 · ES `ba391ea`  |
+| Browser mining    | [Approved](http://localhost:3000/learn/browser-miner) · Ani · 2026-12-28 · `e1f340c`  | [Translation verified](http://localhost:3000/en/learn/browser-miner) · 2026-12-28 · ES `e1f340c`  |
+| Sat faucets       | [Approved](http://localhost:3000/learn/sat-faucet) · Ani · 2026-12-28 · `ff7f0db`     | [Translation verified](http://localhost:3000/en/learn/sat-faucet) · 2026-12-28 · ES `ff7f0db`     |
+| Double your BTC   | [Approved](http://localhost:3000/learn/double-btc) · Ani · 2026-12-28 · `c0ba9c1`     | [Translation verified](http://localhost:3000/en/learn/double-btc) · 2026-12-28 · ES `c0ba9c1`     |
+| Bitcoin supply    | [Approved](http://localhost:3000/learn/scarcity-21m) · Ani · 2026-12-28 · `1156e25`   | [Translation verified](http://localhost:3000/en/learn/scarcity-21m) · 2026-12-28 · ES `1156e25`   |
+| Fake livestream   | [Approved](http://localhost:3000/learn/elon-giveaway) · Ani · 2026-12-28 · `3d8fc8a`  | [Translation verified](http://localhost:3000/en/learn/elon-giveaway) · 2026-12-28 · ES `3d8fc8a`  |
+| 1000x promise     | [Approved](http://localhost:3000/learn/shitcoin-1000x) · Ani · 2026-12-28 · `7452c88` | [Translation verified](http://localhost:3000/en/learn/shitcoin-1000x) · 2026-12-28 · ES `7452c88` |
+| Rare NFT          | [Awaiting review](http://localhost:3000/learn/nft-rare)                               | Pending Spanish approval                                                                          |
 
 The catalog in `lib/learn/catalog.ts` pairs each article with its existing ad ID. Each locale has a separate file per article. Record Ani’s approval of each Spanish original with its revision and date. Set the Spanish status to `approved`. After checking the English translation against that revision, mark the English status `verified`. Ani reviews Spanish only. If the Spanish meaning changes, return both versions to `draft` until the new original is approved and the translation is checked again. An English-only correction requires a new translation check. Set the publication date in the release commit once all 18 pairs are ready and check the update dates.
 
@@ -47,7 +48,9 @@ The supply article shows how a real supply cap can lend credibility to an invent
 
 The livestream article draws on DFRLab’s investigation of the June 18, 2024 YouTube broadcast. The comparison uses the reported stream length and the duration of the repeated clip. It includes no working QR codes or scam links. QuantaKrypto and the FTC cover QR risks and independent verification. Links checked on 2026-12-28.
 
-The 1000x draft uses a fictional last trade and a single remaining bid, before fees. The app values all 1,000 coins at the last price. Only 100 have a buyer at one cent each. Kraken and Coinbase explain prices and liquidity. The CNMV and CFTC cover pump-and-dump schemes. The under-eight-minute cycle comes from the CFTC example. QuantaKrypto covers urgency. Links checked on 2026-12-28.
+The 1000x article uses a fictional last trade and a single remaining bid, before fees. The app values all 1,000 coins at the last price. Only 100 have a buyer at one cent each. Kraken and Coinbase explain prices and liquidity. The CNMV and CFTC cover pump-and-dump schemes. The under-eight-minute cycle comes from the CFTC example. QuantaKrypto covers urgency. Links checked on 2026-12-28.
+
+The rare NFT draft uses the ad’s original landscape twice to show that two numbered tokens can point to one file. The collection sizes are fictional. Ethereum.org and WIPO explain token identifiers and copyright. Elliptic and The Guardian document the 2021 auction, the artist’s denial and the refund. QuantaKrypto covers independent verification. Links checked on 2026-12-28.
 
 The current illustrations use original pixel art. The two local source thumbnails show the Nostr.how Snort profile example and the Trezor multi-share illustration from their linked guides. Confirm publication rights during review or remove the optional photo to use category art.
 

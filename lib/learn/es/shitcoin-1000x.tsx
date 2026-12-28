@@ -6,7 +6,7 @@ export default {
   name: "La promesa del 1000x",
   category: "scams",
   updated: "2026-12-28",
-  status: "draft",
+  status: "approved",
   headline: "¿Quién te las compra?",
   reveal:
     "El anuncio prometía multiplicar el precio por mil. Quien te apura para que compres podría estar esperando para venderte sus propias monedas.",
