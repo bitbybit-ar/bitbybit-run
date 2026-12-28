@@ -6,7 +6,7 @@ export default {
   name: "Minería en el navegador",
   category: "scams",
   updated: "2026-12-28",
-  status: "draft",
+  status: "approved",
   headline: "Tu batería está a salvo",
   reveal: "Este anuncio era una simulación. No pusimos tu equipo a minar.",
   hook: "Si una página te dice que ya minaste el 99 % de un bloque, ¿qué está midiendo?",

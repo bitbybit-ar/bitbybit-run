@@ -22,7 +22,8 @@ Run `npm run dev` and open the Spanish index at `/learn`. Review one complete Sp
 | Fake prizes       | [Awaiting review](http://localhost:3000/learn/free-bitcoin)                          | Pending Spanish approval                                                                         |
 | Zaps on Nostr     | [Awaiting review](http://localhost:3000/learn/hot-zaps)                              | Pending Spanish approval                                                                         |
 | Fast returns      | [Approved](http://localhost:3000/learn/lambo-90-days) · Ani · 2026-12-28 · `ba391ea` | [Translation verified](http://localhost:3000/en/learn/lambo-90-days) · 2026-12-28 · ES `ba391ea` |
-| Browser mining    | [Awaiting review](http://localhost:3000/learn/browser-miner)                         | Pending Spanish approval                                                                         |
+| Browser mining    | [Approved](http://localhost:3000/learn/browser-miner) · Ani · 2026-12-28 · `e1f340c` | [Translation verified](http://localhost:3000/en/learn/browser-miner) · 2026-12-28 · ES `e1f340c` |
+| Sat faucets       | [Awaiting review](http://localhost:3000/learn/sat-faucet)                            | Pending Spanish approval                                                                         |
 
 The catalog in `lib/learn/catalog.ts` pairs each article with its existing ad ID. Each locale has a separate file per article. Record Ani’s approval of each Spanish original with its revision and date. Set the Spanish status to `approved`. After checking the English translation against that revision, mark the English status `verified`. Ani reviews Spanish only. If the Spanish meaning changes, return both versions to `draft` until the new original is approved and the translation is checked again. An English-only correction requires a new translation check. Set the publication date in the release commit once all 18 pairs are ready and check the update dates.
 
@@ -32,7 +33,9 @@ On 2026-12-28, the fake prize draft added two English QuantaKrypto guides alongs
 
 For the “Lambo en 90 días” article, the fictional ad, amounts and payment comparison illustrate patterns described by the Argentine CNV, the FTC and the SEC. The QuantaKrypto guide covers checking requests through a separate channel. Links checked on 2026-12-28. The article uses the existing car artwork and reference illustrations.
 
-The browser mining draft uses a fictional 99% progress bar. We Are Bitcoin, Mapping Bitcoin and Bitcoin.org cover mining and specialized hardware. The example follows a Bitcoin mainnet withdrawal to a personal wallet. The FTC and ESET cover unauthorized browser mining and malicious downloads. ESET’s Mekotio research documents clipboard address substitution. The fictional ad illustrates the risk without attributing that campaign to Mekotio. Links checked on 2026-12-28.
+The browser mining article uses a fictional 99% progress bar. We Are Bitcoin, Mapping Bitcoin and Bitcoin.org cover mining and specialized hardware. The example follows a Bitcoin mainnet withdrawal to a personal wallet. The FTC and ESET cover unauthorized browser mining and malicious downloads. ESET’s Mekotio research documents clipboard address substitution. The fictional ad illustrates the risk without attributing that campaign to Mekotio. Links checked on 2026-12-28.
+
+The sat faucet draft uses the ad’s 4,587 clicks. One click per second, 100 sats per round and a 1,000 sat withdrawal minimum are fictional. The historical offer comes from Gavin Andresen’s June 2010 forum post. Mapping Bitcoin and We Are Bitcoin explain the unit, CriptoNoticias covers faucets and the FTC documents task scams. Links checked on 2026-12-28.
 
 The current illustrations use original pixel art. The two local source thumbnails show the Nostr.how Snort profile example and the Trezor multi-share illustration from their linked guides. Confirm publication rights during review or remove the optional photo to use category art.
 
