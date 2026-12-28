@@ -6,7 +6,7 @@ export default {
   name: "La estafa de duplicar bitcoin",
   category: "scams",
   updated: "2026-12-28",
-  status: "draft",
+  status: "approved",
   headline: "Mandás uno. ¿Quién te devuelve dos?",
   reveal:
     "Este anuncio era una simulación. Si alguien te pide bitcoin para devolverte el doble, es una estafa.",

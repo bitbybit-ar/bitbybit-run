@@ -5,6 +5,7 @@ import walletEn from "./en/cloud-seed";
 import lamboEn from "./en/lambo-90-days";
 import minerEn from "./en/browser-miner";
 import faucetEn from "./en/sat-faucet";
+import doubleBtcEn from "./en/double-btc";
 import wallet from "./es/cloud-seed";
 import pizza from "./es/btc-pizza";
 import nostr from "./es/nostr-verify";
@@ -14,6 +15,7 @@ import lambo from "./es/lambo-90-days";
 import miner from "./es/browser-miner";
 import faucet from "./es/sat-faucet";
 import doubleBtc from "./es/double-btc";
+import scarcity from "./es/scarcity-21m";
 
 type Source = {
   site: string;
@@ -42,8 +44,19 @@ export type Article = {
 
 type Catalog = Record<"es" | "en", Article[]>;
 export const catalog: Catalog = {
-  es: [wallet, pizza, nostr, prizes, zaps, lambo, miner, faucet, doubleBtc],
-  en: [walletEn, pizzaEn, lamboEn, minerEn, faucetEn],
+  es: [
+    wallet,
+    pizza,
+    nostr,
+    prizes,
+    zaps,
+    lambo,
+    miner,
+    faucet,
+    doubleBtc,
+    scarcity,
+  ],
+  en: [walletEn, pizzaEn, lamboEn, minerEn, faucetEn, doubleBtcEn],
 };
 
 // Editorial approval applies to the original. Verify the translation separately.
