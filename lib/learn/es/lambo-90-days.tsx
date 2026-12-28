@@ -6,7 +6,7 @@ export default {
   name: "Promesas de riqueza rápida",
   category: "scams",
   updated: "2026-12-28",
-  status: "draft",
+  status: "approved",
   headline: "El Lambo se quedó en el anuncio",
   reveal:
     "Te mostramos un auto y te dimos un plazo. ¿Te contamos cómo ibas a conseguir la plata para comprarlo?",

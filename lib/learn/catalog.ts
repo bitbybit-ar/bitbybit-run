@@ -2,12 +2,14 @@ import { Children, isValidElement, type ReactNode } from "react";
 import { FAKE_AD_IDS, type FakeAd } from "@/lib/fake-ads/ads";
 import pizzaEn from "./en/btc-pizza";
 import walletEn from "./en/cloud-seed";
+import lamboEn from "./en/lambo-90-days";
 import wallet from "./es/cloud-seed";
 import pizza from "./es/btc-pizza";
 import nostr from "./es/nostr-verify";
 import prizes from "./es/free-bitcoin";
 import zaps from "./es/hot-zaps";
 import lambo from "./es/lambo-90-days";
+import miner from "./es/browser-miner";
 
 type Source = {
   site: string;
@@ -36,8 +38,8 @@ export type Article = {
 
 type Catalog = Record<"es" | "en", Article[]>;
 export const catalog: Catalog = {
-  es: [wallet, pizza, nostr, prizes, zaps, lambo],
-  en: [walletEn, pizzaEn],
+  es: [wallet, pizza, nostr, prizes, zaps, lambo, miner],
+  en: [walletEn, pizzaEn, lamboEn],
 };
 
 // Editorial approval applies to the original. Verify the translation separately.
