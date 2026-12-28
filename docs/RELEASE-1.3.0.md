@@ -32,7 +32,7 @@ On 2026-12-28, the fake prize draft added two English QuantaKrypto guides alongs
 
 For the “Lambo en 90 días” article, the fictional ad, amounts and payment comparison illustrate patterns described by the Argentine CNV, the FTC and the SEC. The QuantaKrypto guide covers checking requests through a separate channel. Links checked on 2026-12-28. The article uses the existing car artwork and reference illustrations.
 
-The browser mining draft uses a fictional 99% progress bar. We Are Bitcoin, Mapping Bitcoin and Bitcoin.org cover mining and specialized hardware. The FTC and ESET cover unauthorized browser mining. Links checked on 2026-12-28.
+The browser mining draft uses a fictional 99% progress bar. We Are Bitcoin, Mapping Bitcoin and Bitcoin.org cover mining and specialized hardware. The example follows a Bitcoin mainnet withdrawal to a personal wallet. The FTC and ESET cover unauthorized browser mining and malicious downloads. ESET’s Mekotio research documents clipboard address substitution. The fictional ad illustrates the risk without attributing that campaign to Mekotio. Links checked on 2026-12-28.
 
 The current illustrations use original pixel art. The two local source thumbnails show the Nostr.how Snort profile example and the Trezor multi-share illustration from their linked guides. Confirm publication rights during review or remove the optional photo to use category art.
 

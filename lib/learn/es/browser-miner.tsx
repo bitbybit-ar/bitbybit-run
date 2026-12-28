@@ -12,7 +12,7 @@ export default {
   hook: "Si una página te dice que ya minaste el 99 % de un bloque, ¿qué está midiendo?",
   title: "¿Podés minar bitcoin desde el navegador?",
   description:
-    "Qué hacen los mineros de Bitcoin, por qué una barra al 99 % puede engañarte y cómo actuar si una página usa tu equipo sin permiso.",
+    "Cómo funciona la minería de Bitcoin, qué es el cryptojacking y qué hacer si un anuncio te pide que descargues un programa para cobrar.",
   intro:
     "Estás por cerrar la compu cuando ves un anuncio que dice «Miná BTC con tu navegador». Tocás «Activar minería» y, mientras preparás unos mates, empieza a sonar el ventilador. Cuando volvés, la página te muestra esto.",
   content: (
@@ -38,72 +38,108 @@ export default {
       <h2>¿Qué significa ese 99 %?</h2>
       <p>
         Si descargás un archivo de 100 megas y ya recibiste 99, sabés que te
-        falta uno. Con la minería de Bitcoin, ¿cómo sabrías cuánto te falta?
+        falta uno. ¿Cómo sabrías cuánto te falta para minar un bloque?
       </p>
       <p>
-        Los mineros agrupan transacciones en un bloque. Ahí pueden quedar juntos
-        el pago de tu café y el envío de dinero de otra persona a un amigo. Para
-        sumar ese bloque al historial de Bitcoin, los mineros cambian un dato
-        del bloque y repiten un cálculo hasta que el resultado cumple una regla
-        de la red.
+        Imaginá que enviás bitcoin desde una plataforma de intercambio a tu
+        propia billetera a través de la red principal de Bitcoin. Un minero
+        puede agrupar esa transferencia con otras en un bloque. Para agregarlo
+        al historial de Bitcoin, cambia un dato del bloque y repite un cálculo
+        hasta que el resultado cumple una regla de la red.
       </p>
       <p>
-        Imaginá que tirás cinco dados y para ganar necesitás que todos muestren
-        un seis. Cuatro salen con el seis para arriba y el último cae en dos.
-        ¡Casi! Pero la regla del juego es que en cada turno tenés que tirar los
-        cinco dados de nuevo.{" "}
+        Es como tirar cinco dados y necesitar que todos muestren un seis. Cuatro
+        salen con el seis para arriba y el último cae en dos. ¡Casi! Pero en
+        cada turno tenés que tirar los cinco dados de nuevo.{" "}
         <strong>
           Haber estado tan cerca no te da ninguna ventaja en la próxima tirada.
         </strong>
       </p>
       <p>
-        Con la minería pasa algo parecido. Podrías acertar en el próximo intento
-        o seguir probando durante años.{" "}
+        Podrías acertar en el próximo intento o seguir probando durante años.{" "}
         <strong>
-          No hay una barra que te diga cuánto falta para encontrar un bloque.
+          Ese 99 % no te dice cuánto falta para encontrar un bloque.
         </strong>
       </p>
       <h2>¿Quién cobra la recompensa?</h2>
       <p>
         Cuando un minero encuentra un resultado válido, comparte el bloque.
-        Otras computadoras de la red comprueban que cumpla las reglas. Si el
-        bloque queda en el historial de Bitcoin, el minero recibe los nuevos
-        bitcoins de ese bloque y las comisiones de las transacciones que
-        incluyó.
+        Otras computadoras verifican que cumpla las reglas. Si el bloque queda
+        en el historial de Bitcoin, el minero recibe los nuevos bitcoins y las
+        comisiones de las transacciones que incluyó.
       </p>
       <p>
-        Tu navegador puede hacer esos cálculos. El problema es que competís con
-        equipos especializados, conocidos como <strong>ASIC</strong>, que hacen
-        muchísimos más intentos por segundo.{" "}
+        Tu navegador puede hacer esos cálculos, pero compite con equipos
+        especializados llamados <strong>ASIC</strong> que hacen muchísimos más
+        intentos por segundo.{" "}
         <strong>
           Con una compu común, las chances de encontrar un bloque por tu cuenta
           son ínfimas.
         </strong>
       </p>
-      <h2>¿Y por qué se encendió el ventilador?</h2>
+      <h2>¿Qué arriesgás si dejás la pestaña abierta?</h2>
       <p>
-        Una página puede usar tu equipo para minar otra criptomoneda y mandar la
-        recompensa a la billetera de quien controla el sitio. Si lo hace sin tu
-        permiso, se llama <strong>cryptojacking</strong>. Puede pasar con solo
-        abrir una página, incluso sin instalar nada.
+        Una página puede usar tu compu para minar otra criptomoneda y quedarse
+        con la recompensa. Vos pagás la electricidad. Si lo hace sin tu permiso,
+        se llama <strong>cryptojacking</strong>. Puede pasar aunque no instales
+        nada.
       </p>
       <p>
-        El ruido del ventilador por sí solo no alcanza para saber si eso pasó.
-        Una videollamada también puede hacer que tu compu trabaje más.
+        El ruido del ventilador por sí solo no demuestra que estén usando tu
+        equipo para minar. Si la compu se pone lenta al abrir una página
+        sospechosa, cerrá la pestaña.
+      </p>
+      <h2>«Descargá el programa para cobrar»</h2>
+      <p>
+        Para que te cueste cerrar la pestaña, el anuncio te hace creer que solo
+        te falta instalar un programa para cobrar.{" "}
+        <strong>
+          No descargues el programa ni desactives el antivirus para instalarlo.
+        </strong>
+      </p>
+      <p>
+        El archivo podría contener <strong>malware</strong>, un programa
+        malicioso capaz de robar contraseñas o alterar lo que copiás y pegás.
+      </p>
+      <p>
+        Imaginá que lo instalás y unos días después hacés la transferencia del
+        ejemplo. Copiás la dirección de tu billetera. Cuando la pegás en la
+        plataforma, aparece la del atacante. Si confirmás el envío, los fondos
+        van a esa otra dirección.{" "}
+        <strong>
+          Antes de confirmar, compará la dirección completa con la que muestra
+          tu billetera.
+        </strong>
       </p>
       <aside className={styles.note}>
         <p>
-          <strong>
-            Si la compu se pone lenta al abrir una página sospechosa, cerrá la
-            pestaña.
-          </strong>{" "}
-          Fijate si vuelve a funcionar como antes. Si sigue lenta, actualizá el
-          navegador y el sistema operativo y hacé un análisis con tu antivirus.
+          <strong>Si solo descargaste el archivo,</strong> eliminalo sin
+          abrirlo.
+        </p>
+        <p>
+          <strong>Si ya lo abriste,</strong> evitá iniciar sesión o mover fondos
+          desde esa compu. Hacé un análisis completo con tu antivirus
+          actualizado. Desde otro dispositivo de confianza, cambiá las
+          contraseñas que pudieron quedar expuestas.
         </p>
       </aside>
     </>
   ),
   links: [
+    {
+      site: "FTC",
+      title: "Cómo detectar y eliminar programas maliciosos",
+      lang: "ES",
+      illustration: "/ads/cloud-seed.png",
+      url: "https://consumidor.ftc.gov/articulos/como-protegerse-contra-los-programas-maliciosos-y-como-detectarlos-y-eliminarlos",
+    },
+    {
+      site: "ESET · WeLiveSecurity",
+      title: "Cómo Mekotio cambiaba la dirección de Bitcoin al copiar y pegar",
+      lang: "ES",
+      illustration: "/ads/double-btc.png",
+      url: "https://www.welivesecurity.com/la-es/2020/07/14/mekotio-troyano-bancario-dirigido-principalmente-chile-tambien-busca-criptomonedas/",
+    },
     {
       site: "We Are Bitcoin",
       title: "Qué hacen los mineros de Bitcoin",
