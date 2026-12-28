@@ -3,87 +3,129 @@ import styles from "@/components/learn/story.module.scss";
 
 export default {
   id: "sat-faucet",
-  name: "Sats por hacer clic",
+  name: "La trampa de los sats gratis",
   category: "scams",
   updated: "2026-12-28",
   status: "draft",
   headline: "Te ahorramos 4.586 clics",
   reveal:
-    "Este anuncio era una simulación. Te dijimos cuántas veces tenías que hacer clic. ¿Te dijimos cuántos sats ibas a recibir?",
-  hook: "¿Cuánto tiempo te llevaría cobrar la primera recompensa?",
-  title: "¿Harías 4.587 clics por unos sats?",
+    "Este anuncio era una simulación. En una estafa de tareas, primero te piden clics. Después te piden plata.",
+  hook: "¿Por qué un estafador te pagaría por la primera tarea?",
+  title: "Sats gratis por hacer clic. ¿Dónde está la trampa?",
   description:
-    "Qué es un satoshi, cómo funciona un faucet de bitcoin y cómo calcular cuánto tiempo te llevaría retirar tu primera recompensa.",
+    "La historia del faucet que regalaba 5 BTC y cómo los estafadores usan tareas repetitivas, saldos falsos y pagos chicos para ganarse tu confianza.",
   intro:
-    "El anuncio promete «SATS GRATIS 💧 clickeá 4587 veces». Si hicieras un clic por segundo sin parar, tardarías una hora, 16 minutos y 27 segundos. ¿Cuántos sats recibirías a cambio? El anuncio se olvidó de contarte esa parte.",
+    "«SATS GRATIS 💧 clickeá 4587 veces». Suena absurdo. Pero si el anuncio te pidiera un solo clic y al rato recibieras unos sats en tu billetera, ¿confiarías un poco más en quien te los mandó?",
   content: (
     <>
-      <h2>¿Cuánto es un sat?</h2>
       <p>
-        Un peso se divide en 100 centavos. Un bitcoin (BTC) se divide en{" "}
-        <strong>100 millones de satoshis</strong>. Para abreviar, a un satoshi
-        le decimos «sat» y a varios, «sats».
+        <strong>
+          Si un anuncio te promete bitcoin gratis a cambio de hacer clic, tratá
+          la oferta como una estafa y cerrá la página.
+        </strong>{" "}
+        Hasta un primer pago real puede ser parte del engaño.
+      </p>
+      <h2>La página que regalaba 5 BTC por persona</h2>
+      <p>
+        El 11 de junio de 2010, el programador Gavin Andresen contó en el foro
+        BitcoinTalk que había creado una página para regalar bitcoin. Empezó con
+        un fondo de 1.100 BTC. En esa época, comprar bitcoin era complicado y
+        Gavin quería que cualquiera pudiera probar cómo funcionaba.
       </p>
       <p>
-        Si tu billetera muestra 0,000001 BTC y cambiás la unidad a sats, vas a
-        ver 100 sats.{" "}
-        <strong>Seguís teniendo la misma cantidad de bitcoin.</strong>
-      </p>
-      <h2>¿Por qué alguien regalaría bitcoin?</h2>
-      <p>
-        El 11 de junio de 2010, el programador Gavin Andresen anunció en el foro
-        BitcoinTalk que había creado una página que regalaba{" "}
-        <strong>5 BTC por persona</strong>. Quería que más gente pudiera probar
-        Bitcoin sin tener que comprar ni minar primero.
+        A esas páginas se las conoce como <em>faucets</em>. En inglés,{" "}
+        <em>faucet</em> significa «canilla». La idea es repartir pequeñas
+        cantidades de bitcoin, gota a gota.
       </p>
       <p>
-        En inglés, <em>faucet</em> significa «canilla». Así se les dice a las
-        páginas que reparten pequeñas cantidades de bitcoin, como si fueran
-        gotitas de agua. Algunos sitios se financian con publicidad y comparten
-        una parte de lo que cobran con quienes miran los anuncios.
+        ¿Y los sats del anuncio? Un bitcoin (BTC) se divide en{" "}
+        <strong>100 millones de satoshis</strong>, o sats. Por eso, 100 sats y
+        0,000001 BTC son dos formas de escribir la misma cantidad.
       </p>
-      <h2>¿Cuándo podrías retirar tus sats?</h2>
+      <h2>¿Qué ganan con tenerte horas haciendo clic?</h2>
       <p>
-        Volvamos a los 4.587 clics. Imaginá que la página ofrece 100 sats por
-        completar esa ronda. Terminás, tocás «Retirar» y recién ahí leés que
-        necesitás juntar 1.000 sats.
+        Imaginá que después de 4.587 clics la página te muestra un saldo de 100
+        sats. Cuando tocás «Retirar», aparece una condición que nadie te había
+        mencionado. Tenés que llegar a 1.000 sats.
       </p>
       <figure className={styles["two-paths"]}>
         <div>
-          <b>Una ronda</b>
+          <b>Después de una ronda</b>
           <span>4.587 clics</span>
-          <strong>100 sats</strong>
+          <strong>100 sats en pantalla</strong>
         </div>
         <div>
-          <b>Primer retiro posible</b>
+          <b>Después de diez rondas</b>
           <span>45.870 clics</span>
-          <strong>1.000 sats</strong>
+          <strong>1.000 sats en pantalla</strong>
         </div>
-        <figcaption>Ejemplo ficticio. Cada ronda paga lo mismo.</figcaption>
+        <figcaption>
+          Ejemplo ficticio. En tu billetera recibiste 0 sats.
+        </figcaption>
       </figure>
       <p>
-        Te faltan nueve rondas. A un clic por segundo, en total pasarías{" "}
-        <strong>casi 13 horas</strong> haciendo clic para poder pedir el primer
-        retiro.
+        A un clic por segundo, ya pasaste <strong>casi 13 horas</strong> frente
+        a la pantalla. Por fin llegás al mínimo y aparece otro mensaje.
+      </p>
+      <figure className={styles.inbox}>
+        <figcaption>Mensaje ficticio</figcaption>
+        <blockquote>
+          Para verificar tu cuenta, enviá <mark>500 sats</mark>. Te los
+          devolvemos junto con tu recompensa.
+        </blockquote>
+      </figure>
+      <p>
+        Si te hubieran pedido esos 500 sats al principio, ¿los habrías mandado?
+        Después de tantas horas es fácil pensar «¿Cómo voy a dejar ahora, justo
+        cuando estoy por cobrar?». El estafador cuenta con que te cueste
+        abandonar después de todo el tiempo que le dedicaste.
       </p>
       <p>
-        Antes de empezar, buscá cuánto paga cada tarea, cuál es el mínimo para
-        retirar y si hay comisiones. Para saber si cobraste, abrí tu billetera y
-        comprobá que el pago figure como recibido.
+        <strong>
+          El estafador puede inventar el saldo que ves en pantalla.
+        </strong>{" "}
+        Si le mandás los 500 sats, esos sí salen de tu billetera.
+      </p>
+      <h2>¿Y si el primer pago llegó de verdad?</h2>
+      <p>
+        En Argentina, la Unidad Fiscal Especializada en Ciberdelincuencia
+        (UFECI) documentó casos en los que los estafadores pagaban por dar «me
+        gusta» a publicaciones. Una vez que se ganaban la confianza de la
+        víctima, le pedían que pusiera su propia plata para acceder a tareas que
+        supuestamente pagaban más.
       </p>
       <aside className={styles.note}>
         <p>
-          <strong>
-            Si te piden que mandes plata para desbloquear tus sats, frená.
-          </strong>{" "}
-          Después de tantas horas, es fácil pensar «¿Cómo voy a dejar ahora?».
-          Si hacés ese depósito, además del tiempo que ya invertiste, podés
-          perder tu plata.
+          <strong>Podés parar aunque te falte un solo clic.</strong> Cerrá la
+          página. Si ya mandaste plata, no hagas otro pago para recuperarla.
+          Guardá los mensajes, la dirección del sitio y los comprobantes para
+          hacer la denuncia.
         </p>
       </aside>
     </>
   ),
   links: [
+    {
+      site: "UFECI · Argentina",
+      title:
+        "Mensajes reales de estafadores que ofrecían pagar por dar «me gusta»",
+      lang: "ES",
+      url: "https://www.fiscales.gob.ar/ciberdelincuencia/la-unidad-fiscal-especializada-en-ciberdelincuencia-advierte-sobre-fraudes-en-linea-a-traves-de-plataformas-que-ofrecen-supuestas-oportunidades-laborales-o-de-inversion/",
+    },
+    {
+      site: "FTC",
+      title: "Cómo reconocer una estafa de tareas",
+      lang: "ES",
+      illustration: "/ads/free-bitcoin.png",
+      url: "https://consumidor.ftc.gov/alertas-para-consumidores/2025/08/como-detectar-y-evitar-las-estafas-de-tareas",
+    },
+    {
+      site: "BitcoinTalk · Gavin Andresen",
+      title: "El anuncio original que ofrecía 5 BTC por persona",
+      lang: "EN",
+      illustration: "/learn/history.webp",
+      url: "https://bitcointalk.org/index.php?topic=183.0",
+    },
     {
       site: "Mapping Bitcoin",
       title: "Qué son los sats y cómo se expresan en bitcoin",
@@ -97,26 +139,6 @@ export default {
       lang: "ES",
       illustration: "/learn/wallet.webp",
       url: "https://wearebitcoin.org/es/learn/getting-started-bitcoin",
-    },
-    {
-      site: "BitcoinTalk · Gavin Andresen",
-      title: "El anuncio original que ofrecía 5 BTC por persona",
-      lang: "EN",
-      illustration: "/learn/history.webp",
-      url: "https://bitcointalk.org/index.php?topic=183.0",
-    },
-    {
-      site: "CriptoNoticias",
-      title: "Cómo funcionan los faucets de bitcoin",
-      lang: "ES",
-      illustration: "/ads/free-bitcoin.png",
-      url: "https://www.criptonoticias.com/criptopedia/que-es-faucet-bitcoin-otras-criptomonedas/",
-    },
-    {
-      site: "FTC",
-      title: "Cómo reconocer una estafa de tareas",
-      lang: "ES",
-      url: "https://consumidor.ftc.gov/alertas-para-consumidores/2024/12/las-estafas-de-tareas-crean-la-ilusion-de-ganar-dinero",
     },
   ],
 } satisfies Article;

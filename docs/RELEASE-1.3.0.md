@@ -35,7 +35,7 @@ For the “Lambo en 90 días” article, the fictional ad, amounts and payment c
 
 The browser mining article uses a fictional 99% progress bar. We Are Bitcoin, Mapping Bitcoin and Bitcoin.org cover mining and specialized hardware. The example follows a Bitcoin mainnet withdrawal to a personal wallet. The FTC and ESET cover unauthorized browser mining and malicious downloads. ESET’s Mekotio research documents clipboard address substitution. The fictional ad illustrates the risk without attributing that campaign to Mekotio. Links checked on 2026-12-28.
 
-The sat faucet draft uses the ad’s 4,587 clicks. One click per second, 100 sats per round and a 1,000 sat withdrawal minimum are fictional. The historical offer comes from Gavin Andresen’s June 2010 forum post. Mapping Bitcoin and We Are Bitcoin explain the unit, CriptoNoticias covers faucets and the FTC documents task scams. Links checked on 2026-12-28.
+The sat faucet draft warns readers to leave unsolicited click-for-bitcoin offers. Its fictional balance, withdrawal threshold and verification deposit illustrate how task scams use time already spent to pressure victims. The ad supplies the 4,587 clicks. Argentina’s UFECI and the FTC document initial trust-building payments. The separate historical example links to Gavin Andresen’s June 2010 forum post. Mapping Bitcoin and We Are Bitcoin explain sats. Links checked on 2026-12-28.
 
 The current illustrations use original pixel art. The two local source thumbnails show the Nostr.how Snort profile example and the Trezor multi-share illustration from their linked guides. Confirm publication rights during review or remove the optional photo to use category art.
 
@@ -50,7 +50,7 @@ Each row is an editorial brief. All articles start as drafts.
 | `cloud-seed`       | What a recovery phrase does and why a service asking for it is a warning sign               |
 | `lambo-90-days`    | How investment ads use luxury imagery and fast timelines to make promises feel credible     |
 | `browser-miner`    | What Bitcoin mining does and how that differs from a browser ad promising easy rewards      |
-| `sat-faucet`       | What a sat is and how to assess a site offering small rewards for clicks                    |
+| `sat-faucet`       | How fake balances and small real payments lure people into task scams                       |
 | `double-btc`       | How a send-first giveaway works and how to recognize the payment request                    |
 | `scarcity-21m`     | What Bitcoin's supply limit means and how ads turn scarcity into pressure                   |
 | `elon-giveaway`    | How impersonators borrow celebrity credibility and how to verify the source of a livestream |
