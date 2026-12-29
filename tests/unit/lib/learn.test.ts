@@ -76,7 +76,13 @@ describe("Learn editorial gates", () => {
     }
   });
   it("keeps localized ads, Gotchas and Learn articles aligned with the ad pool", () => {
-    for (const { fakeAds } of [esMessages, enMessages]) {
+    for (const { fakeAds, learn } of [esMessages, enMessages]) {
+      expect(learn.example.trim()).not.toBe("");
+      expect(learn.back.trim()).not.toBe("");
+      for (const id of FAKE_AD_IDS) {
+        expect(fakeAds.ads[id].title.trim(), id).not.toBe("");
+        expect(fakeAds.ads[id].cta.trim(), id).not.toBe("");
+      }
       expect(Object.keys(fakeAds.ads).sort()).toEqual([...FAKE_AD_IDS].sort());
       expect(Object.keys(fakeAds.gag).sort()).toEqual(
         [...FAKE_AD_IDS, "fallback"].sort()
