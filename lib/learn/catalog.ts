@@ -13,6 +13,7 @@ import nftEn from "./en/nft-rare";
 import signalsEn from "./en/telegram-signals";
 import lightningEn from "./en/lightning-yield";
 import rigEn from "./en/mining-rig";
+import quantumEn from "./en/quantum-safe";
 import wallet from "./es/cloud-seed";
 import pizza from "./es/btc-pizza";
 import nostr from "./es/nostr-verify";
@@ -91,6 +92,7 @@ export const catalog: Catalog = {
     signalsEn,
     lightningEn,
     rigEn,
+    quantumEn,
   ],
 };
 

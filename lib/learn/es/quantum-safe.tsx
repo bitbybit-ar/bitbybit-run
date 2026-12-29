@@ -6,7 +6,7 @@ export default {
   name: "Falsas alertas cuánticas",
   category: "scams",
   updated: "2026-12-29",
-  status: "draft",
+  status: "approved",
   headline: "¿De quién es esa bóveda?",
   reveal:
     "El anuncio usó el miedo a la computación cuántica para que mandaras tus bitcoin a una dirección elegida por otra persona. En esta simulación no se movió ningún sat.",
