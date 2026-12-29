@@ -119,8 +119,9 @@ export function readyForRelease({ es, en }: Catalog) {
   );
 }
 
-// Keep the first public date stable across revisions.
-export const publishedOn: string | undefined = "2026-12-29";
+// First successful production deployment. Use a timezone-aware ISO timestamp
+// for both publication and subsequent public revisions.
+export const publishedOn: string | undefined = "2026-12-29T18:47:19Z";
 export const isPublished = Boolean(publishedOn) && readyForRelease(catalog);
 
 // Draft edits can predate first publication. Never advertise a modification

@@ -66,7 +66,7 @@ The quantum scare article pairs a real NIST announcement from August 2024 with a
 
 The Nostr.how and Trezor cards use the project’s own Nostr and wallet illustrations. The external screenshots were removed because reuse permission was unconfirmed. The cards still link to both original guides.
 
-On 2026-12-29, Ani approved the corrected Spanish NIP-05, fake prize and zap articles. The English versions retain the domain comparison, the two QuantaKrypto links, the public zap warning, the example amounts and the original source languages. The first publication date for all 34 pages is 2026-12-29.
+On 2026-12-29, Ani approved the corrected Spanish NIP-05, fake prize and zap articles. The English versions retain the domain comparison, the two QuantaKrypto links, the public zap warning, the example amounts and the original source languages. The first production deploy succeeded at `2026-12-29T18:47:19Z` for all 34 pages. Google’s Rich Results Test validated the article and breadcrumbs but flagged date-only values. Use that deployment timestamp for first publication and full UTC timestamps for future substantive updates. The reader displays a localized calendar date.
 
 ## Article inventory
 
@@ -125,7 +125,7 @@ References: [Next.js metadata and OG images](https://nextjs.org/docs/app/getting
 
 - Verified both local directories and the 31 available article routes (17 Spanish, 14 English) with the matching Gotcha destinations. These checks preceded approval of NIP-05, fake prizes and zaps.
 - Fetched 31 different localized 1200 × 630 PNGs directly from the development server. Confirmed the review pages and images carry noindex and the sitemap omits Learn and Gotcha.
-- Tested desktop banner navigation, keyboard navigation, Spanish-to-English switching and the mobile banner. Checked the 375 px article index from Zaps to Fake prizes and back through Gotcha. After a local demo finish, Keep playing opened the timed ad. The artwork and CTA both linked to the same English Gotcha. The skip control started disabled, enabled after the countdown and returned focus to the game on Enter. Public SEO checks remain pending.
+- Tested desktop banner navigation, keyboard navigation, Spanish-to-English switching and the mobile banner. Checked the 375 px article index from Zaps to Fake prizes and back through Gotcha. After a local demo finish, Keep playing opened the timed ad. The artwork and CTA both linked to the same English Gotcha. The skip control started disabled, enabled after the countdown and returned focus to the game on Enter. The public sitemap is registered in Google Search Console for bitbybit.com.ar.
 - Tested a production build locally with the gate closed. Both directories, the final article and its share image returned 404 in both locales. The corresponding Gotcha pages stayed available without a Learn link. No deployment was performed.
 
 ## Release candidate validation on 2026-12-29
