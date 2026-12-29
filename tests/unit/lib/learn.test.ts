@@ -129,7 +129,13 @@ describe("Learn editorial gates", () => {
         });
         expect(meta.alternates).toEqual({ canonical: post.url, languages });
         expect(post.datePublished).toBe(publishedOn);
-        expect(post.dateModified >= post.datePublished).toBe(true);
+        for (const timestamp of [post.datePublished, post.dateModified]) {
+          expect(timestamp).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+          expect(Number.isFinite(Date.parse(timestamp))).toBe(true);
+        }
+        expect(Date.parse(post.dateModified)).toBeGreaterThanOrEqual(
+          Date.parse(post.datePublished)
+        );
         expect(row?.lastModified).toBe(post.dateModified);
         expect(meta.openGraph).toMatchObject({
           url: post.url,
