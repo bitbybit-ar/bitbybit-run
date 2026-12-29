@@ -118,7 +118,7 @@ export default {
       title: "Respaldos de 12, 20 o 24 palabras",
       lang: "EN",
       url: "https://trezor.io/learn/security-privacy/personal-security-standards/understanding-trezor-wallet-backups-12-20-or-24-words",
-      photo: "/learn/trezor-source.webp",
+      illustration: "/ads/cloud-seed.png",
     },
     {
       site: "Trezor",

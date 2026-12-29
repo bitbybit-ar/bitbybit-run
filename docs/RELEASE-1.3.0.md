@@ -10,7 +10,7 @@ Gotcha places the fish next to the explanation on desktop and above it on narrow
 
 The Learn landing page introduces the topics and links to articles. Use Nunito Sans throughout the directory and reader, including article titles, headings, topic navigation, figures and notes. Keep the existing pixel artwork and the display type on ads, Gotcha and the rest of the app. Inline article pages use a left topic index on desktop and an expandable index on mobile. Mark the active article and link related articles. Keep the reading section free of fake ads, including the mobile sticky banner. Show a localized **Last updated** date near the headline.
 
-## Reviewing the first articles
+## Editorial review
 
 Run `npm run dev` and open the Spanish index at `/learn`. Review one complete Spanish draft and its sources before translating it. The same slug opens the reveal under `/gotcha/` and the share image under `/es/learn/<slug>/share.png`. Draft routes are available only in development. The public build omits Learn links, pages, social images and sitemap entries until the release gate passes.
 
@@ -64,7 +64,7 @@ The mining equipment article uses a fictional seller and illustrative revenue an
 
 The quantum scare article pairs a real NIST announcement from August 2024 with a fictional deadline and payment request. The two screens illustrate how a wallet can display a label supplied by the requester. Neither screen contains a payment address or a working QR code. We Are Bitcoin covers payment fields, QuantaKrypto covers QR phishing and independent verification, the FTC warns about requests to move money for protection and Bitcoin.org covers irreversible payments. Links checked on 2026-12-29.
 
-The current illustrations use original pixel art. The two local source thumbnails show the Nostr.how Snort profile example and the Trezor multi-share illustration from their linked guides. Confirm publication rights during review or remove the optional photo to use category art.
+The Nostr.how and Trezor cards use the project’s own Nostr and wallet illustrations. The external screenshots were removed because reuse permission was unconfirmed. The cards still link to both original guides.
 
 ## Article inventory
 
@@ -96,7 +96,7 @@ Each row is an editorial brief. All articles start as drafts.
 2. Draft the Spanish original. Use plain language, define terms on first use, give a concrete example and offer a practical takeaway. Check each factual claim against a primary or authoritative source. Include friendly-project links to specific relevant articles, after checking that they support the topic. Track Vaca Inteligente, QuantaKrypto, Mapping Bitcoin, WeAreBitcoin.org, Liberture, Obelisk, Wapu, La Crypta, LaWallet and Nostr WoT as candidates.
 3. Use a lead image and as many in-body figures as the explanation warrants. Use original illustration for the concept, annotated mockups for what a reader may see, and exact HTML diagrams for steps or relationships. Use clearly labeled mockups with fictional details. Keep important labels and takeaways available as text. Record asset credit or provenance, verify the right to publish it, and write meaningful localized alt text and captions. Deliver appropriately sized responsive sources and reserve their layout space.
 4. Ani reviews each Spanish article, its claims, sources and figures one at a time. After approval, translate it and check each section against the approved revision. Preserve the meaning of examples, quantities, warnings, qualifications and bold takeaways. Check the Gotcha text, links, image labels, alt text, metadata and reading time. Record the English fidelity check in the table and proceed to the next Spanish draft without requesting English sign-off.
-5. Store first publication and last substantive update separately. Keep the displayed date, metadata dates and sitemap dates consistent with the published locale. A copy edit or rebuild does not reset the substantive update date.
+5. Store first publication and last substantive update separately. Keep the displayed date, metadata dates and sitemap dates consistent with the published locale. The first public date is the earliest displayed update. After launch, a copy edit or rebuild does not reset the substantive update date.
 
 ### Reading time and article structure
 
@@ -118,6 +118,13 @@ Use image cards with the publisher, article title, language and direct link. Dur
 - Before launch, inspect the generated HTML for every article and locale. Verify unique metadata, canonical and alternate URLs, reciprocal links, sitemap inclusion and status codes. Fetch each OG image directly, check its dimensions and language, and spot-check share previews. Validate representative structured data with Google's Rich Results Test and inspect production URLs in Search Console once deployed.
 
 References: [Next.js metadata and OG images](https://nextjs.org/docs/app/getting-started/metadata-and-og-images) · [Google Article structured data](https://developers.google.com/search/docs/appearance/structured-data/article) · [Google localized pages](https://developers.google.com/search/docs/specialty/international/localized-versions)
+
+## Pre-release checks on 2026-12-29
+
+- Verified both local directories and the 31 available article routes (17 Spanish, 14 English) with the matching Gotcha destinations. The three outstanding Spanish reviews are listed above. Repeat the checks for all 34 routes once translations are complete.
+- Fetched 31 different localized 1200 × 630 PNGs directly from the development server. Confirmed the review pages and images carry noindex and the sitemap omits Learn and Gotcha.
+- Tested desktop banner navigation, keyboard navigation, Spanish-to-English switching and the mobile banner. Checked the 375 px article index from Zaps to Fake prizes and back through Gotcha. The demo interstitial and public SEO checks still need a final pass.
+- Tested a production build locally with the gate closed. Both directories, the final article and its share image returned 404 in both locales. The corresponding Gotcha pages stayed available without a Learn link. No deployment was performed.
 
 ## Release gates
 

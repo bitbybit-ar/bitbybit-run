@@ -24,6 +24,14 @@ you're playing to win quietly builds **healthier eating instincts**, teaches
 through a playful "scam museum" of fake ads where the only thing you can lose is
 a click. Learning through play, one bit at a time.
 
+### Learn from a fake ad
+
+Open a banner to see the animated fish and find out what the ad was promising.
+Choose **Aprendé más** or **Learn more** for the matching lesson. Browse the
+Spanish directory at `/learn` or English at `/en/learn`. Each article has an
+update date, a topic index and illustrated links to further reading. The index
+collapses on small screens. The reader and the reveal are free of ads.
+
 The [Learn release guide](docs/RELEASE-1.3.0.md) tracks individual Spanish approvals, English translation checks and publication requirements.
 
 → Read the full [`docs/MISSION.md`](docs/MISSION.md).

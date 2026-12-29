@@ -111,7 +111,7 @@ export default {
       title: "Cómo configurar tu identificador",
       lang: "ES",
       url: "https://nostr.how/es/guides/get-verified",
-      photo: "/learn/nostr-source.webp",
+      illustration: "/ads/nostr-verify.png",
     },
     {
       site: "LaWallet",

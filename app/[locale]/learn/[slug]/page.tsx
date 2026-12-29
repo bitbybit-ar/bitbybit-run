@@ -7,6 +7,7 @@ import { SourceImage } from "@/components/learn/source-image";
 import story from "@/components/learn/story.module.scss";
 import {
   articlesFor,
+  effectiveUpdate,
   findArticle,
   isPublished,
   readingMinutes,
@@ -51,10 +52,11 @@ export default async function ArticlePage({ params }: Props) {
       ))}
     </nav>
   );
+  const date = effectiveUpdate(article);
   const updated = new Intl.DateTimeFormat(locale, {
     dateStyle: "long",
     timeZone: "UTC",
-  }).format(new Date(article.updated));
+  }).format(new Date(date));
   return (
     <section className={styles.reader}>
       <aside className={styles.topiclist}>
@@ -79,7 +81,7 @@ export default async function ArticlePage({ params }: Props) {
         </div>
         <h1>{article.title}</h1>
         <small>
-          {t("updated")} · <time dateTime={article.updated}>{updated}</time> ·{" "}
+          {t("updated")} · <time dateTime={date}>{updated}</time> ·{" "}
           {t("minutes", { count: readingMinutes(article) })}
           {!isPublished && " · " + t(article.status)}
         </small>

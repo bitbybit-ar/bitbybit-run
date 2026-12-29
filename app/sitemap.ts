@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { catalog, isPublished } from "@/lib/learn/catalog";
+import { catalog, effectiveUpdate, isPublished } from "@/lib/learn/catalog";
 import { routing } from "@/i18n/routing";
 import { PUBLIC_PATHS, languageAlternates, localizedUrl } from "@/lib/seo";
 
@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         const path = "/learn/" + article.id;
         pages.push({
           url: localizedUrl(locale, path),
-          lastModified: article.updated,
+          lastModified: effectiveUpdate(article),
           alternates: { languages: languageAlternates(path) },
         });
       }

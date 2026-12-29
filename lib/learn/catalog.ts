@@ -117,6 +117,14 @@ export function readyForRelease({ es, en }: Catalog) {
 export const publishedOn: string | undefined = undefined;
 export const isPublished = Boolean(publishedOn) && readyForRelease(catalog);
 
+// Draft edits can predate first publication. Never advertise a modification
+// before a reader could have seen the article.
+export function effectiveUpdate(article: Article) {
+  return isPublished && publishedOn && publishedOn > article.updated
+    ? publishedOn
+    : article.updated;
+}
+
 export function articlesFor(locale: string): Article[] {
   if (!isPublished && process.env.NODE_ENV !== "development") return [];
   if (locale === "es" || locale === "en") return catalog[locale];

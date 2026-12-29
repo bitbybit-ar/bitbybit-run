@@ -1,12 +1,17 @@
 import type { Metadata } from "next";
 import { getSiteUrl } from "@/lib/env";
 import { languageAlternates, localizedUrl, NOINDEX } from "@/lib/seo";
-import { isPublished, publishedOn, type Article } from "./catalog";
+import {
+  effectiveUpdate,
+  isPublished,
+  publishedOn,
+  type Article,
+} from "./catalog";
 
 type Locale = Parameters<typeof localizedUrl>[0];
 
 export function articleMetadata(locale: Locale, article: Article): Metadata {
-  const { title, description, id, updated } = article;
+  const { title, description, id } = article;
   const path = `/learn/${id}`;
   const url = localizedUrl(locale, path);
   const image = {
@@ -31,7 +36,7 @@ export function articleMetadata(locale: Locale, article: Article): Metadata {
       url,
       images: [image],
       publishedTime: publishedOn,
-      modifiedTime: updated,
+      modifiedTime: effectiveUpdate(article),
     },
     twitter: {
       card: "summary_large_image",
@@ -66,7 +71,7 @@ export function articleJsonLd(
         author,
         publisher: author,
         datePublished: publishedOn,
-        dateModified: article.updated,
+        dateModified: effectiveUpdate(article),
         image: new URL(`/ads/${article.id}.png`, getSiteUrl()).href,
       },
       {

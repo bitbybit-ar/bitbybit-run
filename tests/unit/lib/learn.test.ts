@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { FAKE_AD_IDS } from "@/lib/fake-ads/ads";
 import {
   articlesFor,
+  effectiveUpdate,
+  publishedOn,
   catalog,
   findArticle,
   readingMinutes,
@@ -90,6 +92,55 @@ describe("Learn editorial gates", () => {
       expect(sitemap().some((row) => row.url.includes("/learn"))).toBe(false);
     }
   });
+  it("aligns published pages, alternate links, structured data and the sitemap", () => {
+    const rows = sitemap().filter(({ url }) =>
+      new URL(url).pathname.includes("/learn")
+    );
+    if (!isPublished) {
+      expect(rows).toEqual([]);
+      return;
+    }
+    expect(rows).toHaveLength(2 * (1 + FAKE_AD_IDS.length));
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const locale of ["es", "en"] as const) {
+      const prefix = locale === "es" ? "" : "/en";
+      for (const article of catalog[locale]) {
+        const path = "/learn/" + article.id;
+        const row = rows.find(
+          ({ url }) => new URL(url).pathname === prefix + path
+        );
+        const meta = articleMetadata(locale, article);
+        const [post, crumbs] = JSON.parse(
+          articleJsonLd(locale, article, "Learn")
+        )["@graph"];
+        const languages = row?.alternates?.languages;
+        expect(row?.url).toBe(post.url);
+        expect(languages).toEqual({
+          es: new URL(path, post.url).href,
+          en: new URL("/en" + path, post.url).href,
+          "x-default": new URL(path, post.url).href,
+        });
+        expect(meta.alternates).toEqual({ canonical: post.url, languages });
+        expect(post.datePublished).toBe(publishedOn);
+        expect(post.dateModified >= post.datePublished).toBe(true);
+        expect(row?.lastModified).toBe(post.dateModified);
+        expect(meta.openGraph).toMatchObject({
+          url: post.url,
+          publishedTime: post.datePublished,
+          modifiedTime: post.dateModified,
+          locale,
+        });
+        expect(crumbs.itemListElement[1].item).toBe(post.url);
+        expect(post.inLanguage).toBe(locale);
+        expect(meta.robots).toBeUndefined();
+        titles.add(post.headline);
+        descriptions.add(post.description);
+      }
+    }
+    expect(titles.size).toBe(2 * FAKE_AD_IDS.length);
+    expect(descriptions.size).toBe(titles.size);
+  });
   for (const locale of ["es", "en"] as const) {
     it(`keeps ${locale} articles within three minutes and gives each a distinct share image`, () => {
       const images = new Set<string>();
@@ -129,7 +180,7 @@ describe("Learn editorial gates", () => {
           "@graph"
         ];
         expect(graph[0].url).toBe(metadata.openGraph?.url);
-        expect(graph[0].dateModified).toBe(article.updated);
+        expect(graph[0].dateModified).toBe(effectiveUpdate(article));
       }
       expect(images.size).toBe(catalog[locale].length);
     });
