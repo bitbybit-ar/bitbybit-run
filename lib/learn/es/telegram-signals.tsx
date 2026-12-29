@@ -6,7 +6,7 @@ export default {
   name: "Señales de Telegram",
   category: "scams",
   updated: "2026-12-28",
-  status: "draft",
+  status: "approved",
   headline: "¿Y la décima operación?",
   reveal:
     "El anuncio te invitaba a entrar gratis. Una vez adentro, las capturas de ganancias pueden convencerte de pagar por recomendaciones para comprar y vender bitcoin.",
