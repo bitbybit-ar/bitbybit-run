@@ -6,7 +6,7 @@ export default {
   name: "Comisiones en Lightning",
   category: "scams",
   updated: "2026-12-29",
-  status: "draft",
+  status: "approved",
   headline: "¿Quién te paga ese 50 %?",
   reveal:
     "El anuncio ofrecía activar un rendimiento con un botón. Dejar tus sats en un canal de Lightning no genera intereses.",
