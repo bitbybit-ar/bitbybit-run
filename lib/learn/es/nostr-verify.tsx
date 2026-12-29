@@ -6,7 +6,7 @@ export default {
   name: "Identidad en Nostr",
   category: "nostr",
   updated: "2026-12-28",
-  status: "draft",
+  status: "approved",
   headline: "¿Qué te dice esa tilde?",
   reveal:
     "Dos perfiles pueden tener la misma foto y el mismo nombre. Una dirección de Nostr te da otra pista para distinguirlos.",

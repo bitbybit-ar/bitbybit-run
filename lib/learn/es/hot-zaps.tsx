@@ -6,7 +6,7 @@ export default {
   name: "Zaps en Nostr",
   category: "nostr",
   updated: "2026-12-28",
-  status: "draft",
+  status: "approved",
   headline: "El perfil era inventado",
   reveal:
     "El anuncio prometía presentarte a alguien cerca de tu casa. En una trampa así, la foto puede ser falsa y el pago, muy real.",

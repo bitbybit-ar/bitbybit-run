@@ -9,9 +9,21 @@ import { createSessionToken, verifySessionToken } from "@/lib/session-jwt";
 // session is a rolling window (see `SESSION_TTL_DAYS`). Kept minimal — no CSP
 // layer yet.
 const intlMiddleware = createMiddleware(routing);
+// Shared Learn URLs and their Gotcha links must resolve to the language
+// advertised by the URL, even with a different browser language or cookie.
+const lessonMiddleware = createMiddleware({
+  ...routing,
+  localeDetection: false,
+  alternateLinks: false,
+});
 
 export default async function proxy(request: NextRequest) {
-  const response = intlMiddleware(request);
+  const middleware = /^\/(?:es\/|en\/)?(?:learn|gotcha)(?:\/|$)/.test(
+    request.nextUrl.pathname
+  )
+    ? lessonMiddleware
+    : intlMiddleware;
+  const response = middleware(request);
 
   // Rolling session: every page navigation re-mints the JWT with a fresh
   // `SESSION_TTL_DAYS` clock, so an active user effectively never gets logged

@@ -6,7 +6,7 @@ export default {
   name: "Premios falsos",
   category: "scams",
   updated: "2026-12-28",
-  status: "draft",
+  status: "approved",
   headline: "El premio era el anzuelo",
   reveal:
     "Te prometieron un bitcoin. En un sorteo falso, el siguiente mensaje puede pedirte plata para liberar el premio.",

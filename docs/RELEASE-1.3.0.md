@@ -12,15 +12,15 @@ The Learn landing page introduces the topics and links to articles. Use Nunito S
 
 ## Editorial review
 
-Run `npm run dev` and open the Spanish index at `/learn`. Review one complete Spanish draft and its sources before translating it. The same slug opens the reveal under `/gotcha/` and the share image under `/es/learn/<slug>/share.png`. Draft routes are available only in development. The public build omits Learn links, pages, social images and sitemap entries until the release gate passes.
+Run `npm run dev` and open the Spanish index at `/learn`. Review one complete Spanish draft and its sources before translating it. The same slug opens the reveal under `/gotcha/` and the share image under `/es/learn/<slug>/share.png`. Draft routes are available only in development. The release gate requires every ad to have an approved Spanish original and a verified English translation. Version 1.3.0 meets that requirement for all 17 ads.
 
 | Article           | Spanish                                                                                 | English                                                                                             |
 | ----------------- | --------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
 | Recovery phrase   | [Approved](http://localhost:3000/learn/cloud-seed) · Ani · 2026-12-25 · `3ed9bbc`       | [Translation verified](http://localhost:3000/en/learn/cloud-seed) · 2026-12-25 · ES `3ed9bbc`       |
 | Bitcoin Pizza Day | [Approved](http://localhost:3000/learn/btc-pizza) · Ani · 2026-12-25 · `1453fd0`        | [Translation verified](http://localhost:3000/en/learn/btc-pizza) · 2026-12-25 · ES `1453fd0`        |
-| NIP-05            | [Awaiting review](http://localhost:3000/learn/nostr-verify)                             | Pending Spanish approval                                                                            |
-| Fake prizes       | [Awaiting review](http://localhost:3000/learn/free-bitcoin)                             | Pending Spanish approval                                                                            |
-| Zaps on Nostr     | [Awaiting review](http://localhost:3000/learn/hot-zaps)                                 | Pending Spanish approval                                                                            |
+| NIP-05            | [Approved](http://localhost:3000/learn/nostr-verify) · Ani · 2026-12-29 · `873de2a`     | [Translation verified](http://localhost:3000/en/learn/nostr-verify) · 2026-12-29 · ES `873de2a`     |
+| Fake prizes       | [Approved](http://localhost:3000/learn/free-bitcoin) · Ani · 2026-12-29 · `a2f4da8`     | [Translation verified](http://localhost:3000/en/learn/free-bitcoin) · 2026-12-29 · ES `a2f4da8`     |
+| Zaps on Nostr     | [Approved](http://localhost:3000/learn/hot-zaps) · Ani · 2026-12-29 · `f5a18e3`         | [Translation verified](http://localhost:3000/en/learn/hot-zaps) · 2026-12-29 · ES `f5a18e3`         |
 | Fast returns      | [Approved](http://localhost:3000/learn/lambo-90-days) · Ani · 2026-12-28 · `ba391ea`    | [Translation verified](http://localhost:3000/en/learn/lambo-90-days) · 2026-12-28 · ES `ba391ea`    |
 | Browser mining    | [Approved](http://localhost:3000/learn/browser-miner) · Ani · 2026-12-28 · `e1f340c`    | [Translation verified](http://localhost:3000/en/learn/browser-miner) · 2026-12-28 · ES `e1f340c`    |
 | Sat faucets       | [Approved](http://localhost:3000/learn/sat-faucet) · Ani · 2026-12-28 · `ff7f0db`       | [Translation verified](http://localhost:3000/en/learn/sat-faucet) · 2026-12-28 · ES `ff7f0db`       |
@@ -65,6 +65,8 @@ The mining equipment article uses a fictional seller and illustrative revenue an
 The quantum scare article pairs a real NIST announcement from August 2024 with a fictional deadline and payment request. The two screens illustrate how a wallet can display a label supplied by the requester. Neither screen contains a payment address or a working QR code. We Are Bitcoin covers payment fields, QuantaKrypto covers QR phishing and independent verification, the FTC warns about requests to move money for protection and Bitcoin.org covers irreversible payments. Links checked on 2026-12-29.
 
 The Nostr.how and Trezor cards use the project’s own Nostr and wallet illustrations. The external screenshots were removed because reuse permission was unconfirmed. The cards still link to both original guides.
+
+On 2026-12-29, Ani approved the corrected Spanish NIP-05, fake prize and zap articles. The English versions retain the domain comparison, the two QuantaKrypto links, the public zap warning, the example amounts and the original source languages. The first publication date for all 34 pages is 2026-12-29.
 
 ## Article inventory
 
@@ -121,10 +123,16 @@ References: [Next.js metadata and OG images](https://nextjs.org/docs/app/getting
 
 ## Pre-release checks on 2026-12-29
 
-- Verified both local directories and the 31 available article routes (17 Spanish, 14 English) with the matching Gotcha destinations. The three outstanding Spanish reviews are listed above. Repeat the checks for all 34 routes once translations are complete.
+- Verified both local directories and the 31 available article routes (17 Spanish, 14 English) with the matching Gotcha destinations. These checks preceded approval of NIP-05, fake prizes and zaps.
 - Fetched 31 different localized 1200 × 630 PNGs directly from the development server. Confirmed the review pages and images carry noindex and the sitemap omits Learn and Gotcha.
 - Tested desktop banner navigation, keyboard navigation, Spanish-to-English switching and the mobile banner. Checked the 375 px article index from Zaps to Fake prizes and back through Gotcha. After a local demo finish, Keep playing opened the timed ad. The artwork and CTA both linked to the same English Gotcha. The skip control started disabled, enabled after the countdown and returned focus to the game on Enter. Public SEO checks remain pending.
 - Tested a production build locally with the gate closed. Both directories, the final article and its share image returned 404 in both locales. The corresponding Gotcha pages stayed available without a Learn link. No deployment was performed.
+
+## Release candidate validation on 2026-12-29
+
+- Built v1.3.0 with all 17 approved pairs enabled. The local production server returned both directories, 34 article pages and 34 matching Gotcha pages in the requested language even with an opposite language preference and cookie. Learn and Gotcha resolve by URL. Other routes keep browser language negotiation.
+- Checked a single visible heading, distinct localized titles and descriptions, canonical and reciprocal language links (including Spanish x-default), Open Graph and Twitter metadata, BlogPosting and BreadcrumbList JSON-LD, dates and sitemap entries. All 34 share images returned distinct 1200 × 630 PNGs. Gotcha routes were noindex and excluded from the sitemap.
+- Build, lint, formatting, type checks, 310 unit tests and two local multiplayer tests passed. Recheck the deployed URLs after merging. Search Console indexing is a separate post-release check.
 
 ## Release gates
 

@@ -27,3 +27,22 @@ it("respects explicit English links, saved Spanish and the Spanish fallback", as
     (await visit("/", "es", "NEXT_LOCALE=en")).headers.get("location")
   ).toBe("https://example.com/en");
 });
+
+it("keeps lesson and Gotcha URLs in their linked language regardless of browser or cookie", async () => {
+  for (const path of [
+    "/learn",
+    "/learn/nostr-verify",
+    "/gotcha/nostr-verify",
+  ]) {
+    const spanish = await visit(path, "en-US", "NEXT_LOCALE=en");
+    expect(spanish.headers.get("location")).toBeNull();
+    expect(spanish.headers.get("x-middleware-rewrite")).toBe(
+      "https://example.com/es" + path
+    );
+    const english = await visit("/en" + path, "es-AR", "NEXT_LOCALE=es");
+    expect(english.headers.get("location")).toBeNull();
+  }
+  expect((await visit("/leaderboard", "en")).headers.get("location")).toBe(
+    "https://example.com/en/leaderboard"
+  );
+});

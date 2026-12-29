@@ -2,6 +2,9 @@ import { Children, isValidElement, type ReactNode } from "react";
 import { FAKE_AD_IDS, type FakeAd } from "@/lib/fake-ads/ads";
 import pizzaEn from "./en/btc-pizza";
 import walletEn from "./en/cloud-seed";
+import nostrEn from "./en/nostr-verify";
+import prizesEn from "./en/free-bitcoin";
+import zapsEn from "./en/hot-zaps";
 import lamboEn from "./en/lambo-90-days";
 import minerEn from "./en/browser-miner";
 import faucetEn from "./en/sat-faucet";
@@ -81,6 +84,9 @@ export const catalog: Catalog = {
   en: [
     walletEn,
     pizzaEn,
+    nostrEn,
+    prizesEn,
+    zapsEn,
     lamboEn,
     minerEn,
     faucetEn,
@@ -113,8 +119,8 @@ export function readyForRelease({ es, en }: Catalog) {
   );
 }
 
-// Set the first publication date in the release commit after editorial sign-off.
-export const publishedOn: string | undefined = undefined;
+// Keep the first public date stable across revisions.
+export const publishedOn: string | undefined = "2026-12-29";
 export const isPublished = Boolean(publishedOn) && readyForRelease(catalog);
 
 // Draft edits can predate first publication. Never advertise a modification

@@ -56,6 +56,16 @@ describe("Learn editorial gates", () => {
       })
     ).toBe(false);
   });
+  it("publishes all 17 lessons in matching order for the 1.3 release", () => {
+    expect(isPublished).toBe(true);
+    expect(catalog.es).toHaveLength(17);
+    expect(catalog.en.map((a) => a.id)).toEqual(catalog.es.map((a) => a.id));
+    for (const locale of ["es", "en"] as const) {
+      expect(articlesFor(locale)).toHaveLength(17);
+      for (const id of FAKE_AD_IDS)
+        expect(findArticle(locale, id)?.id).toBe(id);
+    }
+  });
   it("pairs each English translation with an approved Spanish original", () => {
     for (const translation of catalog.en) {
       const original = catalog.es.find(
@@ -81,16 +91,12 @@ describe("Learn editorial gates", () => {
     for (const id of FAKE_AD_IDS)
       expect(existsSync("public/ads/" + id + ".png")).toBe(true);
   });
-  it("shows drafts locally and omits them from production routes and sitemap", () => {
+  it("rejects unknown articles and invalid locales", () => {
     vi.stubEnv("NODE_ENV", "development");
     expect(findArticle("es", "cloud-seed")?.id).toBe("cloud-seed");
     expect(findArticle("es", "unknown")).toBeUndefined();
-    vi.stubEnv("NODE_ENV", "production");
-    if (!isPublished) {
-      expect(articlesFor("es")).toEqual([]);
-      expect(articlesFor("en")).toEqual([]);
-      expect(sitemap().some((row) => row.url.includes("/learn"))).toBe(false);
-    }
+    expect(articlesFor("fr")).toEqual([]);
+    expect(findArticle("en", "wallet-airdrop")).toBeUndefined();
   });
   it("aligns published pages, alternate links, structured data and the sitemap", () => {
     const rows = sitemap().filter(({ url }) =>
