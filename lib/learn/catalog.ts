@@ -12,6 +12,7 @@ import pumpEn from "./en/shitcoin-1000x";
 import nftEn from "./en/nft-rare";
 import signalsEn from "./en/telegram-signals";
 import lightningEn from "./en/lightning-yield";
+import rigEn from "./en/mining-rig";
 import wallet from "./es/cloud-seed";
 import pizza from "./es/btc-pizza";
 import nostr from "./es/nostr-verify";
@@ -28,6 +29,7 @@ import nft from "./es/nft-rare";
 import signals from "./es/telegram-signals";
 import lightning from "./es/lightning-yield";
 import rig from "./es/mining-rig";
+import quantum from "./es/quantum-safe";
 
 type Source = {
   site: string;
@@ -73,6 +75,7 @@ export const catalog: Catalog = {
     signals,
     lightning,
     rig,
+    quantum,
   ],
   en: [
     walletEn,
@@ -87,6 +90,7 @@ export const catalog: Catalog = {
     nftEn,
     signalsEn,
     lightningEn,
+    rigEn,
   ],
 };
 

@@ -6,7 +6,7 @@ export default {
   name: "Equipos de minería",
   category: "scams",
   updated: "2026-12-29",
-  status: "draft",
+  status: "approved",
   headline: "¿Y la factura de luz?",
   reveal:
     "El anuncio te apuraba con un 90 % de descuento. Todavía no sabés si el vendedor tiene el equipo ni cuánto te costaría mantenerlo encendido.",
