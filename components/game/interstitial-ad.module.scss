@@ -43,8 +43,8 @@
   overflow-wrap: anywhere;
   background-color: $color-surface;
   border: 3px solid $color-highlight;
-  border-radius: $border-radius-sm;
-  box-shadow: 6px 6px 0 $pixel-shadow;
+  border-radius: $border-radius-lg;
+  box-shadow: 3px 4px 0 $arcade-edge;
   text-align: center;
   animation: pop-in 0.25s ease;
 }
@@ -129,9 +129,11 @@
   }
 }
 
-.emoji {
-  font-size: 4rem;
-  line-height: 1;
+.art {
+  width: min(240px, 42dvh, 100%);
+  height: auto;
+  image-rendering: pixelated;
+  border-radius: $border-radius-md;
 }
 
 .title {

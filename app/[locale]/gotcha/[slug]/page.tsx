@@ -3,6 +3,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button/button";
 import { FAKE_AD_IDS } from "@/lib/fake-ads/ads";
 import { routing } from "@/i18n/routing";
+import { findArticle } from "@/lib/learn/catalog";
 import styles from "./page.module.scss";
 
 type Props = {
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
   const t = await getTranslations({ locale, namespace: "fakeAds" });
   return {
-    title: gagKey(t, slug, "headline"),
+    title: findArticle(locale, slug)?.headline ?? gagKey(t, slug, "headline"),
     // Don't let the joke pages pollute search results.
     robots: { index: false, follow: false },
   };
@@ -42,24 +43,40 @@ export default async function GotchaPage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("fakeAds");
 
+  const article = findArticle(locale, slug);
+  const learn = await getTranslations("learn");
   return (
-    <div className={styles.page}>
-      <span className={styles.fish} aria-hidden="true">
-        🎣
-      </span>
-      <p className={styles.kicker}>{t("gagKicker")}</p>
-      <h1 className={styles.headline}>{gagKey(t, slug, "headline")}</h1>
-      <p className={styles.body}>{gagKey(t, slug, "body")}</p>
-      <p className={styles.disclaimer}>{t("gagDisclaimer")}</p>
-
-      <div className={styles.actions}>
-        <Button href="/" size="lg">
-          {t("gagBackHome")}
-        </Button>
-        <Button href="/how-to-play" variant="outline" size="lg">
-          {t("gagLearn")}
-        </Button>
+    <section className={styles["reveal-shell"]}>
+      <div className={styles["reveal-card"]}>
+        <div className={styles["reveal-art"]} aria-hidden="true">
+          <div className={styles.catch}>
+            <i />
+            <i />
+            <i />
+            <i />
+          </div>
+        </div>
+        <div className={styles.explanation}>
+          <p className={styles.kicker}>{t("gagKicker")}</p>
+          <h1>{article?.headline ?? gagKey(t, slug, "headline")}</h1>
+          <p>{article?.reveal ?? gagKey(t, slug, "body")}</p>
+          {article && <p className={styles.question}>{article.hook}</p>}
+          <div className={styles.choices}>
+            {article && (
+              <Button href={"/learn/" + article.id}>{learn("more")} →</Button>
+            )}
+            <Button href="/" variant={article ? "ghost" : "primary"}>
+              {t("gagBackHome")}
+            </Button>
+            {!article && (
+              <Button href="/how-to-play" variant="outline">
+                {t("gagLearn")}
+              </Button>
+            )}
+          </div>
+          <small>{t("gagDisclaimer")}</small>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

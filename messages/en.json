@@ -430,6 +430,25 @@
     "network": "Connection failed. Check your network and try again.",
     "notFound": "We couldn't find what you were looking for."
   },
+  "learn": {
+    "title": "Learn",
+    "description": "Short guides to Bitcoin, Nostr and online safety inspired by the ads in BitByBit RUN.",
+    "more": "Learn more",
+    "index": "Articles",
+    "updated": "Last updated",
+    "minutes": "{count} min read",
+    "reading": "Further reading",
+    "back": "See the ad explained",
+    "verified": "Translation verified · Unpublished",
+    "approved": "Copy approved · Unpublished",
+    "draft": "Draft",
+    "categories": {
+      "wallet": "Wallets",
+      "history": "Bitcoin history",
+      "nostr": "Nostr",
+      "scams": "Digital safety"
+    }
+  },
   "fakeAds": {
     "regionLabelLeft": "Fake advertising (left)",
     "regionLabelRight": "Fake advertising (right)",
@@ -445,23 +464,23 @@
     "gagLearn": "Learn to play",
     "ads": {
       "free-bitcoin": {
-        "title": "You won 1 BTC! 🎉",
+        "title": "You won 1 BTC!",
         "cta": "Claim now"
       },
       "hot-zaps": {
-        "title": "Singles nearby want your zaps 💜",
+        "title": "Singles nearby want your zaps",
         "cta": "See profiles"
       },
       "cloud-seed": {
-        "title": "Back up your seed to the cloud ☁️✅",
+        "title": "Back up your seed to the cloud",
         "cta": "Upload seed"
       },
       "lambo-90-days": {
-        "title": "Lambo in 90 days 🏎️",
+        "title": "Lambo in 90 days",
         "cta": "I want mine"
       },
       "browser-miner": {
-        "title": "Mine BTC in your browser ⛏️",
+        "title": "Mine BTC in your browser",
         "cta": "Start mining"
       },
       "sat-faucet": {
@@ -469,51 +488,47 @@
         "cta": "Start clicking"
       },
       "double-btc": {
-        "title": "Send 1 BTC, get 2 back 🚀",
+        "title": "Send 1 BTC, get 2 back",
         "cta": "Double now"
       },
       "scarcity-21m": {
-        "title": "Only 21M left! Act NOW ⏳",
+        "title": "Only 21M left! Act NOW",
         "cta": "Before it's gone"
       },
       "elon-giveaway": {
-        "title": "Elon is giving away BTC LIVE 🔴",
+        "title": "Elon is giving away BTC LIVE",
         "cta": "Join the stream"
       },
       "shitcoin-1000x": {
-        "title": "$SCAM does 1000x this week 📈",
+        "title": "$SCAM does 1000x this week",
         "cta": "Buy now"
       },
       "nft-rare": {
-        "title": "ULTRA RARE NFT — 3 left 🖼️",
+        "title": "ULTRA RARE NFT — 3 left",
         "cta": "Mint it"
       },
-      "wallet-airdrop": {
-        "title": "Connect your wallet to the airdrop 🪂",
-        "cta": "Connect wallet"
-      },
       "telegram-signals": {
-        "title": "VIP signals group 💎📲",
+        "title": "VIP signals group",
         "cta": "Join free"
       },
       "lightning-yield": {
-        "title": "50% APY on your Lightning channel ⚡",
+        "title": "50% APY on your Lightning channel",
         "cta": "Enable yield"
       },
       "nostr-verify": {
-        "title": "Verify your Nostr account ✅",
+        "title": "Verify your Nostr account",
         "cta": "Verify now"
       },
       "mining-rig": {
-        "title": "Mining rig -90% TODAY ⛏️🔥",
+        "title": "Mining rig -90% TODAY",
         "cta": "Grab the deal"
       },
       "quantum-safe": {
-        "title": "Quantum is coming for your BTC! 🛡️",
+        "title": "Quantum is coming for your BTC!",
         "cta": "Protect now"
       },
       "btc-pizza": {
-        "title": "2 pizzas for 10,000 BTC 🍕",
+        "title": "2 pizzas for 10,000 BTC",
         "cta": "Order now"
       }
     },
@@ -562,10 +577,6 @@
         "headline": "The JPG is still free with right-click 🖱️",
         "body": "You paid for the 'right' to a link that can die tomorrow. The art is nice; the urgency isn't."
       },
-      "wallet-airdrop": {
-        "headline": "You connected your wallet to nothing 🕳️",
-        "body": "Those 'airdrops' that ask you to connect and sign are wallet drainers. Never sign what you don't understand."
-      },
       "telegram-signals": {
         "headline": "The only signal was 'run' 🏃",
         "body": "'Signal' groups make money selling you the entry, not trading. Alpha isn't sold in a Telegram."
@@ -583,8 +594,8 @@
         "body": "'Unmissable' mining deals are usually empty boxes or prepaid scams. If it's too cheap, it's smoke."
       },
       "quantum-safe": {
-        "headline": "Your BTC isn't in quantum danger today 🛡️",
-        "body": "Quantum fear is the new excuse to make you move your coins to a 'safe' wallet someone else controls. Relax."
+        "headline": "Whose vault is it?",
+        "body": "Someone else chose the address in the ad. If you confirm the payment, you send them your bitcoin."
       },
       "btc-pizza": {
         "headline": "That pizza got really expensive 🍕",

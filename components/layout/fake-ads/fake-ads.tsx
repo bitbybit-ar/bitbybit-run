@@ -1,8 +1,9 @@
 "use client";
+import Image from "next/image";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/routing";
+import { Link, usePathname } from "@/i18n/routing";
 import { CloseIcon } from "@/components/icons";
 import { FAKE_ADS, type FakeAd } from "@/lib/fake-ads/ads";
 import { cn } from "@/lib/utils";
@@ -76,6 +77,7 @@ function refill(prev: AdState, closed: Set<string>): AdState {
  * whole pool is dismissed, which earns a small reward.
  */
 export function FakeAds() {
+  const pathname = usePathname();
   const t = useTranslations("fakeAds");
   const [state, setState] = useState<AdState | null>(null);
   const [leaving, setLeaving] = useState<Set<string>>(() => new Set());
@@ -134,7 +136,13 @@ export function FakeAds() {
   }, []);
 
   // Nothing until mounted.
-  if (!state) return null;
+  if (
+    !state ||
+    pathname === "/learn" ||
+    pathname.startsWith("/learn/") ||
+    pathname.startsWith("/gotcha/")
+  )
+    return null;
 
   const allClosed =
     state.left.length === 0 &&
@@ -156,9 +164,6 @@ export function FakeAds() {
           )}
         >
           <span className={styles.badge}>{t("badgeAd")}</span>
-          <span className={styles.sticker} aria-hidden="true">
-            {ad.sticker}
-          </span>
           <button
             type="button"
             className={styles.close}
@@ -172,9 +177,14 @@ export function FakeAds() {
             className={styles.link}
             aria-label={t(`ads.${ad.id}.title`)}
           >
-            <span className={styles.emoji} aria-hidden="true">
-              {ad.emoji}
-            </span>
+            <Image
+              src={"/ads/" + ad.id + ".png"}
+              alt=""
+              className={styles.art}
+              unoptimized
+              width={160}
+              height={160}
+            />
             <span className={styles.title}>{t(`ads.${ad.id}.title`)}</span>
             <span className={styles.cta}>{t(`ads.${ad.id}.cta`)}</span>
           </Link>
@@ -208,9 +218,6 @@ export function FakeAds() {
       aria-label={t("regionLabelLeft")}
     >
       <span className={styles.badge}>{t("badgeAd")}</span>
-      <span className={styles.sticker} aria-hidden="true">
-        {ad.sticker}
-      </span>
       <button
         type="button"
         className={styles.close}
@@ -224,9 +231,14 @@ export function FakeAds() {
         className={styles.bannerLink}
         aria-label={t(`ads.${ad.id}.title`)}
       >
-        <span className={styles.emoji} aria-hidden="true">
-          {ad.emoji}
-        </span>
+        <Image
+          src={"/ads/" + ad.id + ".png"}
+          alt=""
+          className={styles.art}
+          unoptimized
+          width={160}
+          height={160}
+        />
         <span className={styles.bannerCopy}>
           <span className={styles.title}>{t(`ads.${ad.id}.title`)}</span>
           <span className={styles.cta}>{t(`ads.${ad.id}.cta`)}</span>

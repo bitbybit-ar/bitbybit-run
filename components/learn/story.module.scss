@@ -1,0 +1,164 @@
+.story p + p,
+.story aside + p {
+  margin-top: 14px;
+}
+.story figure,
+.story .note {
+  margin: 22px 0;
+}
+.story strong {
+  color: var(--color-text-primary);
+}
+.story figure:not(.two-paths),
+.story .note {
+  background: var(--color-surface);
+  padding: clamp(14px, 2.5vw, 22px);
+  border-radius: 12px;
+  border: 2px solid var(--color-border);
+}
+.story figcaption,
+.story .dispatch time {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--color-text-secondary);
+}
+.story .note {
+  border-left: 5px solid var(--track-green);
+}
+.story .note > strong,
+.story .dispatch strong {
+  display: block;
+  font: 700 1.25rem/1.25 var(--font-body);
+  margin-bottom: 6px;
+}
+.story .note p,
+.story .dispatch p,
+.story .key-check p {
+  font-size: 1rem;
+}
+.two-paths,
+.profiles,
+.handles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.two-paths > div,
+.profiles > div,
+.handles > div {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  gap: 7px;
+  border-radius: 10px;
+  padding: 16px 10px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+.two-paths > div > strong {
+  margin-top: auto;
+  color: var(--ranking-accent);
+}
+.two-paths > div:last-of-type > strong,
+.profiles > div:first-child strong {
+  color: var(--guide-energy);
+}
+.two-paths figcaption,
+.handles figcaption {
+  grid-column: 1/-1;
+}
+
+.dispatch {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.dispatch .pizzeria {
+  width: 32%;
+  flex: none;
+  border-radius: 8px;
+}
+.dispatch time {
+  display: block;
+  margin-bottom: 6px;
+}
+.story code,
+.story mark {
+  border-radius: 4px;
+  padding: 1px 4px;
+  font-size: 0.96em;
+  overflow-wrap: anywhere;
+}
+.story mark {
+  color: var(--track-action-text);
+  background: var(--track-action);
+}
+.story code {
+  color: var(--zap-ink);
+  background: var(--zap-panel);
+}
+.profiles > div,
+.handles > div {
+  background: var(--color-bg);
+}
+.profiles .avatar {
+  width: 58px;
+  border-radius: 50%;
+}
+.profiles > div:last-child strong {
+  color: var(--ranking-accent);
+}
+.registry {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 0 14px;
+}
+.key-check p {
+  margin-top: 14px;
+}
+.inbox blockquote {
+  display: block;
+  padding: 16px;
+  margin-top: 10px;
+  background: var(--color-bg);
+  border-radius: 12px 12px 12px 0;
+  font-weight: 700;
+  line-height: 1.75;
+}
+
+.pizzeria,
+.avatar {
+  display: block;
+  aspect-ratio: 1;
+  background: center/cover;
+  image-rendering: pixelated;
+}
+.pizzeria {
+  background-image: url("/learn/history.webp");
+}
+.avatar {
+  background-image: url("/ads/nostr-verify.png");
+}
+@media (max-width: 540px) {
+  .two-paths,
+  .handles {
+    grid-template-columns: 1fr;
+  }
+  .dispatch {
+    flex-direction: column;
+    align-items: start;
+  }
+  .dispatch .pizzeria {
+    width: 120px;
+  }
+  .profiles {
+    font-size: 0.88rem;
+    gap: 8px;
+  }
+  .profiles > div {
+    padding-inline: 4px;
+  }
+}

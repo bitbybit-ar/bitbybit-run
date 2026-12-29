@@ -8,7 +8,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > Design and gameplay details live in [`docs/`](docs/README.md). This file is the
 > release-facing log — each tagged release maps to a version section below.
 
-## [Unreleased]
+## [1.3.0] — 2026-12-29
+
+### Added
+
+- Connect each of the 17 fake ads to a short, illustrated Learn article in Spanish and English. Explore related lessons through a desktop sidebar or an expandable mobile index. Each article includes a last-updated date, reading time and links to further reading.
+- Publish localized metadata, canonical URLs, language alternates, structured data, sitemap entries and 34 article-specific social preview images.
+- Document the Spanish editorial review and English translation checks in the [release guide](docs/RELEASE-1.3.0.md).
+
+### Changed
+
+- Update the 17 remaining fake ads with pixel illustrations and use an animated fish reveal on Gotcha pages.
+
+### Removed
+
+- Retire the wallet connection ad and its Gotcha page to keep the lessons focused on Bitcoin culture.
 
 ## [1.2.1] — 2026-12-25
 

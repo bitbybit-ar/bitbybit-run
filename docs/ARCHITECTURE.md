@@ -68,7 +68,7 @@ great for everything around it. So we split:
 
 ```
 app/[locale]/   Localized routes (landing, play, leaderboard, sign-in, demo,
-                how-to-play, gotcha/[slug] fake ads, offline)
+                how-to-play, gotcha/[slug] fake ads, learn, learn/[slug], offline)
 app/api/        Stateless route handlers (auth, matches, lud16)
 app/sw.ts, app/serwist/, app/manifest.ts   PWA service worker + manifest + icons
 components/game/        GameCanvas (mounts Phaser client-side) + match UI
@@ -80,6 +80,7 @@ lib/multiplayer/  Nostr transport, match state machine, discovery, persistence
 lib/nostr/      Signers (NIP-07/46/nsec), NIP-98 verify, profile, nonce store
 lib/lightning/  Zap (WebLN + LNURL-pay)
 lib/db/         Drizzle schema + Neon client
+lib/learn/      Bilingual articles, editorial status, publication gate and article metadata
 lib/seo.ts      Indexable pages, canonical/hreflang metadata (app/robots.ts, app/sitemap.ts)
 lib/contexts/, lib/hooks/, lib/schemas/, lib/fake-ads/, lib/pwa/
 i18n/, messages/   next-intl routing + en.json/es.json

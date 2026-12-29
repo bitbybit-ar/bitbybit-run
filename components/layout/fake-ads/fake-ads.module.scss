@@ -78,17 +78,11 @@
     }
   }
 
-  // Variant accents reuse the border/sticker rules below; the badge sits inline
+  // Variant accents reuse the border rules below; the badge sits inline
   // (not pinned) so it doesn't cover the horizontal copy.
   .badge {
     position: static;
     border-radius: $border-radius-xs;
-  }
-
-  // The corner sticker would collide with the close button in a short bar — drop
-  // it on the banner and lean on the badge + loud border instead.
-  .sticker {
-    display: none;
   }
 
   .close {
@@ -107,9 +101,10 @@
   text-decoration: none;
   color: $color-text-primary;
 
-  .emoji {
-    flex-shrink: 0;
-    font-size: 1.8rem;
+  .art {
+    flex: none;
+    width: 44px;
+    height: 44px;
   }
 
   .title,
@@ -139,6 +134,7 @@
   pointer-events: auto;
   // Share the column height equally so the two ads fill it top to bottom.
   flex: 1;
+  container-type: size;
   display: flex;
   flex-direction: column;
   background-color: $color-surface;
@@ -200,7 +196,7 @@
   left: 0;
   padding: 1px $spacing-4;
   font-family: $font-family-base;
-  font-size: 0.55rem;
+  font-size: 0.7rem;
   font-weight: $font-weight-bold;
   letter-spacing: $letter-spacing-wide;
   text-transform: uppercase;
@@ -210,37 +206,6 @@
   border-bottom-right-radius: $border-radius-xs;
 }
 
-.sticker {
-  position: absolute;
-  bottom: $spacing-8;
-  right: $spacing-4;
-  padding: 1px $spacing-8;
-  font-family: $font-family-display;
-  font-size: $font-size-xs;
-  font-weight: $font-weight-bold;
-  color: $static-white;
-  background: $color-primary;
-  transform: rotate(12deg);
-  border-radius: $border-radius-xs;
-  box-shadow: 2px 2px 0 $pixel-shadow;
-  animation: blink 1.1s steps(1) infinite;
-}
-
-.warning .sticker {
-  background: $color-warning;
-  color: $static-navy;
-}
-.secondary .sticker {
-  background: $color-secondary;
-  color: $static-navy;
-}
-.nostr .sticker {
-  background: $color-nostr;
-}
-.error .sticker {
-  background: $color-error;
-}
-
 .close {
   position: absolute;
   top: $spacing-4;
@@ -248,8 +213,8 @@
   z-index: 1;
   display: grid;
   place-items: center;
-  width: 20px;
-  height: 20px;
+  width: 28px;
+  height: 28px;
   padding: 0;
   color: $color-text-secondary;
   background: $color-bg-2;
@@ -274,7 +239,7 @@
   align-items: center;
   justify-content: center;
   gap: $spacing-8;
-  padding: $spacing-20 $spacing-8 $spacing-12;
+  padding: 36px $spacing-8 $spacing-12;
   text-align: center;
   text-decoration: none;
   color: $color-text-primary;
@@ -284,15 +249,18 @@
   }
 }
 
-.emoji {
-  font-size: 2.4rem;
-  line-height: 1;
+.art {
+  width: min(100%, max(60px, calc(50dvh - 258px)));
+  height: auto;
+  image-rendering: pixelated;
+  border-radius: $border-radius-sm;
 }
 
 .title {
-  // Body font — the pixel display font isn't readable this small.
-  font-family: $font-family-base;
-  font-size: $font-size-sm;
+  font-family: $font-display;
+  font-size: clamp(0.92rem, 1.23vw, 1.17rem);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   font-weight: $font-weight-bold;
   line-height: $line-height-tight;
 }
@@ -302,10 +270,26 @@
   font-size: $font-size-xs;
   font-weight: $font-weight-bold;
   text-transform: uppercase;
-  color: $color-primary;
+  color: var(--ranking-accent);
   text-decoration: underline;
 }
 
+@container (height < 238px) {
+  .link .art {
+    width: min(65px, 25cqh);
+  }
+  .link .title {
+    font-size: 0.85rem;
+  }
+  .link {
+    gap: 4px;
+  }
+}
+@container (height < 180px) {
+  .link .art {
+    display: none;
+  }
+}
 // — Reward shown once every ad is dismissed —
 .reward {
   pointer-events: auto;
@@ -403,12 +387,6 @@
   }
 }
 
-@keyframes blink {
-  50% {
-    opacity: 0.35;
-  }
-}
-
 // Respect users who asked for less motion: kill the loud bits.
 @media (prefers-reduced-motion: reduce) {
   .left .ad,
@@ -417,9 +395,6 @@
   .right .ad.leaving,
   .banner,
   .banner.leaving {
-    animation: none;
-  }
-  .sticker {
     animation: none;
   }
 }

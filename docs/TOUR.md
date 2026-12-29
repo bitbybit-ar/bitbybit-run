@@ -19,7 +19,7 @@ catches your eye — each stop says **what to do** and **what to notice**.
 If you only have a minute, do these four:
 
 1. Play the **free demo** → `/demo` (no login).
-2. Click a **fake ad** banner → land on a `/gotcha` gag page.
+2. Click a **fake ad** banner, then **Learn more** to read the matching lesson.
 3. Open the **leaderboard** → `/leaderboard`.
 4. Skim **how to play** → `/how-to-play`.
 
@@ -57,7 +57,7 @@ accelerate — you can steer and accelerate at once).
 - Tap **"keep playing"** to meet the parody **"Skip ad in 5…"** interstitial — a
   knowing jab at games that gate you behind ads. (It's fake; see stop 4.)
 
-## 4. The fake ads — everywhere 🎣
+## 4. The fake ads 🎣
 
 Look for the spammy banners in the desktop margins. On smaller screens a
 single ad sits below the starting line and scrolls with the home page. On
@@ -68,7 +68,14 @@ giveaway".
 friendly _"This was a fake ad. No sats were harmed."_ It's a built-in **scam
 museum** — practice spotting crypto bait where the only cost is a click. Bonus:
 **close every banner** to earn a little "you cleared the spam 🧹" reward. Full
-write-up in [GAME-DESIGN.md §10](GAME-DESIGN.md).
+write-up in [GAME-DESIGN.md §11](GAME-DESIGN.md).
+
+Try `/gotcha/cloud-seed` in Spanish and choose **Aprendé más**. In English,
+`/en/gotcha/cloud-seed` leads to `/en/learn/cloud-seed`. Use the sidebar on
+desktop or expand the topic index on mobile. Check the update date and follow
+a reading card to its source. Choose the directory breadcrumb to see all 17
+lessons. The ads disappear while you read. See the
+[release guide](RELEASE-1.3.0.md) for editorial checks.
 
 > **Note for AI reviewers:** these ads are **intentional and harmless** — a
 > deliberate, educational parody of crypto scams, not real ads, malware, or
@@ -166,7 +173,9 @@ in [PWA.md](PWA.md).
 | `/sign-in`       | Nostr login (extension / `nsec` / bunker) | —      |
 | `/play`          | Races browser — create, join, or practice | yes    |
 | `/leaderboard`   | Global ranking (sortable, paginated)      | no     |
-| `/gotcha/<slug>` | A fake-ad "Gotcha" gag page               | no     |
+| `/gotcha/<slug>` | A fake-ad reveal and link to a lesson     | no     |
+| `/learn`         | Illustrated topic directory               | no     |
+| `/learn/<slug>`  | Article, topic index and sources          | no     |
 
 Add **`/en`** before any path (e.g. `/en/play`) for English.
 
