@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > Design and gameplay details live in [`docs/`](docs/README.md). This file is the
 > release-facing log — each tagged release maps to a version section below.
 
+## [Unreleased]
+
+### Fixed
+
+- Show the matching simulated ad at the start of each Learn article. The “View the ad” link now jumps to that example without leaving the article.
+- Use Nunito Sans for banner and interstitial ad text while keeping the pixel illustrations.
+
 ## [1.3.0] — 2026-12-29
 
 ### Added

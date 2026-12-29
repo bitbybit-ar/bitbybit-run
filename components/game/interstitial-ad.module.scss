@@ -136,8 +136,12 @@
   border-radius: $border-radius-md;
 }
 
+.card .cta,
 .title {
-  font-family: $font-family-display;
+  font-family: $font-family-base;
+}
+
+.title {
   font-size: $font-size-lg;
   font-weight: $font-weight-bold;
   line-height: $line-height-tight;

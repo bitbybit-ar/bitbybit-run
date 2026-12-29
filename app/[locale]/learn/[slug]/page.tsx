@@ -13,6 +13,7 @@ import {
   readingMinutes,
 } from "@/lib/learn/catalog";
 import { articleMetadata, articleJsonLd } from "@/lib/learn/metadata";
+import { FAKE_ADS } from "@/lib/fake-ads/ads";
 import { isLocale } from "@/lib/seo";
 import styles from "../learn.module.scss";
 
@@ -31,6 +32,8 @@ export default async function ArticlePage({ params }: Props) {
   const article = findArticle(locale, slug);
   if (!article || !isLocale(locale)) notFound();
   const t = await getTranslations("learn");
+  const ads = await getTranslations("fakeAds");
+  const ad = FAKE_ADS.find(({ id }) => id === article.id);
   const articles = articlesFor(locale);
   const groups = Map.groupBy(articles, (a) => a.category);
   const next = articles[(articles.indexOf(article) + 1) % articles.length];
@@ -85,17 +88,27 @@ export default async function ArticlePage({ params }: Props) {
           {t("minutes", { count: readingMinutes(article) })}
           {!isPublished && " · " + t(article.status)}
         </small>
-        <div className={styles.lead}>
+        <figure
+          id="example"
+          tabIndex={-1}
+          className={styles.example}
+          style={{ borderColor: ad && `var(--color-${ad.variant})` }}
+        >
           <Image
             className={styles.art}
             src={`/ads/${slug}.png`}
             alt=""
-            width={216}
-            height={216}
+            width={160}
+            height={160}
             unoptimized
           />
-          <p>{article.intro}</p>
-        </div>
+          <figcaption>
+            <small>{t("example")}</small>
+            <strong>{ads(`ads.${article.id}.title`)}</strong>
+            <span>{ads(`ads.${article.id}.cta`)}</span>
+          </figcaption>
+        </figure>
+        <p className={styles.lead}>{article.intro}</p>
         <div className={story.story}>{article.content}</div>
         <h2>{t("reading")}</h2>
         <div className={styles["reading-links"]}>
@@ -125,7 +138,7 @@ export default async function ArticlePage({ params }: Props) {
           ))}
         </div>
         <div className={styles["article-nav"]}>
-          <Link href={`/gotcha/${slug}`}>← {t("back")}</Link>
+          <a href="#example">↑ {t("back")}</a>
           {next !== article && (
             <Link href={`/learn/${next.id}`}>{next.name} →</Link>
           )}

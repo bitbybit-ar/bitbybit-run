@@ -100,6 +100,7 @@ export function InterstitialAd({ onDone }: { onDone: () => void }) {
         </Link>
 
         <Button
+          className={styles.cta}
           onClick={() => track("ad_clicked")}
           href={`/gotcha/${ad.id}`}
           variant="primary"
