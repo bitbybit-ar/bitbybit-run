@@ -257,7 +257,7 @@
 }
 
 .title {
-  font-family: $font-display;
+  font-family: $font-family-base;
   font-size: clamp(0.92rem, 1.23vw, 1.17rem);
   text-wrap: balance;
   overflow-wrap: anywhere;

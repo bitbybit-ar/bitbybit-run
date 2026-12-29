@@ -64,18 +64,52 @@
 .topiclist a[aria-current]:hover {
   color: var(--track-action-text);
 }
-.lead {
-  margin: 22px 0;
+.example {
   display: flex;
-  gap: 20px;
   align-items: center;
-}
-.lead .art {
-  flex: 0 0 28%;
-  width: 28%;
+  gap: clamp(12px, 3vw, 24px);
+  margin: 22px 0;
+  padding: clamp(12px, 2vw, 18px);
+  scroll-margin-top: 84px;
+  border: 3px solid var(--color-border);
   border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: 3px 4px var(--arcade-edge);
+
+  &:target {
+    outline: 2px solid var(--ranking-accent);
+    outline-offset: 4px;
+  }
+
+  .art {
+    flex: none;
+    width: clamp(72px, 24%, 120px);
+    border-radius: 8px;
+  }
+
+  figcaption {
+    display: grid;
+    gap: 6px;
+    min-width: 0;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  strong {
+    font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+    text-wrap: balance;
+  }
+
+  span {
+    color: var(--ranking-accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
 }
-.reader .lead p {
+
+.reader p.lead {
+  margin: 22px 0;
   font-size: 1.18rem;
   line-height: 1.5;
   font-weight: 700;
@@ -232,10 +266,7 @@
   .directory {
     margin-top: 20px;
   }
-  .lead {
-    gap: 14px;
-  }
-  .reader .lead p {
+  .reader p.lead {
     font-size: 1rem;
   }
 }
