@@ -123,7 +123,7 @@ References: [Next.js metadata and OG images](https://nextjs.org/docs/app/getting
 
 - Verified both local directories and the 31 available article routes (17 Spanish, 14 English) with the matching Gotcha destinations. The three outstanding Spanish reviews are listed above. Repeat the checks for all 34 routes once translations are complete.
 - Fetched 31 different localized 1200 × 630 PNGs directly from the development server. Confirmed the review pages and images carry noindex and the sitemap omits Learn and Gotcha.
-- Tested desktop banner navigation, keyboard navigation, Spanish-to-English switching and the mobile banner. Checked the 375 px article index from Zaps to Fake prizes and back through Gotcha. The demo interstitial and public SEO checks still need a final pass.
+- Tested desktop banner navigation, keyboard navigation, Spanish-to-English switching and the mobile banner. Checked the 375 px article index from Zaps to Fake prizes and back through Gotcha. After a local demo finish, Keep playing opened the timed ad. The artwork and CTA both linked to the same English Gotcha. The skip control started disabled, enabled after the countdown and returned focus to the game on Enter. Public SEO checks remain pending.
 - Tested a production build locally with the gate closed. Both directories, the final article and its share image returned 404 in both locales. The corresponding Gotcha pages stayed available without a Learn link. No deployment was performed.
 
 ## Release gates
